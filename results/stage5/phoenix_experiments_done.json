@@ -1,0 +1,14 @@
+{
+  "v1-failures": true,
+  "v1-known-good": true,
+  "v2-data-failures": true,
+  "v2-data-known-good": true,
+  "v3a-prompt-broad-failures": true,
+  "v3a-prompt-broad-known-good": true,
+  "v3b-prompt-narrow-failures": true,
+  "v3b-prompt-narrow-known-good": true,
+  "v4-tool-arch-failures": true,
+  "v4-tool-arch-known-good": true,
+  "v4-full-failures": true,
+  "v4-full-known-good": true
+}

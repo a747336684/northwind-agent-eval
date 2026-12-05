@@ -1,0 +1,25 @@
+# Environments & Secrets
+.env
+.venv/
+venv/
+
+# Local runtime state & databases
+phoenix_data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Temp files
+*.tmp
+*.bak

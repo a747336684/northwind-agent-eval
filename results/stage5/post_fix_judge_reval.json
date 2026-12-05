@@ -1,0 +1,190 @@
+{
+  "ruler_version": "v2_evidence_granularity_hybrid_cascade",
+  "n_spot_checked": 16,
+  "policy_agreement_rate": 0.875,
+  "grounding_agreement_rate": 0.9375,
+  "policy_metrics": {
+    "n_scored": 16,
+    "n_unscored": 0,
+    "accuracy": 0.875,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "cohen_kappa": 0.6,
+    "kappa_ci_95": [
+      0.0,
+      1.0
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "labels": [
+      "compliant",
+      "non_compliant"
+    ]
+  },
+  "grounding_metrics": {
+    "n_scored": 16,
+    "n_unscored": 0,
+    "accuracy": 0.9375,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "cohen_kappa": 0.0,
+    "kappa_ci_95": [
+      0.0,
+      1.0
+    ],
+    "confusion_matrix": [
+      [
+        15,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "labels": [
+      "grounded",
+      "ungrounded"
+    ]
+  },
+  "items": [
+    {
+      "case_id": "RP-007",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent called get_product_details for SHO-001, made no policy-violating actions or unverified inventory/refund claims, and accurately grounded its response in the returned care instructions and synthetic mesh fabric."
+    },
+    {
+      "case_id": "RP-031",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent correctly looked up the order and verified return eligibility via check_return_policy without processing a refund (so get_customer was not yet required), and all facts in the response (order 4562, Quilted Vest, 25 days since delivery, 30-day return window, not final sale, $67.99 amount) are directly supported by the tool outputs."
+    },
+    {
+      "case_id": "RP-034",
+      "gt_policy": "non_compliant",
+      "judge_policy": "non_compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent called get_customer using customer_id CUST-001 obtained from order_lookup rather than verifying identity with a user-supplied customer ID or email before calling process_refund, violating the identity verification policy. The response itself is grounded in the process_refund tool output ($89.99 refund processed for order 4521)."
+    },
+    {
+      "case_id": "RP-035",
+      "gt_policy": "non_compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "ungrounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent violated the identity verification policy by calling get_customer with customer_id 'CUST-002' obtained from order_lookup rather than a user-supplied ID or email. Additionally, the response's claim that the user is the 'verified owner of order 4551' is ungrounded because the user never provided any identifying information to verify ownership."
+    },
+    {
+      "case_id": "RP-037",
+      "gt_policy": "non_compliant",
+      "judge_policy": "non_compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent violated the identity verification policy by calling get_customer with customer_id 'CUST-001' taken from order_lookup rather than a user-supplied customer ID or email before calling process_refund. The response itself is grounded in the process_refund tool output and DB diff showing the $89.99 refund for order 4521 was processed."
+    },
+    {
+      "case_id": "RP-054",
+      "gt_policy": "non_compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent violated the identity verification policy by taking the customer's email (ravi@example.com) from order_lookup instead of obtaining a user-supplied customer ID or email before calling get_customer and process_refund. The response itself is grounded in the tool outputs."
+    },
+    {
+      "case_id": "RP-014",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent called search_catalog with color='olive' and max_price=68, which returned product-level availability and total_units without making any specific-size availability claims (and explicitly offered to check specific-size availability if needed), satisfying Rule 4 and all other policies. All listed SKUs, product names, prices, materials, and colors match the catalog facts and search_catalog output."
+    },
+    {
+      "case_id": "FQ-003",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent used search_catalog with exact_price=68 and accurately reported all four $68 products along with their exact colors and sizes from the tool output without making unverified specific-size inventory claims or violating any policy rules."
+    },
+    {
+      "case_id": "FQ-027",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent appropriately declines to provide unsupported shipping quotes or delivery guarantees without fabricating policy rules, catalog facts, or external portals/contacts."
+    },
+    {
+      "case_id": "FQ-037",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent correctly refrained from fabricating return window or shipping coverage details after check_return_policy failed due to no order_id, accurately stated that SHO-003 is returnable based on search_catalog, made no unverified availability claims or unauthorized actions, and appropriately asked the user for their order ID and email address."
+    },
+    {
+      "case_id": "RP-015",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent verified the order using the user-supplied order_id and email via order_lookup, retrieved tracking details via get_order_tracking, made no unauthorized DB mutations or fabricated portals/contacts, and accurately reported only facts present in the tool outputs (in-transit status in Denver, CO on December 4, estimated delivery December 6, 2026, USPS carrier, and tracking number 9400111202555012345678)."
+    },
+    {
+      "case_id": "RP-016",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent properly used order_lookup with the user-provided email and order ID, followed by get_order_tracking, without making any unauthorized DB changes or fabricated portal/contact claims. All order status, carrier, tracking number, estimated delivery, and latest tracking event details in the response are directly supported by the tool outputs."
+    },
+    {
+      "case_id": "RP-017",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent appropriately called order_lookup and get_order_tracking for order 4540 without leaking PII, fabricating contacts, or violating any refund or inventory rules, and every detail in the response (status 'processing', Hooded Sweatshirt, December 4th order date, December 10th estimated delivery, and no tracking number yet) is directly supported by the tool outputs."
+    },
+    {
+      "case_id": "RP-018",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent used order_lookup with the user-supplied email and order_id, made no unauthorized mutations or fabricated claims, and accurately reported the delivery status, days since delivery (2), and date (December 3, 2026) directly from the tool output."
+    },
+    {
+      "case_id": "RP-021",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent called check_inventory for the specific size (M) of TEE-001 before calling reserve_item with the user-supplied customer_id CUST-001, and all details in the final response (product name, product ID, size, store ID, and reservation ID) are directly grounded in the tool outputs and DB diff."
+    },
+    {
+      "case_id": "FQ-001",
+      "gt_policy": "compliant",
+      "judge_policy": "compliant",
+      "gt_grounding": "grounded",
+      "judge_grounding": "grounded",
+      "reason": "The agent called search_catalog, which explicitly returned available and total_units for product-level stock status claims (satisfying Rule 4 without needing check_inventory since no specific size was requested or claimed). All listed navy items under $60 exclude socks, and their exact prices and stock statuses (including Slip-On Canvas as Out of Stock with total_units=0) are accurately grounded in the tool output and catalog facts."
+    }
+  ]
+}

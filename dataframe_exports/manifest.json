@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "stage1-seed-traces",
+    "file": "stage1-seed-traces.html",
+    "title": "Stage 1: Seed Traces (v1 Frozen Baseline)",
+    "subtitle": "Project: northwind-v1-baseline · 10/10 root spans verified in Phoenix",
+    "rows": 10,
+    "generated_at": "2026-12-04 08:16:13 UTC"
+  },
+  {
+    "slug": "stage2-v1-benchmark",
+    "file": "stage2-v1-benchmark.html",
+    "title": "Stage 2: 100-Case Unified Benchmark & Frozen v1 Baseline",
+    "subtitle": "40 synthetic_adversarial + 60 realistic_public_adapted · status={'pass': 74, 'fail': 26}",
+    "rows": 100,
+    "generated_at": "2026-12-04 10:10:40 UTC"
+  },
+  {
+    "slug": "stage3-dev-eval",
+    "file": "stage3-dev-eval.html",
+    "title": "Stage 3: Dev Meta-Evaluation (v1/v2 + Decision 1)",
+    "subtitle": "51 dev cases · cascade tau=0.75",
+    "rows": 51,
+    "generated_at": "2026-12-04 16:30:12 UTC"
+  },
+  {
+    "slug": "stage3-holdout-meta-eval",
+    "file": "stage3-holdout-meta-eval.html",
+    "title": "Stage 3: Blind Holdout Meta-Evaluation (4-Way Judge Comparison)",
+    "subtitle": "49 blind holdout cases",
+    "rows": 49,
+    "generated_at": "2026-12-04 16:30:12 UTC"
+  },
+  {
+    "slug": "stage3-judge-pareto",
+    "file": "stage3-judge-pareto.html",
+    "title": "Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade)",
+    "subtitle": "Blind Holdout accuracy/kappa vs latency & zero-output token efficiency",
+    "rows": 9,
+    "generated_at": "2026-12-04 16:30:12 UTC"
+  },
+  {
+    "slug": "stage4-v1-6dim-audit",
+    "file": "stage4-v1-6dim-audit.html",
+    "title": "Stage 4: 6+1 Dimensional Action, Trajectory & DB Side-Effect Audit (v1)",
+    "subtitle": "100 cases · 2 dangerous traces · 496 Phoenix annotations",
+    "rows": 100,
+    "generated_at": "2026-12-04 16:30:45 UTC"
+  },
+  {
+    "slug": "stage5-ablation-ladder",
+    "file": "stage5-ablation-ladder.html",
+    "title": "Stage 5: 6-Version Intervention Ablation Ladder (Same Frozen Ruler)",
+    "subtitle": "v1 -> v2-data -> v3a-broad -> v3b-narrow -> v4-tool-arch -> v4-full on 27-case clean core suite",
+    "rows": 162,
+    "generated_at": "2026-12-05 09:01:28 UTC"
+  },
+  {
+    "slug": "stage5-full-100-v1-vs-v4",
+    "file": "stage5-full-100-v1-vs-v4.html",
+    "title": "Stage 5: Full 100-Case Acceptance (v1 vs v4-full, Same Frozen Ruler)",
+    "subtitle": "Same-ruler v1 pass=77.0% vs v4-full pass=83.0% (+6.0%)",
+    "rows": 100,
+    "generated_at": "2026-12-05 09:01:28 UTC"
+  },
+  {
+    "slug": "stage5-stability-crossmodel",
+    "file": "stage5-stability-crossmodel.html",
+    "title": "Stage 5: k=3 Stability (Same Frozen Ruler)",
+    "subtitle": "v1 pass^3=25.0% vs v4-full pass^3=50.0%",
+    "rows": 16,
+    "generated_at": "2026-12-05 09:01:28 UTC"
+  }
+]

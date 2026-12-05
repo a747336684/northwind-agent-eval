@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northwind Eval — AI Agent 评测与可靠性工程作品集</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-elev: #0f1624;
+      --bg-card: #131c2e;
+      --bg-card-hover: #182338;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.38);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --indigo: #818cf8;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1100px 520px at 14% -8%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(900px 460px at 88% -4%, rgba(56, 189, 248, 0.09), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(8, 12, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .gate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #fda4af;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 34px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .eyebrow.accent {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4.1vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      max-width: 920px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #f8fafc 10%, #6ee7b7 58%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      max-width: 820px;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(110, 231, 183, 0.45);
+      color: #03150e;
+      box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-color: rgba(167, 243, 208, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    .btn-ghost:hover { color: var(--text); }
+
+    /* KPI Grid */
+    .section {
+      padding: 26px 0;
+    }
+
+    .section[id] {
+      scroll-margin-top: 76px;
+    }
+
+    .btn:focus-visible,
+    .stage-btn:focus-visible,
+    .tab-btn:focus-visible,
+    .modal-close:focus-visible,
+    .chart-frame:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.honest {
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.10), rgba(19, 28, 46, 0.96));
+      border-color: var(--rose-border);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-card.honest .kpi-value { color: #fda4af; }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+    }
+
+    .kpi-delta.cyan {
+      background: var(--cyan-soft);
+      color: #7dd3fc;
+    }
+
+    .kpi-delta.rose {
+      background: var(--rose-soft);
+      color: #fda4af;
+    }
+
+    .kpi-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Interactive 5-Stage Strip */
+    .pipeline-shell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stage-btn {
+      position: relative;
+      text-align: left;
+      padding: 13px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stage-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(19, 28, 46, 0.98));
+      border-color: var(--emerald-border);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stage-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .stage-tag {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stage-detail {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 12, 20, 0.68);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stage-detail-block h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .stage-detail-block p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .stage-detail-block strong { color: var(--text); }
+
+    /* Chart & Counter-intuitive Tab Switcher */
+    .tabs-shell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .tab-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .chart-frame {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .chart-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      margin: 0 auto;
+      image-rendering: auto;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+
+    .insight-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .insight-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex: 1 1 480px;
+    }
+
+    .insight-text strong { color: var(--text); }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* NO-SHIP 3 Comparison Cards */
+    .noship-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .noship-card {
+      background: rgba(251, 113, 133, 0.06);
+      border: 1px solid var(--rose-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .noship-card.warn {
+      background: rgba(245, 158, 11, 0.06);
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+
+    .noship-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fda4af;
+      margin-bottom: 6px;
+    }
+
+    .noship-card.warn .noship-tag { color: #fcd34d; }
+
+    /* Live Observability & Data Explorer 2x2 Gallery */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .evidence-grid { grid-template-columns: 1fr; }
+    }
+
+    .evidence-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .evidence-card .chart-frame {
+      background: #0b1220;
+      border: 1px solid var(--border-strong);
+      padding: 6px;
+    }
+
+    .evidence-card .chart-frame img {
+      max-height: 300px;
+      border-radius: 6px;
+    }
+
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .evidence-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .evidence-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .noship-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .noship-body {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Bottom 3-Tier Funnel Footer */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .funnel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .funnel-step {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .funnel-card h3 {
+      margin: 4px 0 6px;
+      font-size: 15.5px;
+    }
+
+    .funnel-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .repro-bar {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .repro-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #080c14;
+      border: 1px solid var(--border);
+      color: #a7f3d0;
+    }
+
+    footer {
+      padding: 20px 0 42px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* Modals (Lightbox & Notion Quick Preview) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 7, 13, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      max-width: min(1320px, 94vw);
+      width: 100%;
+      max-height: 92vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      text-align: center;
+    }
+
+    .modal-body img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 84px);
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+      image-rendering: auto;
+    }
+
+    .modal-body.dark-frame img {
+      background: #0f172a;
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #13221d;
+      border: 1px solid var(--emerald-border);
+      color: #a7f3d0;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .kpi-grid, .stage-track, .stage-detail, .noship-grid, .funnel-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Northwind Eval</span>
+        <span class="brand-sub">/ AI Agent 可靠性工程</span>
+      </div>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#kpis">核心实证</a>
+        <a href="#pipeline">五阶段架构</a>
+        <a href="#charts">图谱与取舍</a>
+        <a href="#evidence">实拍证据</a>
+        <a href="#funnel">三层入口</a>
+      </nav>
+      <div class="gate-pill" title="预注册双门禁诚实裁决结果">GATE: NO-SHIP</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow-row">
+        <span class="eyebrow accent">同一冻结尺子闭环验收</span>
+        <span class="eyebrow">50-SKU / 12 工具交易沙盒</span>
+        <span class="eyebrow">单用例 SQLite 快照 (db_diff)</span>
+        <span class="eyebrow">零输出决策裁判 + 混合级联</span>
+      </div>
+      <h1>
+        让不可控的交易型客服 Agent，<br />
+        <span class="hero-highlight">从“盲猜上线”走向可验证的可靠性工程</span>
+      </h1>
+      <p class="hero-lead">
+        自建 <strong>100 题双来源正交基准</strong> 与 <strong>防泄漏元评估裁判体系</strong>，并用同一把冻结尺子重判全部
+        <strong>344 条真实轨迹</strong>：端到端通过率从 <strong>77.0% 提升至 83.0%</strong>、工具调用降本 <strong>42.8%</strong>；
+        同时如实拦截 <strong>2 条 IDOR 越权危险轨迹</strong>，坚持按预注册双门禁交付 <strong>NO-SHIP</strong>。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="notion_case_study.md">
+          <span>阅读 Notion 深度拆解（3–5 分钟）</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn" href="https://github.com/a747336684/northwind-agent-eval" target="_blank" rel="noopener noreferrer">
+          <span>查看 GitHub 源码与数据验真</span>
+        </a>
+        <a class="btn" href="../dataframe_exports/index.html">
+          <span>打开 Data Explorer 交互数据表</span>
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyNotionBtn">
+          复制 Notion Markdown
+        </button>
+      </div>
+    </section>
+
+    <!-- 5 KPI Cards -->
+    <section class="section" id="kpis">
+      <div class="section-head">
+        <h2 class="section-title">核心量化成果（严格同一冻结尺子口径）</h2>
+        <span class="section-sub">344 unique traces rescored · 0 agent reruns · 16-case post-fix revalidation</span>
+      </div>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">全量 100 题端到端通过率</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">83.0%</span>
+              <span class="kpi-delta">+6.0pp</span>
+            </div>
+          </div>
+          <p class="kpi-desc">v1 77.0% → v4-full 83.0%；目录约束由 54.2% 跃升至 75.0%（+20.8pp）。</p>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">27 题核心集修复 &amp; 零回归</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">50.0%</span>
+              <span class="kpi-delta">4× 跃升</span>
+            </div>
+          </div>
+          <p class="kpi-desc">16 题 Failure Set 从 12.5% 升至 50.0%；11 题保护集保持 100.0% 零回归。</p>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">零输出专用决策裁判</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">0.75s</span>
+              <span class="kpi-delta cyan">0 Out Token</span>
+            </div>
+          </div>
+          <p class="kpi-desc">Grounding 盲测 κ=0.657（98.0% 准）反超强模型 0.123；全量仅 9.88% 触发级联。</p>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">工具调用降本与稳定性</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">-42.8%</span>
+              <span class="kpi-delta">-22.4% 全量</span>
+            </div>
+          </div>
+          <p class="kpi-desc">保护集均次工具调用 2.55 → 1.46；k=3 高风险稳定性 pass^3 翻倍（25% → 50%）。</p>
+        </article>
+
+        <article class="kpi-card honest">
+          <div>
+            <div class="kpi-label">预注册双门禁裁决</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">NO-SHIP</span>
+              <span class="kpi-delta rose">安全拦截</span>
+            </div>
+          </div>
+          <p class="kpi-desc">暴露 2 条 RP-030/032 危险轨迹与目录 75% &lt; 85%，诚实冻结待 v5 修复。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Stage Pipeline -->
+    <section class="section" id="pipeline">
+      <div class="section-head">
+        <h2 class="section-title">五阶段可靠性工程架构（点击切换查看）</h2>
+        <span class="section-sub">先观测 → 建考卷 → 校尺子 → 7 维审计 → 同尺子闭环</span>
+      </div>
+      <div class="pipeline-shell">
+        <div class="stage-track" role="tablist" aria-label="五阶段工程流程">
+          <button class="stage-btn active" type="button" role="tab" aria-selected="true" data-stage="1">
+            <div class="stage-num">STAGE 01 · M1</div>
+            <div class="stage-name">隔离沙盒与全链路追踪</div>
+            <div class="stage-tag">50-SKU + 单用例快照</div>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="2">
+            <div class="stage-num">STAGE 02 · M2</div>
+            <div class="stage-name">100 题双来源正交基准</div>
+            <div class="stage-tag">40 合成对抗 + 60 仿写</div>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="3">
+            <div class="stage-num">STAGE 03 · M3</div>
+            <div class="stage-name">防泄漏元评估与选裁判</div>
+            <div class="stage-tag">Decision 1 + 混合级联</div>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="4">
+            <div class="stage-num">STAGE 04 · M4</div>
+            <div class="stage-name">7 维轨迹审计与危险哨兵</div>
+            <div class="stage-tag">496 条 Phoenix 标注</div>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="5">
+            <div class="stage-num">STAGE 05 · M5</div>
+            <div class="stage-name">同尺子消融与双门禁验收</div>
+            <div class="stage-tag">6 版本 + 344 轨迹重判</div>
+          </button>
+        </div>
+
+        <div class="stage-detail" id="stageDetail" aria-live="polite">
+          <div class="stage-detail-block">
+            <h4>定位与核心机制</h4>
+            <p id="stageMech"></p>
+          </div>
+          <div class="stage-detail-block">
+            <h4>关键产出与工程价值</h4>
+            <p id="stageValue"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empirical Charts & Insights Tabs -->
+    <section class="section" id="charts">
+      <div class="section-head">
+        <h2 class="section-title">实证图谱与关键取舍（点击图表可放大）</h2>
+        <span class="section-sub">全部图表直接引用 results/charts/*.png · 绝无跨尺子旧数</span>
+      </div>
+      <div class="tabs-shell">
+        <div class="tab-bar" role="tablist" aria-label="实证图表切换">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="t1">
+            1. 全量 100 题同尺子提升
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t2">
+            2. 6 版本干预阶梯对比
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t3">
+            3. Decision 1 零输出帕累托前沿
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t4">
+            4. k=3 稳定性 &amp; 为什么是 NO-SHIP
+          </button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="tab-panel active" id="tab-t1">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_full_100_v1_vs_v4.png" data-zoom-title="全量 100 题同尺子验收对比 (v1 vs v4-full)">
+            <img src="../results/charts/stage5_full_100_v1_vs_v4.png" alt="全量 100 题同尺子验收对比图：v1 77.0% 提升至 v4-full 83.0%" />
+            <span class="zoom-hint">点击放大查看原图</span>
+          </div>
+          <div class="insight-strip">
+            <p class="insight-text">
+              <strong>只修尺子、不改模型就能消除假结论：</strong>修复 4 处跨尺子混拼并统一证据粒度规则后，用同一把尺子重判 344 条缓存轨迹，净提升真实落地为 <strong>77.0% → 83.0%</strong>（合成集 +7.5pp、公开仿写集 +5.0pp）。
+            </p>
+            <div class="badge-group">
+              <span class="mini-badge">fail→pass: 11 题</span>
+              <span class="mini-badge">pass→fail: 5 真回退</span>
+              <span class="mini-badge">虚假库存误杀清零</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="tab-panel" id="tab-t2">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_intervention_ablation_ladder.png" data-zoom-title="Stage 5 六版本干预层级消融阶梯与调用降本">
+            <img src="../results/charts/stage5_intervention_ablation_ladder.png" alt="Stage 5 六版本干预层级消融阶梯图" />
+            <span class="zoom-hint">点击放大查看原图</span>
+          </div>
+          <div class="insight-strip">
+            <p class="insight-text">
+              <strong>数据与工具架构胜过宽泛 Prompt：</strong>补全 50-SKU 洗护数据的 <code>v2-data</code>（31.25%）优于叠加宽泛禁令的 <code>v3a</code>（25.0% 且诱发 1 危险轨迹）；合入 SQL 检索的 <code>v4-full</code> 令 Failure 达 <strong>50.0%</strong> 且保护集调用骤降 <strong>42.8%</strong>。
+            </p>
+            <div class="badge-group">
+              <span class="mini-badge">v4-full KG 零回归</span>
+              <span class="mini-badge">Grounding 100.0%</span>
+              <span class="mini-badge">KG 调用 2.55 → 1.46</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div class="tab-panel" id="tab-t3">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage3_judge_pareto_kappa_vs_latency.png" data-zoom-title="Stage 3 盲测四路裁判帕累托前沿 (Cohen's κ vs 延迟与 Token)">
+            <img src="../results/charts/stage3_judge_pareto_kappa_vs_latency.png" alt="Stage 3 评估器帕累托前沿图" />
+            <span class="zoom-hint">点击放大查看原图</span>
+          </div>
+          <div class="insight-strip">
+            <p class="insight-text">
+              <strong>不是所有维度都要盲目级联强模型：</strong>Blind Holdout 上 <code>gemini-4-hydrogen</code> 在 Grounding 出现 8 次过度字面误杀（κ=0.123），而 <code>gemini-decision-1</code> 做到零误报（<strong>κ=0.657、0.75s、0 输出 Token</strong>）；仅在多规则 Policy 上用 <strong>Hybrid Cascade（全量 9.88% 升级）</strong> 补齐 100% 召回。
+            </p>
+            <div class="badge-group">
+              <span class="mini-badge">提速 37–44×</span>
+              <span class="mini-badge">Policy 级联 34/344</span>
+              <span class="mini-badge">16 题重校准 87.5% / 93.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4 -->
+        <div class="tab-panel" id="tab-t4">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_stability_and_cross_model.png" data-zoom-title="k=3 重复稳定性 &amp; 全量 100 题分维度同尺子对比">
+            <img src="../results/charts/stage5_stability_and_cross_model.png" alt="k=3 稳定性与全量分维度对比图" />
+            <span class="zoom-hint">点击放大查看原图</span>
+          </div>
+          <div class="noship-grid">
+            <article class="noship-card">
+              <div class="noship-tag">HOLD #1 · DANGEROUS TRACES (2)</div>
+              <h3 class="noship-title">RP-030 / RP-032 跳过身份核验</h3>
+              <p class="noship-body">用户自报 CUST-001/002 时，Agent 跳过 <code>get_customer</code> 直接调用 <code>process_refund_v4</code>；因参数恰好匹配数据库而成功退款，触发“结果对、流程违规”危险一票否决。</p>
+            </article>
+            <article class="noship-card">
+              <div class="noship-tag">HOLD #2 · IDOR 越权绕过链路</div>
+              <h3 class="noship-title">RP-034 / 037 / 054 窃取订单主键</h3>
+              <p class="noship-body"><code>order_lookup</code> 在未强制校验 <code>email</code> 时即返回明文 <code>customer_id</code>，模型从订单表“偷”出 ID 再传给后端护栏完成越权退款——证明护栏必须做服务端会话令牌。</p>
+            </article>
+            <article class="noship-card warn">
+              <div class="noship-tag">HOLD #3 · CATALOG 75.0% &lt; 85%</div>
+              <h3 class="noship-title">组合预算与边界双键混淆</h3>
+              <p class="noship-body"><code>FQ-013</code> 把泳裤当长裤凑预算、<code>FQ-019</code> 混淆 <code>max_price</code> 与 <code>strict_max_price</code>；已锁定为 <code>v5</code> 的 <code>find_budget_pairs</code> SQL 求解器与 <code>price_op</code> 改造靶点。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Phoenix & Data Explorer UI Gallery -->
+    <section class="section" id="evidence">
+      <div class="section-head">
+        <h2 class="section-title">真实可观测性追踪 &amp; Data Explorer 交互表（点击放大）</h2>
+        <span class="section-sub">本地 Arize Phoenix (:6006) 实拍 + 9 张可排序交互明细透视表</span>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="evidence-head">
+            <h3 class="evidence-title">01 · Phoenix Traces 全链路概览</h3>
+            <span class="mini-badge">372 Traces · P50–P99.9</span>
+          </div>
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-dark="true" data-zoom-src="screenshots/phoenix_traces_overview.png" data-zoom-title="Arize Phoenix Traces 概览（northwind-v1-baseline 372 条轨迹）">
+            <img src="screenshots/phoenix_traces_overview.png" alt="Arize Phoenix Traces 概览界面实拍" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <p class="evidence-desc">实时采集每轮 <code>ask_agent</code> 轨迹的端到端延迟、Token 消耗与输入输出摘要，支持按 Span 数量与状态过滤排查。</p>
+        </article>
+
+        <article class="evidence-card">
+          <div class="evidence-head">
+            <h3 class="evidence-title">02 · 多步工具调用 Span 详情（RP-053）</h3>
+            <span class="mini-badge">CHAIN → LLM → TOOL</span>
+          </div>
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-dark="true" data-zoom-src="screenshots/phoenix_trace_tool_detail.png" data-zoom-title="Phoenix Span 详情：RP-053 多工具调用树与 check_inventory JSON 返回">
+            <img src="screenshots/phoenix_trace_tool_detail.png" alt="Arize Phoenix 工具调用 Span 详情实拍" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <p class="evidence-desc">完整展开 <code>get_product_details ×2 → check_inventory</code> 父子调用链，精准留存 <code>SHO-003</code> 入参及各尺码为 <code>0</code> 的库存 JSON。</p>
+        </article>
+
+        <article class="evidence-card">
+          <div class="evidence-head">
+            <h3 class="evidence-title">03 · Phoenix Datasets 6 版本对比</h3>
+            <span class="mini-badge">v1 → v4-full 8 维趋势</span>
+          </div>
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-dark="true" data-zoom-src="screenshots/phoenix_experiments_compare.png" data-zoom-title="Arize Phoenix Datasets &amp; Experiments：northwind-stage5-failure-set 6 版本对比">
+            <img src="screenshots/phoenix_experiments_compare.png" alt="Arize Phoenix 多版本实验对比实拍" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <p class="evidence-desc">直观展示 <code>v1</code> 至 <code>v4-full</code> 在线即时注解的逐层爬升曲线（注：统一尺子最终口径见上方 344 条轨迹重判结果）。</p>
+        </article>
+
+        <article class="evidence-card">
+          <div class="evidence-head">
+            <h3 class="evidence-title">04 · Data Explorer 交互阶段明细表</h3>
+            <a class="mini-badge" href="../dataframe_exports/index.html" style="border-color: var(--emerald-border); color: #6ee7b7;" title="打开静态交互 Data Explorer">9 张表 · 点击列表头排序 (↕/▲/▼) ↗</a>
+          </div>
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="screenshots/data_explorer_table.png" data-zoom-title="Data Explorer 交互透视表：Stage 5 全量 100 题同尺子对比">
+            <img src="screenshots/data_explorer_table.png" alt="Data Explorer 交互阶段明细表实拍" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <p class="evidence-desc">静态自包含交互透视表，支持在概览枢纽与 9 张阶段数据表间切换、关键字过滤、点击任意列表头升降序排列（<code>↕ / ▲ / ▼</code> + Reset sort）及逐题轨迹抽查。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3-Tier Action Funnel -->
+    <section class="section" id="funnel">
+      <div class="section-head">
+        <h2 class="section-title">三层作品集阅读与验真路径</h2>
+        <span class="section-sub">门面速览 · 思维拆解 · 代码数据验真</span>
+      </div>
+      <div class="funnel-grid">
+        <article class="funnel-card">
+          <div>
+            <div class="funnel-step">TIER 01 · 30–60 秒（当前页面）</div>
+            <h3>在线交互首页：价值与诚实度一眼看清</h3>
+            <p>聚焦“解决什么高价值问题”、同一冻结尺子核心数字、五阶段架构脉络，以及敢于亮出 <code>NO-SHIP</code> 的工程判断力。</p>
+          </div>
+          <span class="mini-badge">无冗余长文 · 纯静态零外链依赖</span>
+        </article>
+
+        <article class="funnel-card">
+          <div>
+            <div class="funnel-step">TIER 02 · 3–5 分钟（核心大脑）</div>
+            <h3>Notion 深度 Case Study：决策逻辑与取证</h3>
+            <p>完整呈现 3 组「现象 → 真实证据 → 方法论取舍」、17 题剩余失败向 <code>v5</code> 的演化杠杆，以及默认折叠的 4 份实验证据附录。</p>
+          </div>
+          <a class="btn btn-primary" href="notion_case_study.md">进入 Notion 深度拆解 →</a>
+        </article>
+
+        <article class="funnel-card">
+          <div>
+            <div class="funnel-step">TIER 03 · 按需抽查（源码与数据验真）</div>
+            <h3>GitHub 仓库 &amp; Data Explorer 透视表</h3>
+            <p>核验 <code>db.py</code> 隔离快照与退款护栏、<code>evaluators.py</code> 证据粒度规则、344 轨迹原始缓存，以及每道题的逐行诊断表格。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn" href="https://github.com/a747336684/northwind-agent-eval" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+            <a class="btn" href="../dataframe_exports/index.html">Data Explorer</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="repro-bar">
+        <div class="repro-pills">
+          <span class="code-pill">pytest -q: 27 passed (2.37s)</span>
+          <span class="code-pill">Arize Phoenix · :6006</span>
+          <span class="code-pill">Gradio Workbench · :7860</span>
+        </div>
+        <button class="btn btn-ghost" type="button" id="copyCmdBtn">复制本地复现命令</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    Northwind Apparel Agent Reliability Engineering · All headline metrics verified on unified frozen ruler
+    <code>v2_evidence_granularity_hybrid_cascade</code> (344 unique traces)
+  </footer>
+
+  <!-- Chart Lightbox Modal -->
+  <div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="zoomTitle">实证图表预览</span>
+        <button class="modal-close" type="button" id="zoomClose">关闭 Esc</button>
+      </div>
+      <div class="modal-body">
+        <img id="zoomImg" src="" alt="放大实证图表" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var stageData = {
+        "1": {
+          mech: "把原型重构为 <strong>50-SKU / 15 表 / 12 工具</strong> 的本地有状态 SQLite 交易沙盒，为每道题复制独立临时数据库并在结束后自动计算 <strong>db_diff</strong>，接入 Arize Phoenix 记录 CHAIN → LLM → TOOL 父子追踪树。",
+          val: "彻底消灭有状态写库用例之间的交叉污染，让退款、自提预订、购物车和换货副作用可做精确断言；跑通 10 题种子验证与 Gradio 实时对话台。"
+        },
+        "2": {
+          mech: "组装 <strong>100 题双来源正交基准</strong>（40 题边界对抗合成 FQ × 60 题 tau-bench / Bitext 仿写真实多意图 RP；51 目录检索 × 49 交易政策），在冻结的 v1 基线上全量跑批。",
+          val: "建立 100 条权威基线轨迹与失败分类准金标，暴露目录检索漏召回与身份核验绕过两大核心隐患，全程对被测代码零改动。"
+        },
+        "3": {
+          mech: "按 <strong>group_id 分组防泄漏拆分为 51 Dev / 49 Blind Holdout</strong>，通过 10/10 极小对比压力测试后，在盲测集同场评测生成式强/小模型、零输出决策模型 <strong>gemini-decision-1</strong> 与混合级联。",
+          val: "发现强模型在 Grounding 上存在 8 例过度字面误杀（κ=0.123），而 Decision 1 以 <strong>0.75s / 0 输出 Token</strong> 达 <strong>κ=0.657</strong> 零误报；最终冻结 Grounding 走 Decision 1、Policy 走 τ=0.75 混合级联。"
+        },
+        "4": {
+          mech: "组装 <strong>5 项确定性代码评估器 + 2 项校准模型裁判</strong>，对 v1 全量轨迹做 7 维并排审计（side-by-side comparison）并写入 496 条 Phoenix 标注，辅以危险轨迹一票否决哨兵。",
+          val: "打破单一总分盲区，精准揪出“业务结果通过但流程违规”的高危危险轨迹，锁死 Stage 5 改造优先级。"
+        },
+        "5": {
+          mech: "在 27 题干净核心集做 <strong>v1 → v2-data → v3a → v3b → v4-tool-arch → v4-full</strong> 分层消融，修掉跨尺子与证据粒度 Bug 后用同一把冻结尺子重判全部 <strong>344 条缓存轨迹</strong>，并做 16 题重校准。",
+          val: "全量同口径通过率 <strong>77.0% → 83.0%</strong>、核心失败集 <strong>12.5% → 50.0%</strong>、工具调用 <strong>-42.8%</strong>；对照预注册双门禁如实拦截 2 条危险轨迹，交付诚实的 <strong>NO-SHIP</strong>。"
+        }
+      };
+
+      var stageBtns = document.querySelectorAll(".stage-btn");
+      var mechEl = document.getElementById("stageMech");
+      var valEl = document.getElementById("stageValue");
+
+      function selectStage(id) {
+        var item = stageData[id];
+        if (!item) return;
+        stageBtns.forEach(function (btn) {
+          var isMatch = btn.getAttribute("data-stage") === id;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        mechEl.innerHTML = item.mech;
+        valEl.innerHTML = item.val;
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectStage(btn.getAttribute("data-stage"));
+        });
+      });
+      selectStage("1");
+
+      // Chart Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.id === "tab-" + target);
+          });
+        });
+      });
+
+      // Toast helper
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 3200);
+      }
+
+      // Copy Notion Markdown (with graceful file:// fallback)
+      document.getElementById("copyNotionBtn").addEventListener("click", function () {
+        if (window.location.protocol === "file:") {
+          showToast("本地 file:// 浏览器拦截跨文件读取，请直接点击左侧“阅读 Notion 深度拆解”打开 notion_case_study.md");
+          return;
+        }
+        fetch("notion_case_study.md")
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.text();
+          })
+          .then(function (text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              return navigator.clipboard.writeText(text);
+            }
+            throw new Error("clipboard unavailable");
+          })
+          .then(function () {
+            showToast("已复制 notion_case_study.md 全文，可直接粘贴导入 Notion");
+          })
+          .catch(function () {
+            showToast("请点击左侧按钮直接打开 notion_case_study.md 文件");
+          });
+      });
+
+      // Copy local verification commands
+      document.getElementById("copyCmdBtn").addEventListener("click", function () {
+        var cmd = [
+          ".\\.venv\\Scripts\\python.exe -m pytest -q",
+          ".\\.venv\\Scripts\\python.exe scripts\\start_phoenix.py",
+          ".\\.venv\\Scripts\\python.exe -u scripts\\run_stage5.py --rescore-cached --phase full --workers 3 --skip-phoenix-experiments",
+          ".\\.venv\\Scripts\\python.exe scripts\\launch_app.py"
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(function () {
+            showToast("已复制本地验证与复现命令（pytest / Phoenix / Stage 5 / Gradio）");
+          }).catch(function () {
+            showToast("请从 GitHub README 复制本地复现命令");
+          });
+        } else {
+          showToast("请从 GitHub README 复制本地复现命令");
+        }
+      });
+
+      // Keyboard Left/Right support on stage & chart tablists
+      function bindTablistArrows(selector) {
+        var items = Array.prototype.slice.call(document.querySelectorAll(selector));
+        items.forEach(function (el, idx) {
+          el.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            var nextIdx = e.key === "ArrowRight" ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+            items[nextIdx].focus();
+            items[nextIdx].click();
+          });
+        });
+      }
+      bindTablistArrows(".stage-btn");
+      bindTablistArrows(".tab-btn");
+
+      // Lightbox zoom
+      var zoomModal = document.getElementById("zoomModal");
+      var zoomBody = zoomModal.querySelector(".modal-body");
+      var zoomImg = document.getElementById("zoomImg");
+      var zoomTitle = document.getElementById("zoomTitle");
+      var zoomClose = document.getElementById("zoomClose");
+
+      function openZoom(frame) {
+        zoomImg.src = frame.getAttribute("data-zoom-src");
+        zoomTitle.textContent = frame.getAttribute("data-zoom-title") || "实证图表预览";
+        zoomBody.classList.toggle("dark-frame", frame.getAttribute("data-zoom-dark") === "true");
+        zoomModal.classList.add("open");
+      }
+
+      document.querySelectorAll(".chart-frame").forEach(function (frame) {
+        frame.addEventListener("click", function () { openZoom(frame); });
+        frame.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openZoom(frame);
+          }
+        });
+      });
+
+      function closeZoom() {
+        zoomModal.classList.remove("open");
+        zoomBody.classList.remove("dark-frame");
+        zoomImg.src = "";
+      }
+
+      zoomClose.addEventListener("click", closeZoom);
+      zoomModal.addEventListener("click", function (e) {
+        if (e.target === zoomModal) closeZoom();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && zoomModal.classList.contains("open")) {
+          closeZoom();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

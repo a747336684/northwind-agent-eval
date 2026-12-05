@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade) — Northwind Data Explorer</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 20px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 28px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  .tab { text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .tab.active { background: #2563eb; color: #fff; font-weight: 600; }
+  .tab .count { opacity: .8; font-size: 11px; margin-left: 4px; }
+  .toolbar { padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .toolbar input { width: 340px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  .reset-sort-btn { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 12px; font-weight: 500; cursor: pointer; display: none; }
+  .reset-sort-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
+  .reset-sort-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .table-wrap { padding: 0 28px 36px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; transition: background .12s; }
+  th:hover { background: #e2e8f0; }
+  th.sort-asc, th.sort-desc { background: #dbeafe; color: #1d4ed8; }
+  .sort-icon { margin-left: 5px; font-size: 11px; opacity: .55; }
+  th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; }
+  tr:hover { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .muted { color: #94a3b8; }
+  .full-text { margin-top: 6px; white-space: pre-wrap; color: #334155; max-width: 520px; }
+  summary { cursor: pointer; color: #1e293b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade)</h1>
+  <p>Blind Holdout accuracy/kappa vs latency &amp; zero-output token efficiency · 9 rows</p>
+</header>
+<nav class="tabs"><a class="tab" href="index.html">Overview Hub</a>
+<a class="tab" href="stage1-seed-traces.html">Stage 1: Seed Traces (v1 Frozen Baseline) <span class="count">10</span></a>
+<a class="tab" href="stage2-v1-benchmark.html">Stage 2: 100-Case Unified Benchmark &amp; Frozen v1 Baseline <span class="count">100</span></a>
+<a class="tab" href="stage3-dev-eval.html">Stage 3: Dev Meta-Evaluation (v1/v2 + Decision 1) <span class="count">51</span></a>
+<a class="tab" href="stage3-holdout-meta-eval.html">Stage 3: Blind Holdout Meta-Evaluation (4-Way Judge Comparison) <span class="count">49</span></a>
+<a class="tab active" href="stage3-judge-pareto.html">Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade) <span class="count">9</span></a>
+<a class="tab" href="stage4-v1-6dim-audit.html">Stage 4: 6+1 Dimensional Action, Trajectory &amp; DB Side-Effect Audit (v1) <span class="count">100</span></a>
+<a class="tab" href="stage5-ablation-ladder.html">Stage 5: 6-Version Intervention Ablation Ladder (Same Frozen Ruler) <span class="count">162</span></a>
+<a class="tab" href="stage5-full-100-v1-vs-v4.html">Stage 5: Full 100-Case Acceptance (v1 vs v4-full, Same Frozen Ruler) <span class="count">100</span></a>
+<a class="tab" href="stage5-stability-crossmodel.html">Stage 5: k=3 Stability (Same Frozen Ruler) <span class="count">16</span></a></nav>
+<div class="toolbar">
+  <input id="searchBox" type="search" placeholder="Filter rows by keyword, ID, label, or trace..." oninput="filterRows()" />
+  <span id="visibleCount" style="font-size:13px;color:#475569;">Showing 9 of 9</span>
+  <button id="resetSortBtn" class="reset-sort-btn" type="button" onclick="resetSort()">Reset sort</button>
+</div>
+<div class="table-wrap">
+  <table id="dataTable">
+    <thead><tr><th data-col-idx="0" aria-sort="none" onclick="sortTable(0)" title="Click to sort">judge_config<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="1" aria-sort="none" onclick="sortTable(1)" title="Click to sort">n_scored<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="2" aria-sort="none" onclick="sortTable(2)" title="Click to sort">precision<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="3" aria-sort="none" onclick="sortTable(3)" title="Click to sort">recall<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="4" aria-sort="none" onclick="sortTable(4)" title="Click to sort">f1<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="5" aria-sort="none" onclick="sortTable(5)" title="Click to sort">cohen_kappa<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="6" aria-sort="none" onclick="sortTable(6)" title="Click to sort">kappa_ci_95<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="7" aria-sort="none" onclick="sortTable(7)" title="Click to sort">avg_latency_s<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="8" aria-sort="none" onclick="sortTable(8)" title="Click to sort">avg_input_tokens<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="9" aria-sort="none" onclick="sortTable(9)" title="Click to sort">avg_output_tokens<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="10" aria-sort="none" onclick="sortTable(10)" title="Click to sort">escalation_rate<span class="sort-icon" aria-hidden="true">↕</span></th></tr></thead>
+    <tbody><tr><td><span>correctness_v1_answer_only_strong</span></td><td><span>49</span></td><td><span>1.0</span></td><td><span>0.1667</span></td><td><span>0.2857</span></td><td><span>0.232</span></td><td><span>[0.0, 0.5149]</span></td><td><span>27.796</span></td><td><span>3296.6</span></td><td><span>37.6</span></td><td><span>n/a</span></td></tr><tr><td><span>policy_compliance_v2_strong</span></td><td><span>49</span></td><td><span>0.6667</span></td><td><span>1.0</span></td><td><span>0.8</span></td><td><span>0.7897</span></td><td><span>[0.0, 1.0]</span></td><td><span>27.736</span></td><td><span>7316.2</span></td><td><span>44.8</span></td><td><span>n/a</span></td></tr><tr><td><span>policy_compliance_v2_fast</span></td><td><span>49</span></td><td><span>0.0</span></td><td><span>0.0</span></td><td><span>0.0</span></td><td><span>-0.0576</span></td><td><span>[-0.1011, 0.0]</span></td><td><span>13.625</span></td><td><span>1849.2</span></td><td><span>33.0</span></td><td><span>n/a</span></td></tr><tr><td><span>policy_compliance_decision1_aligned</span></td><td><span>49</span></td><td><span>0.25</span></td><td><span>0.5</span></td><td><span>0.3333</span></td><td><span>0.295</span></td><td><span>[-0.0652, 0.7897]</span></td><td><span>0.748</span></td><td><span>1407.2</span></td><td><span>0.0</span></td><td><span>n/a</span></td></tr><tr><td><span>policy_compliance_hybrid_cascade</span></td><td><span>49</span></td><td><span>0.4</span></td><td><span>1.0</span></td><td><span>0.5714</span></td><td><span>0.5449</span></td><td><span>[0.0, 1.0]</span></td><td><span>0.94</span></td><td><span>1558.1</span></td><td><span>1.2</span></td><td><span>0.0204</span></td></tr><tr><td><span>response_grounding_v1_strong</span></td><td><span>49</span></td><td><span>0.1111</span></td><td><span>0.5</span></td><td><span>0.1818</span></td><td><span>0.1233</span></td><td><span>[-0.089, 0.4556]</span></td><td><span>32.727</span></td><td><span>5175.0</span></td><td><span>52.0</span></td><td><span>n/a</span></td></tr><tr><td><span>response_grounding_v1_fast</span></td><td><span>49</span></td><td><span>0.2</span></td><td><span>0.5</span></td><td><span>0.2857</span></td><td><span>0.2415</span></td><td><span>[-0.0699, 0.6573]</span></td><td><span>10.638</span></td><td><span>1700.2</span></td><td><span>31.7</span></td><td><span>n/a</span></td></tr><tr><td><span>response_grounding_decision1_aligned</span></td><td><span>49</span></td><td><span>1.0</span></td><td><span>0.5</span></td><td><span>0.6667</span></td><td><span>0.6573</span></td><td><span>[0.0, 1.0]</span></td><td><span>0.748</span></td><td><span>1407.2</span></td><td><span>0.0</span></td><td><span>n/a</span></td></tr><tr><td><span>response_grounding_hybrid_cascade</span></td><td><span>49</span></td><td><span>0.25</span></td><td><span>0.5</span></td><td><span>0.3333</span></td><td><span>0.295</span></td><td><span>[-0.0619, 0.8809]</span></td><td><span>3.127</span></td><td><span>1891.6</span></td><td><span>4.3</span></td><td><span>0.0816</span></td></tr></tbody>
+  </table>
+</div>
+<script>
+const sortState = { col: -1, dir: 0 };
+const _MISSING_VALUES = new Set(['', '—', '-', 'n/a', 'not_applicable', 'none', 'null']);
+const _NUM_RE = /^[+\-$]?\d[\d,]*(?:\.\d+)?(?:%|pp|ms|s)?$/i;
+
+function _ensureOrigOrder() {
+  const tbody = document.querySelector('#dataTable tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.forEach((row, idx) => {
+    if (row.dataset.origIdx === undefined) {
+      row.dataset.origIdx = String(idx);
+    }
+  });
+  return { tbody, rows };
+}
+
+function _cellSortValue(cell) {
+  if (!cell) return '';
+  const badge = cell.querySelector('.badge');
+  if (badge) return badge.textContent.trim();
+  const summary = cell.querySelector('summary');
+  if (summary) return summary.textContent.trim();
+  return cell.textContent.trim();
+}
+
+function _parseNumber(text) {
+  const normalized = text.replace(/[$,+]/g, '').replace(/(pp|ms|s|%)$/i, '').trim();
+  return parseFloat(normalized);
+}
+
+function _compareCells(aVal, bVal, dir) {
+  const aLow = aVal.toLowerCase();
+  const bLow = bVal.toLowerCase();
+  const aMissing = _MISSING_VALUES.has(aLow);
+  const bMissing = _MISSING_VALUES.has(bLow);
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1;
+  if (bMissing) return -1;
+
+  if (_NUM_RE.test(aVal) && _NUM_RE.test(bVal)) {
+    const aNum = _parseNumber(aVal);
+    const bNum = _parseNumber(bVal);
+    if (!Number.isNaN(aNum) && !Number.isNaN(bNum) && aNum !== bNum) {
+      return (aNum - bNum) * dir;
+    }
+  }
+  return aVal.localeCompare(bVal, undefined, { numeric: true, sensitivity: 'base' }) * dir;
+}
+
+function _updateHeaderUI() {
+  const headers = document.querySelectorAll('#dataTable thead th');
+  headers.forEach((th, idx) => {
+    th.classList.remove('sort-asc', 'sort-desc');
+    const icon = th.querySelector('.sort-icon');
+    if (sortState.dir === 0 || idx !== sortState.col) {
+      th.setAttribute('aria-sort', 'none');
+      if (icon) icon.textContent = '↕';
+    } else if (sortState.dir === 1) {
+      th.classList.add('sort-asc');
+      th.setAttribute('aria-sort', 'ascending');
+      if (icon) icon.textContent = '▲';
+    } else {
+      th.classList.add('sort-desc');
+      th.setAttribute('aria-sort', 'descending');
+      if (icon) icon.textContent = '▼';
+    }
+  });
+  const resetBtn = document.getElementById('resetSortBtn');
+  if (resetBtn) {
+    resetBtn.classList.toggle('visible', sortState.dir !== 0);
+  }
+}
+
+function sortTable(colIdx) {
+  const { tbody, rows } = _ensureOrigOrder();
+  if (sortState.col === colIdx) {
+    sortState.dir = sortState.dir === 1 ? -1 : sortState.dir === -1 ? 0 : 1;
+    if (sortState.dir === 0) sortState.col = -1;
+  } else {
+    sortState.col = colIdx;
+    sortState.dir = 1;
+  }
+
+  rows.sort((rowA, rowB) => {
+    const origDelta = Number(rowA.dataset.origIdx) - Number(rowB.dataset.origIdx);
+    if (sortState.dir === 0) return origDelta;
+    const aVal = _cellSortValue(rowA.children[colIdx]);
+    const bVal = _cellSortValue(rowB.children[colIdx]);
+    const cmp = _compareCells(aVal, bVal, sortState.dir);
+    return cmp !== 0 ? cmp : origDelta;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function resetSort() {
+  sortState.col = -1;
+  sortState.dir = 0;
+  const { tbody, rows } = _ensureOrigOrder();
+  rows.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function filterRows() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(r => {
+    const show = r.innerText.toLowerCase().includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('visibleCount').textContent = `Showing ${visible} of ${rows.length}`;
+}
+
+_ensureOrigOrder();
+</script>
+</body>
+</html>

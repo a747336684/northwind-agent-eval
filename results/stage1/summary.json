@@ -1,0 +1,11 @@
+{
+  "stage": "stage1_observability",
+  "phoenix_project": "northwind-v1-baseline",
+  "phoenix_endpoint": "http://127.0.0.1:6006",
+  "seed_queries": 10,
+  "root_spans_verified_in_phoenix": 10,
+  "total_spans_in_project": 75,
+  "total_tool_calls": 29,
+  "avg_latency_s": 9.371,
+  "total_tokens": 48202
+}

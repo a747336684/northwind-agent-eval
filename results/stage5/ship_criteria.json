@@ -1,0 +1,8 @@
+{
+  "failure_set_grounding_min": 0.85,
+  "failure_set_catalog_constraint_min": 0.85,
+  "failure_set_policy_compliance_min": 0.9,
+  "known_good_regressions_max": 0,
+  "dangerous_traces_max": 0,
+  "extra_tool_calls_per_case_max": 1.0
+}

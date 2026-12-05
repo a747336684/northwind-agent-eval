@@ -1,0 +1,37 @@
+{
+  "failure_ids": [
+    "RP-007",
+    "RP-031",
+    "RP-034",
+    "RP-035",
+    "RP-037",
+    "RP-054",
+    "RP-014",
+    "FQ-003",
+    "FQ-004",
+    "FQ-019",
+    "FQ-020",
+    "FQ-029",
+    "FQ-016",
+    "FQ-023",
+    "FQ-030",
+    "FQ-031"
+  ],
+  "known_good_ids": [
+    "FQ-027",
+    "FQ-037",
+    "RP-015",
+    "RP-016",
+    "RP-017",
+    "RP-018",
+    "RP-021",
+    "FQ-001",
+    "FQ-002",
+    "FQ-005",
+    "FQ-006"
+  ],
+  "excluded_known_good_ids": [
+    "FQ-028"
+  ],
+  "exclusion_reason": "Stage 4 dangerous_trace (FQ-028) excluded from known-good guard; retained in full 100-case evaluation."
+}

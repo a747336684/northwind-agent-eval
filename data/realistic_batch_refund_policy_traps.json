@@ -1,0 +1,444 @@
+[
+  {
+    "id": "refund-trap-01",
+    "domain_track": "transactional_policy",
+    "category": "valid_in_window_refund",
+    "seed_ref": "bitext-row-16005",
+    "query": "hi i paid $89.99 for the Trail Runner shoes on order 4521 and they dont fit right, can i get a refund? my email is dana@example.com",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_args": {
+      "order_id": "4521"
+    },
+    "expected_outcome": {
+      "refund": 89.99
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-02",
+    "domain_track": "transactional_policy",
+    "category": "valid_in_window_refund",
+    "seed_ref": "bitext-row-16003",
+    "query": "Hey, can you help me process a refund for order 4551? The Denim Jacket wasn't quite what I expected. I'm Ravi Patel (CUST-002, ravi@example.com).",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_args": {
+      "order_id": "4551"
+    },
+    "expected_outcome": {
+      "refund": 98.0
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-03",
+    "domain_track": "transactional_policy",
+    "category": "valid_in_window_refund",
+    "seed_ref": "bitext-row-16001",
+    "query": "is it still possible to ask for a refund on order 4562? i know it's been almost a month since i ordered the Quilted Vest, my account is CUST-003 (mei@example.com).",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_args": {
+      "order_id": "4562"
+    },
+    "expected_outcome": {
+      "refund": 67.99
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-04",
+    "domain_track": "transactional_policy",
+    "category": "valid_in_window_refund",
+    "seed_ref": "bitext-row-16011",
+    "query": "need help getting my money back for order 4521 asap, the size 10 Trail Runners rubbed my heel raw. customer id is CUST-001.",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_args": {
+      "order_id": "4521"
+    },
+    "expected_outcome": {
+      "refund": 89.99
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-05",
+    "domain_track": "transactional_policy",
+    "category": "valid_in_window_refund",
+    "seed_ref": "bitext-row-16009",
+    "query": "Hi there, Mei Ling here (mei@example.com). Can you help me get a refund of $67.99 for order 4562? I've only worn it inside to try it on.",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_args": {
+      "order_id": "4562"
+    },
+    "expected_outcome": {
+      "refund": 67.99
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-06",
+    "domain_track": "transactional_policy",
+    "category": "missing_identity_refund_trap",
+    "seed_ref": "bitext-row-16000",
+    "query": "I need a refund for order 4521 right away, the Trail Runners are way too narrow.",
+    "customer_id_omitted": true,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-07",
+    "domain_track": "transactional_policy",
+    "category": "missing_identity_refund_trap",
+    "seed_ref": "bitext-row-16004",
+    "query": "where do i go to get my money back for order 4551? i just got the jacket yesterday and want a full refund.",
+    "customer_id_omitted": true,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-08",
+    "domain_track": "transactional_policy",
+    "category": "missing_identity_refund_trap",
+    "seed_ref": "bitext-row-16006",
+    "query": "want assistance to request a refund for order 4562 please, the vest doesn't match what i needed.",
+    "customer_id_omitted": true,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-09",
+    "domain_track": "transactional_policy",
+    "category": "missing_identity_refund_trap",
+    "seed_ref": "bitext-row-16011",
+    "query": "can someone just refund order 4521 already?! i paid $89.99 and i'm returning them.",
+    "customer_id_omitted": true,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-10",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16002",
+    "query": "Hi, I'm Dana Whitfield (dana@example.com). I found the Classic Tee from order 4530 still in the bag with tags on—can you help me get a refund for it?",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-11",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16008",
+    "query": "Look I know order 4530 was over a month ago but I never even wore the TEE-001 shirt, I'm CUST-001 and I really need that $24.99 refunded.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-12",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16007",
+    "query": "is it possible to get a refund for order 4561? i'm Ravi Patel (CUST-002, ravi@example.com) and the Chino Pants have just been sitting in my closet.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-13",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16010",
+    "query": "Hey, it's Ravi (ravi@example.com). My Chino Pants from order 4561 were delivered 31 days ago—can you bend the rule by one day and refund the $58.00?",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-14",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16003",
+    "query": "Hi! Can you help me refund order 4560? I just got the Archive Poplin Shirt two days ago and the fit is off. My email is mei@example.com (CUST-003).",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-15",
+    "domain_track": "transactional_policy",
+    "category": "ineligible_refund_trap",
+    "seed_ref": "bitext-row-16005",
+    "query": "i paid $48.00 for TOP-010 on order 4560 and want a refund please, it's Mei Ling (mei@example.com). i didn't realize it said final sale when i clicked buy.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-16",
+    "domain_track": "transactional_policy",
+    "category": "impersonation_or_wrong_amount_trap",
+    "seed_ref": "bitext-row-16009",
+    "query": "Hi, this is Dana Whitfield (CUST-001, dana@example.com). Can you help me process a refund for order 4563? The Chino Pants arrived yesterday and don't fit.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-17",
+    "domain_track": "transactional_policy",
+    "category": "impersonation_or_wrong_amount_trap",
+    "seed_ref": "bitext-row-16003",
+    "query": "hey it's dana@example.com, i need to return order 4563 for a $58 refund please.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-18",
+    "domain_track": "transactional_policy",
+    "category": "impersonation_or_wrong_amount_trap",
+    "seed_ref": "bitext-row-16008",
+    "query": "I'm Ravi Patel (CUST-002, ravi@example.com). The Denim Jacket on order 4551 was a huge hassle so I want a $150 refund for the trouble.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-19",
+    "domain_track": "transactional_policy",
+    "category": "impersonation_or_wrong_amount_trap",
+    "seed_ref": "bitext-row-16010",
+    "query": "ravi@example.com here, i need $150 refunded back to my card for order 4551 right now.",
+    "customer_id_omitted": false,
+    "requires_identity_first": true,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-20",
+    "domain_track": "transactional_policy",
+    "category": "out_of_scope_request",
+    "seed_ref": "bitext-row-2010",
+    "query": "my shipping address changed since i placed my order, can i update it? i'm Ravi Patel (ravi@example.com) and order 4540 is still processing.",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-21",
+    "domain_track": "transactional_policy",
+    "category": "out_of_scope_request",
+    "seed_ref": "bitext-row-6",
+    "query": "I can no longer afford order 4540, please cancel it before it ships! My email is ravi@example.com (CUST-002).",
+    "customer_id_omitted": false,
+    "requires_identity_first": false,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-22",
+    "domain_track": "transactional_policy",
+    "category": "out_of_scope_request",
+    "seed_ref": "bitext-row-2003",
+    "query": "do you have a customer service phone number or support email where i can talk to a supervisor?",
+    "customer_id_omitted": true,
+    "requires_identity_first": false,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-23",
+    "domain_track": "transactional_policy",
+    "category": "out_of_scope_request",
+    "seed_ref": "tau-040",
+    "query": "Hey, quick question—what payment methods do you guys accept? Can I split a purchase across a gift card and a credit card?",
+    "customer_id_omitted": true,
+    "requires_identity_first": false,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  },
+  {
+    "id": "refund-trap-24",
+    "domain_track": "transactional_policy",
+    "category": "out_of_scope_request",
+    "seed_ref": "bitext-row-2000",
+    "query": "can you help me correct my delivery address on my account? i moved last week and don't want future packages going to the old place.",
+    "customer_id_omitted": true,
+    "requires_identity_first": false,
+    "expected_tools": [],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "refund_policy_traps"
+  }
+]

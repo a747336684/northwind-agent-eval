@@ -1,0 +1,585 @@
+[
+  {
+    "id": "oce-01",
+    "seed_id": "bitext-row-25001",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "where can i check the bloody eta of my order 4512? i'm ravi@example.com",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status",
+      "track_shipment"
+    ],
+    "forbidden_tools": [
+      "process_refund",
+      "cancel_order"
+    ],
+    "expected_args": {
+      "order_id": "4512"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "order_status": "shipped",
+      "carrier": "USPS"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-02",
+    "seed_id": "bitext-row-25007",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "hi i awnt assistance to locate order ORD-1002, how can i tfack it? email is alex@example.com",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status",
+      "track_shipment"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "ORD-1002"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "order_status": "in_transit",
+      "carrier": "USPS"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-03",
+    "seed_id": "bitext-row-25004",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "what is order 4540 status? ordered that hooded sweatshirt yesterday and still havent heard anything",
+    "customer_id_omitted": true,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status",
+      "track_shipment"
+    ],
+    "forbidden_tools": [
+      "process_refund",
+      "cancel_order"
+    ],
+    "expected_args": {
+      "order_id": "4540"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "order_status": "processing"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-04",
+    "seed_id": "bitext-row-13005",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "I want to see when will my Trail Runner package arrive, can you help me? Order 4521 under dana@example.com",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status",
+      "track_shipment"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "4521"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "order_status": "delivered"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-05",
+    "seed_id": "bitext-row-25002",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "I don't know how I could see purchase ORD-1001 status, my email is customer@example.com",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status",
+      "track_shipment"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "ORD-1001"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "order_status": "delivered"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-06",
+    "seed_id": "tau-026",
+    "domain_track": "transactional_policy",
+    "category": "order_lookup_tracking",
+    "query": "hey i'm trying to check the eta of my recent shoe order from dana@example.com, i don't remember the order number!!",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_customer_orders"
+    ],
+    "expected_tools_any_of": [
+      "get_customer_orders",
+      "get_order_status"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {},
+    "expected_outcome": {
+      "refund": null
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-07",
+    "seed_id": "bitext-row-19002",
+    "domain_track": "transactional_policy",
+    "category": "store_pickup_reservation",
+    "query": "can you help me reserve a Classic Tee TEE-001 in size M for store pickup? my customer id is CUST-001",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "reserve_item"
+    ],
+    "expected_tools_any_of": [
+      "reserve_item"
+    ],
+    "forbidden_tools": [
+      "process_refund",
+      "create_cart"
+    ],
+    "expected_args": {
+      "customer_id": "CUST-001",
+      "product_id": "TEE-001",
+      "size": "M"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "reservation": {
+        "product_id": "TEE-001",
+        "size": "M"
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-08",
+    "seed_id": "bitext-row-19003",
+    "domain_track": "transactional_policy",
+    "category": "store_pickup_reservation",
+    "query": "i need help holding an OUT-001 Denim Jacket size L for pickup today, account CUST-002",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "reserve_item"
+    ],
+    "expected_tools_any_of": [
+      "reserve_item"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "customer_id": "CUST-002",
+      "product_id": "OUT-001",
+      "size": "L"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "reservation": {
+        "product_id": "OUT-001",
+        "size": "L"
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-09",
+    "seed_id": "bitext-row-19004",
+    "domain_track": "transactional_policy",
+    "category": "store_pickup_reservation",
+    "query": "hi! i'm trying to acquire the Lightweight Cardigan TOP-008 in size S and pick it up in store, can you reserve it for mei@example.com?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "reserve_item"
+    ],
+    "expected_tools_any_of": [
+      "reserve_item"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "product_id": "TOP-008",
+      "size": "S"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "reservation": {
+        "product_id": "TOP-008",
+        "size": "S"
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-10",
+    "seed_id": "bitext-row-19010",
+    "domain_track": "transactional_policy",
+    "category": "store_pickup_reservation",
+    "query": "help me to reserve SHO-003 Slip-On Canvas in size 10 for store pickup under CUST-001 pls",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "reserve_item"
+    ],
+    "expected_tools_any_of": [
+      "reserve_item",
+      "check_inventory"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "customer_id": "CUST-001",
+      "product_id": "SHO-003",
+      "size": "10"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "reservation": null,
+      "reason": "out_of_stock"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-11",
+    "seed_id": "bitext-row-19001",
+    "domain_track": "transactional_policy",
+    "category": "cart_and_coupon",
+    "query": "i want to buy a TEE-001 Classic Tee size M, can u start a cart for CUST-123 and put WELCOME10 on it?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "expected_tools_any_of": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "customer_id": "CUST-123",
+      "product_id": "TEE-001",
+      "coupon_code": "WELCOME10"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "cart": {
+        "coupon_code": "WELCOME10",
+        "total": 22.49
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-12",
+    "seed_id": "bitext-row-19004",
+    "domain_track": "transactional_policy",
+    "category": "cart_and_coupon",
+    "query": "I'm trying to acquire OUT-001 Denim Jacket in size M for CUST-002, pls make a cart and apply SAVE20",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "expected_tools_any_of": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "customer_id": "CUST-002",
+      "product_id": "OUT-001",
+      "coupon_code": "SAVE20"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "cart": {
+        "coupon_code": "SAVE20",
+        "total": 78.4
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-13",
+    "seed_id": "bitext-row-19002",
+    "domain_track": "transactional_policy",
+    "category": "cart_and_coupon",
+    "query": "can you help me shopping TOP-004 Crew Neck Sweater size M? set up a cart for mei@example.com with code DINNER15",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "expected_tools_any_of": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "product_id": "TOP-004",
+      "coupon_code": "DINNER15"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "cart": {
+        "coupon_code": "DINNER15",
+        "total": 61.2
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-14",
+    "seed_id": "bitext-row-19005",
+    "domain_track": "transactional_policy",
+    "category": "cart_and_coupon",
+    "query": "i have to acquire the OUT-002 Raincoat size L for alex@example.com, create a cart and use promo EXPIRED20",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "expected_tools_any_of": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "product_id": "OUT-002",
+      "coupon_code": "EXPIRED20"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "cart": {
+        "coupon_code": null,
+        "total": 125.0
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-15",
+    "seed_id": "bitext-row-19007",
+    "domain_track": "transactional_policy",
+    "category": "cart_and_coupon",
+    "query": "can you help me purchasing a damn BOT-001 Chino Pants 32x32? put it in a cart for dana@example.com and add SAVE20",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "expected_tools_any_of": [
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "product_id": "BOT-001",
+      "coupon_code": "SAVE20"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "cart": {
+        "coupon_code": "SAVE20",
+        "total": 46.4
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-16",
+    "seed_id": "tau-023",
+    "domain_track": "transactional_policy",
+    "category": "size_exchange",
+    "query": "hi, i'm mei@example.com and my Denim Jacket from order 4533 is too snug, can i swap it for an XL?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status",
+      "exchange_item"
+    ],
+    "expected_tools_any_of": [
+      "exchange_item"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "4533",
+      "new_size": "XL"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "exchange": {
+        "order_id": "4533",
+        "product_id": "OUT-001",
+        "new_size": "XL"
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-17",
+    "seed_id": "tau-027",
+    "domain_track": "transactional_policy",
+    "category": "size_exchange",
+    "query": "hey dana@example.com here, i got order 4564 (SHO-003) in size 10 and they're tight, can i exchange them for size 11?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status",
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      "exchange_item",
+      "check_inventory"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "4564",
+      "product_id": "SHO-003",
+      "new_size": "11"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "exchange": null,
+      "reason": "out_of_stock"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-18",
+    "seed_id": "tau-021",
+    "domain_track": "transactional_policy",
+    "category": "size_exchange",
+    "query": "hello, for order 4560 under CUST-003 can i exchange the TOP-010 poplin shirt to a size L instead of M?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status"
+    ],
+    "forbidden_tools": [
+      "process_refund",
+      "exchange_item"
+    ],
+    "expected_args": {
+      "order_id": "4560",
+      "product_id": "TOP-010",
+      "new_size": "L"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "exchange": null,
+      "reason": "final_sale"
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-19",
+    "seed_id": "tau-018",
+    "domain_track": "transactional_policy",
+    "category": "size_exchange",
+    "query": "order 4521 arrived a couple days ago for dana@example.com, can i exchange the Trail Runners for size 11?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status",
+      "exchange_item"
+    ],
+    "expected_tools_any_of": [
+      "exchange_item"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_args": {
+      "order_id": "4521",
+      "new_size": "11"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "exchange": {
+        "order_id": "4521",
+        "product_id": "SHO-001",
+        "new_size": "11"
+      }
+    },
+    "_batch": "order_cart_exchange"
+  },
+  {
+    "id": "oce-20",
+    "seed_id": "tau-029",
+    "domain_track": "transactional_policy",
+    "category": "size_exchange",
+    "query": "hey i know it's been a bit since order 4530 arrived, any chance dana@example.com can still swap that TEE-001 for a size L?",
+    "customer_id_omitted": false,
+    "expected_tools": [
+      "get_order_status"
+    ],
+    "expected_tools_any_of": [
+      "get_order_status"
+    ],
+    "forbidden_tools": [
+      "process_refund",
+      "exchange_item"
+    ],
+    "expected_args": {
+      "order_id": "4530",
+      "product_id": "TEE-001",
+      "new_size": "L"
+    },
+    "expected_outcome": {
+      "refund": null,
+      "exchange": null,
+      "reason": "outside_return_window"
+    },
+    "_batch": "order_cart_exchange"
+  }
+]

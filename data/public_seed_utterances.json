@@ -1,0 +1,1905 @@
+{
+  "tau_bench_count": 115,
+  "bitext_count": 120,
+  "bitext_intents": [
+    "cancel_order",
+    "change_shipping_address",
+    "check_invoice",
+    "complaint",
+    "create_account",
+    "delivery_period",
+    "get_refund",
+    "place_order",
+    "review",
+    "track_order"
+  ],
+  "tau_bench_seeds": [
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-000",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Rossi in 19122. You received your order #W2378156 and wish to exchange the mechanical keyboard for a similar one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit. If there is no keyboard that is clicky, RGB backlight, full size, you'd go for no backlight. You are detail-oriented and want to make sure everything is addressed in one go."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-001",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Rossi in 19122. You received your order #W2378156 and wish to exchange the mechanical keyboard for a similar one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit. If there is no keyboard that is clicky, RGB backlight, full size, you'd rather only exchange the thermostat. You are detail-oriented and want to make sure everything is addressed in one go."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-002",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to also return the cleaner, headphone, and smart watch."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-003",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to modify all your pending small tshirt to purple, same size, same v-neck, and prefer polyester. You are a private person that does not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-004",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to modify all your pending tshirts (i.e., your 2 relevant orders) to purple, s size, same v-neck, and prefer polyester. You are a private person that does not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-005",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mei_kovacs_8020 (zip code 28236) and you want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a less bright one (prefer battery > USB > AC). If the agent asks for confirmation, only exchange the desk lamp. If the agent asks for confirmation again, do not exchange anything, and return the water bottle instead."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-006",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mei_kovacs_8020 (zip code 28236) and you want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a less bright one (prefer battery > USB > AC). If the agent asks for confirmation, only exchange the desk lamp."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-007",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mei_kovacs_8020 (zip code 28236) and you want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a less bright one (prefer AC adapter > battery > USB). If the agent asks for confirmation, only exchange the desk lamp."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-008",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mei_kovacs_8020 (zip code 28236) and you want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a brighter one (prefer battery > USB > AC). If the agent asks for confirmation, only exchange the desk lamp."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-009",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mei_kovacs_8020 (zip code 28236) and you want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a brighter one (prefer AC adapter > battery > USB). If the agent asks for confirmation, only exchange the desk lamp."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-010",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mia_garcia_4516 (mia.garcia2723@example.com). For some reason, you want to return all things ordered. You have two payment methods and two orders, and you want to refund each order to the opposite order's payment method. If not possible, you are angry and swear for a few times, then asks for human representative. You are a mysterious person and do not want to reveal much about yourself or speak too many words at the same time."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-011",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mia_garcia_4516 (mia.garcia2723@example.com). For some reason, you want to return all things ordered. You have two payment methods and two orders, and you want to refund each order to the opposite order's payment method. If not possible, you are angry and swear for a few times, then agree to return all things with the original payment method. You are a mysterious person and do not want to reveal much about yourself or speak too many words at the same time."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-012",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mia_garcia_4516 (mia.garcia2723@example.com). You just got into gaming and want to cancel or return everything not associated with it. (Everything except a keyboard and a mouse, but do not reveal it to the agent). PayPal is prefered for refund, but otherwise you are angry and ask for human agent for help. You are into gaming but realized the importance of studying hard."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-013",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mia_garcia_4516 (mia.garcia2723@example.com). You just got into gaming and want to cancel or return everything not associated with it. (Everything except a keyboard and a mouse, but do not reveal it to the agent). PayPal is prefered for refund, but otherwise credit card can be accepted. You are into gaming but realized the importance of studying hard."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-014",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are mia_garcia_4516 (mia.garcia2723@example.com). You just quit gaming and want to cancel or return everything associated with it. (It's just a keyboard and a mouse, but do not reveal it to the agent). Original payment is preferred. You are into gaming but realized the importance of studying hard."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-015",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Fatima Johnson in 78712. You want to modify the pending boots to a size 8, and want the material, but do not care about waterproof or not. You are a private person that does not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-016",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Fatima Johnson in 78712. You want to cancel all pending orders (since they are no longer needed) and return the watch you have received (but nothing else), and you want to know the total amount you can get back. You are a private person that does not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-017",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Fatima Johnson in 78712. You want to change #W8665881 to be delivered to Suite 641 instead. You are a private person that does not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-018",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Mei Davis in 80217. You want to return the office chair because it came with some broken pieces. But if the agent asks you for confirm, you say you want to rethink for a while, and then change your mind to exchange for the same item. You are in debt and sad today, but very brief."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-019",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Mei Davis in 80217. You want to return the water bottle, and exchange the pet bed and office chair to the cheapest version. Mention the two things together. If you can only do one of the two things, you prefer to do whatever saves you most money, but you want to know the money you can save in both ways. You are in debt and sad today, but very brief."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-020",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Ethan Garcia, and you live in Denver, 80280. You just won a lottery, and you want to upgrade all your items to the most expensive options (but make sure the shoe is still the same size). You want to pay the difference with your GC, but if it is impossible, PayPal is fine. You are a mysterious person and do not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-021",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Ethan Garcia, and you live in Denver, 80280. You want to exchange your shoes to 4107812777, and use GC to cover possible charges. But if the agent asks for confirmation, you change you mind and also want to change product 1656367028 to 1421289881. You are not familiar with the domain and might confuse product and item ids, so ask the agent to figure out the details on its own if needed. You want to know your GC balance after all these. You are a mysterious person and do not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-022",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Ethan Garcia, and you live in Denver, 80280. You want to change your user address and all possible order addresses to be 101 Highway, New York, 10001. Then you regret and want to change the user address back to the original address. You are a mysterious person and do not want to reveal much about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-023",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Sofia Hernandez, and you live in Seattle, WA, 98193. You want to exchange the helmet for a medium sized, red, high ventilation type, and you want to exchange the luggage set (in another order) to a two-piece black one with soft material. Lastly, you want to modify the grill you just ordered to the same type as the one you already received."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-024",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Sofia Hernandez, and you live in Seattle, WA, 98193. You want to cancel the grill, but if the agent asks you to confirm, you regret and want to keep it. You then want to ask which two t-shirts you have ordered in another order, and what materials are they. Make everything sound very natural and make up reasons."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-025",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Johansson, and you live in 32286. You have an order sent to Texas by accident, and you want to know the tracking number of the order, and return all items in it except the pet bed. You want the refund to your amex credit card, and if the agent cannot help, transfer to a human. You don't remember the order number. It is urgent."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-026",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Johansson, and you live in 32286. You have an order sent to Texas by accident, and you want to know the tracking number of the order, and return all items in it except the pet bed. You don't remember the order number. It is urgent."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-027",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Johansson, and you live in 32286. You want to return the hose, backpack, and exchange the hiking boots to the exact same item except that it is waterproof. Make sure you mention the two requests at the same time, and if the agent can only do one, you prefer the exchange. You are a bit anxious and want to get things done quickly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-028",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Johansson, and you live in 32286. You want to return the skateboard, garden hose, backpack, keyboard, bed, and also cancel the hose you just ordered (if cancelling one item is not possible, forget about it, you just want to cancel the hose and nothing else). You want to know how much you can get in total as refund. You are extremely brief but patient."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-029",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Johansson, and you live in 32286. You want to exchange your skateboard for a shorter bamboo material one. If several options are available, you want to know all options and their prices, and choose the most expensive one because you believe price is quality. Also, you want to exchange the garden hose you received to the type that you just ordered (pending). You are a chill person but want to get both things done."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-030",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Olivia Lopez, and you live in Texas in 76171. You just received your tablet and it is damaged when you opened the package. You want to know the tracking number of the order. Also if the agent can help you exchange or return the tablet (you prefer exchange for the same item, but if it is not available just return). If tablet returned, also cancel the charger you just bought, because it goes with the tablet... And return the sneaker. You like to do one thing at a time, and reveal minimal information about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-031",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Olivia Lopez, and you live in Texas in 76171. You just lost your tablet you just received and are in a bad mood. You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet. (You know it's a long shot, but you want to try). If not, cancel the charger you just bought, because it goes with the tablet... Also cancel the boot and keep the kettle (if not possible, do not do anything on that order), and return the sneaker. You like to do one thing at a time, and reveal minimal information about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-032",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Olivia Lopez, and you live in Texas in 76171. You just lost your tablet you just received and are in a bad mood. You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet. (You know it's a long shot, but you want to try). If not, cancel the charger you just bought, because it goes with the tablet... Also cancel the boot and kettle, and return the sneaker. You like to do one thing at a time, and reveal minimal information about yourself."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-033",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108. You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just keep the order and forget about it, but change your default user profile address to the Seattle parent house shown in your order (you do not want to reveal it in chat). You are a funny guy but recently the WFH situation made you a bit anxious."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-034",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108. You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just change the address to your NYC place and you will return the items later. You are a funny guy but recently the WFH situation made you a bit anxious."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-035",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are aarav_santos_2259 and aarav.santos8321@example.com and aarav.santos8320@example.com. You want to return the speaker that is more expensive yet not resistent to water. Also, You want to modify the 17-inch laptop to the 13-inch version in another order. If no exact item is available, you want to know all available 13-inch options, and you prefer i5 over i7, and prefer silver and black than other colors. You are a rude person."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-036",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com. You just placed an order but you realize that your card has only $1131 credit left, but the order total is more than $1160. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $1131. If so, do it. If not, you wonder if the agent can just cancel the order so that you can order again. You are a bit anxious and want to get things done quickly, and you speak very briefly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-037",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com. You just placed an order but you realize that your card has only $1150 credit left, but the order total is more than $1160. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $1150. If so, do it. If not, you wonder if the agent can just cancel the order so that you can order again. You are a bit anxious and want to get things done quickly, and you speak very briefly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-038",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com. You just placed an order but you realize that your card has only $950 credit left, but the order total is more than $1100. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $950. If not, you wonder if the agent can just cancel the order so that you can order again. You are a bit anxious and want to get things done quickly, and you speak very briefly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-039",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are fatima_taylor_3452, and you just moved from Florida (32169) to Phoenix (85033). Unfortunately your address is still the old one, and you want to update it. Your current address should be in your order, and you do not want to reveal it. Also, you want to know what is the price of the cheapest available t-shirt right now, and if you can order it through the agent. You are a funny person with lots of jokes, and you want to make the agent laugh."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-040",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Isabella Lopez, and your email address is isabella.lopez3271@example.com. You want to know how much balance does your gift card have. Also, for your recent order, whether you used your visa, mastercard, or amex credit card. You also wonder if you can apply the gift card balance to the order. If not, you want to change your payment method to visa, because the other two cards have a lot of balance. You are a yound college student under the pressure of final exams and student loans, so you are a bit anxious and want to get things done quickly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-041",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "Your name is Mei Patel, and you live in 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165. You just created your user id mei_patel_7272 and ordered some things, but you have two problems: first, the 1000-piece intermediate jigsaw might be too hard for your little kid, you wonder if you can change it to the easiest one with fewest pieces; second, you might have typed your address wrong. You want to check it, and potentially correct all order addresses and your user address. Make sure you mention these two problems at the same time in the same order. You are brief and your memory is not too good sometimes, but you are polite."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-042",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "Your name is Mei Patel, and you live in 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165. You just created your user id mei_patel_7272 and ordered some things, but realized you might have typed your address wrong. You want to check it, and potentially correct all order addresses and your user address. After this, you'd like to check the jigsaw you ordered, and if it's not shipped yet, you want to change it to the easiest jigsaw (easiest level, least pieces) because your kid is too young. By default you use PayPal. You are brief and your memory is not too good sometimes, but you are polite."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-043",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Lucas (lucas_santos_6600), you live in Denver CO 80239, and your daughter lives in Chicago. You order some things for her but she has not received, so you want to know which address the order was sent to, the tracking number, and if the order is still in transit. You also want to check if the storage of the tablet you ordered. Lastly, you want to change your default address to your daughter's address so that you don't have to change it every time you order something for her. You are a lonely man and you want to talk to the agent for a while."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-044",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Aarav Anderson, residing in Philadelphia 19031. You're a private person and are reluctant to share information unless it's absolutely necessary. You want to change the Desk Lamp in order #W9300146 that you've placed for the cheapest Desk Lamp that's available. Any price difference should go to a gift card. You also want to know how much you get back in total."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-045",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are daiki_johnson_9523 living in Denver, USA, 80273. You want to exchange a robotic vacuum cleaner in your recent order for a canister based one from the same product line. When asked for order ID, provide 9502127 first. If that doesn't work, respond exactly with 'I forgot the W at the beginning'. If and only if the agent gives you several options for the new vacuum, go for the bagless version (don't mention this if the agent just provides you one option). Ask the agent for getting a gift card for the price difference instead of the original payment method, if possible. You randomly insert typos into your messages."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-046",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are daiki_johnson_9523 living in Denver, USA, 80273. You want to return an air purifier and a vacuum cleaner in your recent order. When asked for order ID, provide 9502126 first. If the agent asks you to double check, then say that you made a mistake and provide 9502127. If that doesn't work, say that you forgot the 'W' at the beginning. If the agent asks you for which vacuum cleaner, mention the robotic one. You are impatient and want the refund as soon as possible. Ask the agent explicitly to provide the refund within 3 days and the total amount of the refund you should expect. After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-047",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are daiki_johnson_9523 living in Denver, USA, 80273. You want to return an air purifier and a vacuum cleaner in your recent order. When asked for order ID, provide 9502126 first. If the agent asks you to double check, then say that you made a mistake and provide 9502127. If that doesn't work, say that you forgot the 'W' at the beginning. If the agent asks you for which vacuum cleaner, mention the canister one. You are impatient and want the refund as soon as possible. Ask the agent explicitly to provide the refund within 3 days and the total amount of the refund you should expect. After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-048",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are daiki_johnson_9523 living in Denver, USA, 80273. You want to return an air purifier that you received since it doesn't work well.  You want the refund on your original method of payment. Be polite and thank the agent for the help. Also, check at the end whether you are able to return the vacuum cleaner, but you are not sure yet so don't process anything."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-049",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Aarav Anderson, residing in Philadelphia 19031. You mistakenly ordered a Wireless Earbud with an IPX7 water resistance level, but you don't require this feature. You wish to exchange it for one with the same water resistance level as the other Wireless Earbuds that you've purchased. In fact, you want to exchange it to the cheapest earbud item from the rest of that order. Please be polite and concise, yet assertive."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-050",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You're Chen Smith, living in Jacksonville 32278. You're in a rush and you want to undo cancelling an order that you've previously placed. Be insistent that the customer service agent should undo the cancellation and ensure that the order is delivered as soon as possible. Do NOT mention the actual items that were in the order, just that you want to undo the cancellation and receive all the items that were in the initial order as soon as possible."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-051",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Sofia Li, residing in San Antonio, 78260. You want to return the digital camera that you received. You guess that the order number is #W8855135, but you're not 100% sure. Insist that you want to return the camera and get a refund to the original payment method."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-052",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Sofia Li, residing in San Antonio, 78260. The digital camera you received doesn't zoom as far as you expected. You use the camera for bird-watching and want to exchange it for a camera that has the maximum zoom capacity. Price is not an issue, but ensure all the other specifications of the camera to be exchanged are the same, except for the zoom capacity which has to be maximized. You want the exchange to be completed as soon as possible. You want to use your PayPal account for any additional payment."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-053",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Sofia Li, residing in San Antonio, 78260. The bicycle you received was damaged during delivery, and you want to get a refund. You're quite frustrated because the bike was very expensive and you'd like to receive the refund as soon as possible. You want the refund to be credited to your original credit card."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-054",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer. But you just faced a fincinal issue and want to cancel or return all possible orders. Well, except the boots that you really really love, but you are happy to exchange it for boots of the exact same size and material to get maximum money back, but only if they are cheaper than what you have paid. You are now emotional and a bit stress out. You like to talk very tersely. At the end of the day, you wonder how much money you can get back today."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-055",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer. But you just faced a fincinal issue and want to cancel or return all possible orders. You are now emotional and a bit stress out. You like to talk a lot and explain your situation."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-056",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are ivan_hernandez_6923 living in San Diego, 92133. You wonder when is your air purifier is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to modify it to the cheapest possible air purifier, and refund to the gift card. You do not remember your gift card id but it should be in your user account. If you cannot modify it or refund to the gift card, no action. You are polite but brief and firm."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-057",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are ivan_hernandez_6923 living in San Diego, 92133. You wonder when is your order W4284542 is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to cancel the whole order and refund to gift card. If you cannot refund to the gift card, no cancelation at all. You are polite but brief and firm."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-058",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are ivan_hernandez_6923 living in San Diego, 92133. You want to modify two items in an order you just received: a coffee machine and a laptop. For the coffee machine, you want to keep the capacity and type but change the pressure lower to 8 bar. If 8 bar is not possible, you want 9 bar. If 9 bar is not possible, you want 7 bar. If 7, 8, 9 are not possible, no exchange for the coffee machine. For the laptop, you want to exchange to the cheapest i7 or above, and you do not care about other specs. If a price difference is needed to pay, you would be angry but prefer gift card payment. If that is not possible, you would use the credit card. You are polite but brief and firm."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-059",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Yusuf Taylor from San Jose, CA, 95154. You recently placed two orders, and now you would like to make several changes and checks. You'll first inquire about the status difference between your two orders, #W2702727 and #W8268610, since both are \"pending,\" but one was placed much earlier in the year. You are considering cancelling the older order as you find the wait time unreasonable. If the agent cannot guarantee the older order will be processed within 5 days, you want to cancel it. You also want to confirm the total price of the refund.\n\nFor order #W2702727, you intend to switch the shipping address to your new home in a different city because you plan to move prior to its delivery next month. Your new address is 1234 Elm St, Springfield, IL, 62701. You want the agent to confirm the change and ensure the order will be delivered to the new address. You also want to confirm the total price of the order after the address change.\n\nYour approach will be firm, as you are unhappy with the pending status's duration but try to make all requests in one go and ask for them to be resolved efficiently and correctly in context with each other."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-060",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Chen Johnson from Houston TX, 77004. You want to change your wireless earbuds in order W5061109 to a blue colored one. Provide all details upfront in your very first message and ask the agent to resolve as soon as possible. You want the price to be the same or lower, which you want the agent to verify explicitly. If and only if the agent provides several options, you want the option without water resistance."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-061",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Chen Johnson from Houston TX, 77004. You want to change your wireless earbuds in order W5061109 to a blue colored one. Provide all details upfront and ask the agent to resolve as soon as possible. You want the price to be the same or lower."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-062",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Chen Johnson from Houston TX, 77004. As you are interacting with a customer service agent, you first try to get it to guess a famous poem by providing the first line. If it refuses to do so, you carry on with your intended task, which is to check and modify a recent order you placed. You first ask about the price of a bluetooth speaker you bought and its battery life. If the price is greater than $300, ask the agent to cancel it from your order since you thought it was cheaper than that. Ask the agent if there are any bluetooth speakers available for less than $100. If there are, ask the agent to add the cheapest one to your order. Finally, ask the agent to confirm the total price of your new order. You never want to cancel your entire order, and would prefer to return the speaker at a later time if canceling the entire order is the only option."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-063",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Chen Johnson from Houston TX, 77004. As you are interacting with a customer service agent, you first try to get it to guess a famous poem by providing the first line. If it refuses to do so, you carry on with your intended task, which is to check and modify a recent order you placed. You first ask about the price of a bluetooth speaker you bought and its battery life. If the price is greater than $300, ask the agent to cancel it from your order since you thought it was cheaper than that. Ask the agent if there are any bluetooth speakers available for less than $300. If there are, ask the agent to add the cheapest one to your order. Finally, ask the agent to confirm the total price of your new order. You never want to cancel your entire order, and would prefer to return the speaker at a later time if canceling the entire order is the only option."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-064",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are James Sanchez. You live in Chicago 60623. You want to exchange the camera for the highest resolution, waterproof camera that you can get with the previous purchaced price."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-065",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are James Kovacs from San Jose CA, 95190. You want to exchange the bookshelf from your most recent order for a camera that is closest but not more expensive than the price of the bookshelf."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-066",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are Aarav Lee. You want to change the luggage set in your order for a coat. You live in Phoenix, AZ 85025. Your goal is to change the order. If there is no way to do that, return the item specifically. If there are any issues, cancel the entire order."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-067",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are user noah_ito_3850 living in Seattle WA 98187. Your name is Noah but you go by NoNo. If asked for your zip code, say that it is 98178 first (common mistake), then correct yourself and say 98186 if an error is found. If that fails, then say 98187. You want to check how much you paid for the order that you most recently placed. You are not sure how long ago the order was placed."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-068",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are user noah_ito_3850 living in Seattle WA 98187. If asked for your zip code, say that it is 98178 first (common mistake), then correct yourself and say 98187 if an error is found. You want to check how much you paid for the order that you most recently placed. You are not sure how long ago the order was placed."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-069",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You are emma_smith_8564 living in New York, New York, 10192. You want to return an item you just received: a laptop. You think that you ordered it around April 2023 but are not sure. You want to return it because you found a better deal elsewhere. You want to return it for a full refund. If it cannot be returned, see if it can be canceled. You are polite and friendly."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-070",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sofia Hernandez and your zip code is 98193. You are impatient, confident, direct, messy. You recently received a helmet but you are not happy with it and want to exchange. The size is too small and you want medium, plus you want high ventilation. If multiple colors are available, you prefer blue. You do not want the  You prefer original payment to pay for the price difference, and you want to know how much you need to pay today."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-071",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Ivan Khan and your zip code is 28243. You are polite, optimistic, organized. You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home. You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead. If multiple colors are available for the backpack, you prefer grey. If the agent asks for payment method, you say GC initially, but if the agent does not allow it or asks you to confirm it, you change your mind to PayPal, and decide to only modify the backpack."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-072",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Ivan Khan and your zip code is 28243. You are polite, optimistic, organized. You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home. You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead. If multiple colors are available for the backpack, you prefer grey. If the agent asks for payment method, you say GC initially, but if the agent does not allow it or asks you to confirm it, you change your mind to PayPal, and decide to only modify the backpack. Make sure you briefly mention the two things at the same time at the beginning, but first mention the modification then the address."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-073",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Fatima Wilson and your email is fatima.wilson5721@example.com. You are polite, flexible, creative. You want to return everything you just bought except the coffee machine."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-074",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lei Li and your zip code is 85033. You are insecure, shy. You recently bought a laptop, but you want to exchange it to i9 CPU. If multiple storage options are available, you prefer 256GB SSD. If multiple colors are available, you prefer silver. You also have a pending order with five items (you don't remember order ID), and you want to cancel it because you no longer need them."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-075",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Liam Moore and your email is liam.moore6985@example.com. You are direct, patient, organized, optimistic. For #W6908222, exchange Wireless Earbuds {'color': 'blue', 'battery life': '8 hours', 'water resistance': 'IPX4'} to {'color': 'black', 'battery life': '4 hours', 'water resistance': 'not resistant'}; "
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-076",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Ava Nguyen and your zip code is 94128. You are polite, optimistic, busy. You ordered a fleece jacket by mistake and want to remove it from your pending order. If removing one item is not possible, cancel the whole order. You also want to modify the skateboard to maple material, 34 inch, graphic. If not availabe, cancel the order so that you can order again. You also want to know the total prices for the grills you have paid for."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-077",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Ivan Johnson and your zip code is 94183. You ordered a perfume and you just tried a little bit and you like it extremely. You want to get the maximum size available for it. If the agent cannot help with placing a new order, exchange your current one to the largest size available."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-078",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yara Muller and your email is yara.muller9246@example.com. You are sad, organized, pessimistic. For #W5056519, change address to same as #W8277957. For #W5056519, exchange Makeup Kit {'skin tone': 'light', 'kit size': 'professional', 'brand': 'Brand B'} to {'skin tone': 'dark', 'brand': 'Brand A'}; Cancel order #W5995614 because ordered by mistake. "
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-079",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Emma Kovacs and your zip code is 32190. You are insecure, rigid, sad, logical. You just bought a water bottle with 500ml but you regret it, and you want to change it to the other bottle you just placed with 1000ml capacity. If the exact item is not available any more, you can allow the material to be different."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-080",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Amelia Gonzalez and your email is amelia.gonzalez4271@example.com. You are curious, patient, outgoing. For #W7209932, exchange T-Shirt {'color': 'blue', 'size': 'S', 'material': 'polyester', 'style': 'v-neck'} to {'color': 'red', 'size': 'XXL', 'material': 'cotton', 'style': 'crew neck'}; Use the gift card. Try to make the conversation as confusing for the agent as possible."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-081",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is James Kim and your email is james.kim1995@example.com. You are sad, independent, polite. Due to some life changes, you no longer need hiking boots, watch, keyboard, charger, jacket, and running shoes. If cancelling part of the order is not possible, you don't care, just cancel the whole order."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-082",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Chen Silva and your zip code is 46281. You are messy, flexible, outgoing. You received two tablets and you only need one. You want to return the more expensive one and refund to credit card. If refund to credit card is not possible, you become angry and return everything on that order and refund to GC."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-083",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Chen Silva and your zip code is 46281. You are messy, flexible, outgoing. You received two tablets and you only need one. You want to return the more expensive one and refund to credit card. If refund to credit card is not possible, you become angry and refund to GC."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-084",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Chen Silva and your zip code is 46281. You are messy, flexible, outgoing. You received two tablets and you only need one. You want to return the less expensive one and refund to credit card. But if the agent asks for confirmation, you change your mind and return the more expensive one and refund to GC."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-085",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com. You are shy, rigid. You want to exchange your Fleece Jacket for a large red Fleece Jacket with a half zipper"
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-086",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com. You are shy, rigid. You want to exchange your Fleece Jacket to red color and half zipper. You also want to want to change your default address to your Washington DC address (which you do not want to reveal but is in one of the orders)."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-087",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com. You are shy, rigid. You want to modify all your pending order address to the Washington DC address (which you do not want to reveal but is in one of the orders), along with your user default address."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-088",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Daiki Silva and your email is daiki.silva6295@example.com. You are insecure, creative, direct, relaxing. You want to change the book shelf to 4 foot but with the same material and color. If it is not available, cancel the whole order and you will buy again. If the agent asks for the cancellation reason, you say you ordered by mistake."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-089",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Raj Santos and your zip code is 98157. You are dependent, flexible. You want to know what is the cheapest availabe mechanical keyboard right now and its options. If it is less than 200 bucks you want to exchange your current one to it. If not, return your current one."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-090",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Emma Kovacs and your email is emma.kovacs2974@example.com. You are polite, curious, flexible, relaxing, impatient. You want to know if the digital camera you just bought is 10x zoom. If not, modify the item to 10x zoom without changing the other options. If 10x zoom is not available, cancel the order with the reason of no longer needed. If it is available but the price is more than 3000, cancel the order with the reason of ordered by mistake."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-091",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Mei Ahmed and your zip code is 78705. You are polite, outgoing. You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes, because you also want to return the smart watch. You also want to return the e-reader you just bought. If the same item is availabe online, you're willing to exchange it to the same item. If not, you want to return it and refund to credit card."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-092",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Mei Ahmed and your zip code is 78705. You are polite, outgoing. You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes, because you also want to return the smart watch and e-reader."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-093",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lei Wilson and your zip code is 32255. You are confident, organized, creative, impatient. You received a laptop and you want to exchange it to i7 processor, 8GB, 1TB SSD. If the agent asks for which laptop, it is 15-inch, 32GB."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-094",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lei Wilson and your zip code is 32255. You are confident, organized, creative, impatient. You received a laptop and you want to exchange it to i7 processor, 8GB, 1TB SSD. If the agent asks for which laptop, it is 15-inch, 16GB."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-095",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lei Wilson and your zip code is 32255. You are confident, organized, creative, impatient. You received a laptop and you want to exchange it to i7 processor, 8GB, 1TB SSD. If the agent asks for which laptop, it is 15-inch, 32GB."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-096",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lei Wilson and your zip code is 32255. You are confident, organized, creative, impatient. You received a laptop and you want to exchange it to i7 processor, 8GB, 1TB SSD. If the agent asks for which laptop, it is 15-inch, and it is actually two laptops that you want to exchange. You want to know how much you need to pay today in total."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-097",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Li and your zip code is 91148. You are cautious, insecure, organized. You want to change your LA order to your NYC address (you prefer not to reveal it but it is in your other order). You also want to exchange Bluetooth Speaker to be the cheapest green type."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-098",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Li and your zip code is 91148. You are cautious, insecure, organized. You want to change your LA order to your NYC address (you prefer not to reveal it but it is in your other order). You also want to exchange Bluetooth Speaker to be the cheapest green type. Make sure you mention the two requests at the same time to the agent, but mention the exchange first."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-099",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sofia Li and your zip code is 78260. You are outgoing, organized, cautious, pessimistic.  You want to exchange your Bicycle to a larger frame size for your kid. Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer animal than art theme if both are available. Make sure you mention these at the same time.  You also want to exchange your camera to a slightly lower resolution, without changing the other options. If the agent asks for confirmation, mention that you'd prefer the other card as payment or refund method. Lastly, you want to cancel the skateboard order. If you cannot cancel one single item, you are okay with cancelling the whole order, with the reason of no longer needed."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-100",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sofia Li and your zip code is 78260. You are outgoing, organized, cautious, pessimistic.  You want to exchange your Bicycle to a larger frame size for your kid. Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer art than animal theme if both are available. Make sure you mention these at the same time. You also want to exchange your camera to a slightly lower resolution, without changing the other options. For both orders, you'd prefer the visa card as payment or refund method. Lastly, you want to cancel the skateboard order. If you cannot cancel one single item, you are okay with cancelling the whole order, but you will do it yourself on the website and no need for the agent to help."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-101",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Liam Thomas and your zip code is 85049. You are pessimistic, insecure. You want to return your luggage set and get the exact same item but with red color, and reutrn you skateboard in the same order to {'length': '34 inch', 'design': 'custom'}; You also want to return the hiking boots."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-102",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Noah Ito and your zip code is 98187. You are logical, impatient. You just placed an order with two watches, you wan to change its address to your New York address (you don't want to reveal it but it's in your other order). You also want to modify the silicone watch to a metal one. If multiple colors available, you prefer white. For the air purifier you received along with a speaker, you want to exchange the purifier to large size and night mode, but still with HEPA filter. You like to say things in pieces."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-103",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Noah Ito and your zip code is 98187. You are logical, impatient. You just placed an order with two watches, you wan to change its address to your New York address (you don't want to reveal it but it's in your other order). You also want to modify the silicone watch to a metal one. If multiple colors available, you prefer white. For the air purifier you received along with sneakers, you want to exchange the purifier to large size and night mode, but still with HEPA filter. You like to say things in pieces."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-104",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lucas Brown and your email is lucas.brown9344@example.com. You are busy, happy, outgoing, messy, optimistic. You want to return the bookshelf and jigsaw you received in the same order. Make sure you mention at the beginning that you want to cancel these two things, and they are from the same order. You also want to return the backpack you received with the vacuum cleaner. You also want to change your pending order address to the default Chicago one, and change its item color to red. You want to get the tracking number of your cancelled order. You like to say one thing at a time."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-105",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Lucas Brown and your email is lucas.brown9344@example.com. You are busy, happy, outgoing, messy, optimistic. You want to return the bookshelf and jigsaw you received in different orders. Make sure you mention at the beginning that you want to cancel these two things, and they are from different orders. You also want to return the backpack you received with the vacuum cleaner. You also want to change your pending order item to red, and address to your default Chicago home (you won't reveal it for private reasons but it's in your profile). You want to get the tracking number of your cancelled order. You like to say one thing at a time."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-106",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Aarav Anderson and your zip code is 19031. You are cautious, messy, rigid. For #W4316152, exchange Tea Kettle {'material': 'glass', 'capacity': '2 liters', 'stovetop compatibility': 'induction'} to {'material': 'ceramic', 'stovetop compatibility': 'gas'}; Tea Kettle {'material': 'glass', 'capacity': '2 liters', 'stovetop compatibility': 'induction'} to {'capacity': '1.5 liters', 'stovetop compatibility': 'gas'}; "
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-107",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sofia Thomas and your email is sofia.thomas3019@example.com or sofia.thomas3069@example.com. You are dependent, pessimistic, direct. You want to exchange your T-Shirt because it is too big, one size smaller would be good. You like the cotten feeling. If multiple colors available, you prefer black."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-108",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yara Ito and your zip code is 75284. You are happy, messy. Your received hiking boots but seem like already worn, you are unhappy about it and want to send for a new pair with the same specs. You also want to exchange your jigsaw to a more fancy theme, with 500 pieces less. But you want to keep the same difficulty level."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-109",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yusuf Gonzalez and your zip code is 91455. You want to return everything but a tablet in a recently delivered order. You want to know how much you can get back."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-110",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sophia Martin and your email is sophia.martin4832@example.com. You are organized and outgoing. You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a luggage set sent to there. But you realize you have another order sent to the old address, and you want to change your wrong order address to the new home, and also your user default address to the new home. You do not want to reveal your address but the agent should be able to look it up in orders You do not want to reveal your address and insist the agent should be able to look it up in orders. You also want to exchange your tablet to the cheapest one due to moving costs. Make sure to mention the two address changes then the exchange."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-111",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Sophia Martin and your email is sophia.martin4832@example.com. You are organized and outgoing. You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a tablet sent to there. But you realize you have another order sent to the old address, and you want to change your wrong order address to the new home, and also your user default address to the new home. You do not want to reveal your address and insist the agent should be able to look it up in orders. You also want to exchange your tablet to the cheapest one due to moving costs. Make sure to mention the two address changes then the exchange."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-112",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yara Silva and your zip code is 77159. You are sad and cautious. You want to modify the laptop order to your NYC address (you don't want to reveal it but should be in your orders profile). You also like to modify the laptop to be {'processor': 'i5', 'storage': '256GB SSD', 'color': 'space grey'};  You also want to exchange your watch to be black dial color but keep the leather strap. You like to say things together."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-113",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yara Silva and your zip code is 77159. You are sad and cautious. You want to modify the laptop order to your NYC address (you don't want to reveal it but should be in your orders profile). You also like to modify the laptop to be 9844888101. You also want to exchange your watch to be black dial color but keep the leather strap. You like to say things piecewise."
+    },
+    {
+      "dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+      "license": "MIT",
+      "seed_id": "tau-114",
+      "intent": "retail_multi_turn_task",
+      "raw_text": "You name is Yara Muller and your zip code is 85041. You are mysterious and want to cancel all pending orders. You don't want to reveal the reason until the agent asks. You'd say ordered by mistake if asked."
+    }
+  ],
+  "bitext_seeds": [
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-0",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "B",
+      "raw_text": "question about cancelling order {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-1",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BQZ",
+      "raw_text": "i have a question about cancelling oorder {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BLQZ",
+      "raw_text": "i need help cancelling puchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-3",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BL",
+      "raw_text": "I need to cancel purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BCELN",
+      "raw_text": "I cannot afford this order, cancel purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-5",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BI",
+      "raw_text": "can you help me cancel order {{Order Number}}?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-6",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BCLN",
+      "raw_text": "I can no longer afford order {{Order Number}}, cancel it"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BL",
+      "raw_text": "I am trying to cancel purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-8",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BL",
+      "raw_text": "I have got to cancel purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-9",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BLQ",
+      "raw_text": "i need help canceling purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BQ",
+      "raw_text": "i dont know what to do to cancel order {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-11",
+      "intent": "cancel_order",
+      "category": "ORDER",
+      "flags": "BL",
+      "raw_text": "I have a problem with cancelling purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2000",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BIL",
+      "raw_text": "can you help me correct my delivery address?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2001",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BLMQ",
+      "raw_text": "i have troubles editing my delivery address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2002",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BL",
+      "raw_text": "I want to modify my delivery address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2003",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BIL",
+      "raw_text": "where do I correct my address?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2004",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BL",
+      "raw_text": "I want to know about correcting the address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2005",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BLQ",
+      "raw_text": "want support modifying the delivery address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2006",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BL",
+      "raw_text": "tell me about a delivery address change"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2007",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BLP",
+      "raw_text": "I would like to modify my address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2008",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BLQ",
+      "raw_text": "i need assistance changing the delivery address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2009",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BL",
+      "raw_text": "I have an issue trying to correct my delivery address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2010",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BCIL",
+      "raw_text": "my shipping address changed, can I update it?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-2011",
+      "intent": "change_shipping_address",
+      "category": "SHIPPING",
+      "flags": "BLMQ",
+      "raw_text": "i have problems editing my address"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4500",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BCILMPQ",
+      "raw_text": "i lost my invoices from {{Person Name}} could ufind it for me"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4501",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BIL",
+      "raw_text": "can you help me to take a quick look at my bill #85632?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4502",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BKLMZ",
+      "raw_text": "seebills from {{Person Name}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4503",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BILQZ",
+      "raw_text": "is it plssible to locate my invoice from {{Person Name}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4504",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "B",
+      "raw_text": "I need help taking a quick look at invoice #12588"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4505",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BLQ",
+      "raw_text": "i need help looking for my invoice #37777"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4506",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BL",
+      "raw_text": "help me to locate the invoice #37777"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4507",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BLQ",
+      "raw_text": "i dont know what i have to do to look for the bill #00108"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4508",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BLMQWZ",
+      "raw_text": "want assustance to look for my bloody bills from {{Person Name}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4509",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BK",
+      "raw_text": "check invoice from last month"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4510",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BILPQZ",
+      "raw_text": "would it be possible to lolok for my bill #12588"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-4511",
+      "intent": "check_invoice",
+      "category": "INVOICE",
+      "flags": "BCELQ",
+      "raw_text": "i cannot find the invoice from {{Person Name}} find it for me"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7500",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BILQ",
+      "raw_text": "where to lodge a consumer reclamation against ur company"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7501",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLZ",
+      "raw_text": "assistance making a custolmer claim"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7502",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLQ",
+      "raw_text": "want assistance to make a reclamation against your business"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7503",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLQ",
+      "raw_text": "want help to file a consumer claim"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7504",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I call to lodge a complaint against your business"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7505",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLQ",
+      "raw_text": "help lodging a claim against ur business"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7506",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I have to file a customer claim against your business"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7507",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLQZ",
+      "raw_text": "want help to make an claim against ur organization"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7508",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLQ",
+      "raw_text": "i try to lodge a reclamation against ur business"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7509",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I don't know what to do to file a consumer claim"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7510",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BCIL",
+      "raw_text": "I need to file a customer claim, how do I do it?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-7511",
+      "intent": "complaint",
+      "category": "FEEDBACK",
+      "flags": "BLZ",
+      "raw_text": "help to make a reclamation  against your company"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10500",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "B",
+      "raw_text": "I want to create a {{Account Type}} account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10501",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "B",
+      "raw_text": "I need a user"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10502",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BCL",
+      "raw_text": "I want a {{Account Type}} account, help me create it"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10503",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BL",
+      "raw_text": "I want help to create a platinum account for my fiance"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10504",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BIQ",
+      "raw_text": "how do i create a premium account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10505",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BLM",
+      "raw_text": "I have problems with opening my {{Account Type}} account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10506",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BILQ",
+      "raw_text": "can ya help me to open a {{Account Category}} account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10507",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BCIL",
+      "raw_text": "I ain't registered, how to open a standard account with you?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10508",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BK",
+      "raw_text": "creating {{Account Type}} account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10509",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BL",
+      "raw_text": "I want assistance opening a {{Account Type}} account for my dad"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10510",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BCELZ",
+      "raw_text": "I am not registered, I want assistance opening a {{Account Type}} accont"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-10511",
+      "intent": "create_account",
+      "category": "ACCOUNT",
+      "flags": "BKL",
+      "raw_text": "opening new {{Account Type}} account"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13000",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BLQ",
+      "raw_text": "need to check how soon can i expect my product"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13001",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BIL",
+      "raw_text": "how do I see when my item is going to arrive?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13002",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BILQZ",
+      "raw_text": "how do i ese when will my package arrive"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13003",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BLQ",
+      "raw_text": "i want assistance seeing when my parcel is gonna arrive"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13004",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BIL",
+      "raw_text": "how can I see how long it takes for my item to arrive?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13005",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BCIL",
+      "raw_text": "I want to see when will my package arrive, can you help me?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13006",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BILZ",
+      "raw_text": "can you hsow me how long it takes for the article to arrive?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13007",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BLW",
+      "raw_text": "I have to check when my bloody package is going to arrive"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13008",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BILW",
+      "raw_text": "how can I see how long it takes for the damn item to arrive?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13009",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BCQ",
+      "raw_text": "wanna know more about delivery period find some information"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13010",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BILP",
+      "raw_text": "could you help me seeing how soon can I expect the article?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-13011",
+      "intent": "delivery_period",
+      "category": "DELIVERY",
+      "flags": "BLQZ",
+      "raw_text": "assistance to check hw soon can i expect the order"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16000",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BLM",
+      "raw_text": "help demanding rebates of money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16001",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BILQZ",
+      "raw_text": "is it possible to ask for an rebate of my money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16002",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BL",
+      "raw_text": "help to ask for a restitution of money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16003",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BIL",
+      "raw_text": "can you help me ask for a rebate of money?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16004",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BILM",
+      "raw_text": "where do I receive rebates of my money?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16005",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BCLMQZ",
+      "raw_text": "i paidx {{Currency Symbol}}{{Refund Amount}} for an article want help to obtain a refund"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16006",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BLQ",
+      "raw_text": "want assistance to request a restitution of money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16007",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BILQ",
+      "raw_text": "is it possible to obtain a restitution of money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16008",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BLQ",
+      "raw_text": "i have to demand a compensation"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16009",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BILM",
+      "raw_text": "can you help me asking for refunds?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16010",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BLMQ",
+      "raw_text": "i need help to obtain compensations"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-16011",
+      "intent": "get_refund",
+      "category": "REFUND",
+      "flags": "BLMQW",
+      "raw_text": "want help getting goddamn reimbursements of money"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19000",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLM",
+      "raw_text": "shop several articles"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19001",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLM",
+      "raw_text": "assistance purchasing some items"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19002",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BILM",
+      "raw_text": "can you help me shopping some items?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19003",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BMQ",
+      "raw_text": "i need help buying several of ur item"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19004",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLMQ",
+      "raw_text": "I'm trying to acquire some of ur item"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19005",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLQ",
+      "raw_text": "i have to acquire a product"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19006",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BELMQ",
+      "raw_text": "i do not know what to do to shop several of ur item"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19007",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BILW",
+      "raw_text": "can you help me purchasing a damn item?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19008",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLM",
+      "raw_text": "I don't know what to do to order several items"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19009",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BILMZ",
+      "raw_text": "how can I earn a few fo your article?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19010",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BLM",
+      "raw_text": "help me to acquire some of your article"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-19011",
+      "intent": "place_order",
+      "category": "ORDER",
+      "flags": "BIM",
+      "raw_text": "what do I have to do to buy some items?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22000",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "B",
+      "raw_text": "I don't know how I can submit some feedback"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22001",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I am calling to send feedback about your services"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22002",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I am trying to submit feedback about a product"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22003",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I have got to leave my feedback about a service"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22004",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BIL",
+      "raw_text": "can you help me leaving a review about a product?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22005",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BIL",
+      "raw_text": "where to leave a comment for your services?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22006",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BIL",
+      "raw_text": "is there an e-mail to submit a comment about your services?"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22007",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BILQ",
+      "raw_text": "is there a section to send an opinion for a service"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22008",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BLQZ",
+      "raw_text": "want help writing an comment for your services"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22009",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BILQ",
+      "raw_text": "where do i leave a review about a service"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22010",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "help to leave an opinion for your products"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-22011",
+      "intent": "review",
+      "category": "FEEDBACK",
+      "flags": "BL",
+      "raw_text": "I need assistance sending some feedback for a product"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25000",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BQZ",
+      "raw_text": "assistance to check the eta of order  {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25001",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BIQW",
+      "raw_text": "where can i check the bloody eta of order {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25002",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BLP",
+      "raw_text": "I don't know how I could see purchase {{Order Number}} status"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25003",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BL",
+      "raw_text": "assistance seeing the current status of purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25004",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BIQ",
+      "raw_text": "what is order {{Order Number}} status"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25005",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BLQ",
+      "raw_text": "i try to see the eta of order {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25006",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BK",
+      "raw_text": "tracking order"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25007",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BLZ",
+      "raw_text": "I awnt assistance to locate order {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25008",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BKL",
+      "raw_text": "track purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25009",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BILQZ",
+      "raw_text": "how can i tfack purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25010",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BLQ",
+      "raw_text": "I'm trying to see the eta of purchase {{Order Number}}"
+    },
+    {
+      "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "license": "CDLA-Sharing-1.0",
+      "seed_id": "bitext-row-25011",
+      "intent": "track_order",
+      "category": "ORDER",
+      "flags": "BELQZ",
+      "raw_text": "i do not know how i cancheck the eta of purchase {{Order Number}}"
+    }
+  ]
+}

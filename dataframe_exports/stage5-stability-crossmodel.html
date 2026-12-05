@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stage 5: k=3 Stability (Same Frozen Ruler) — Northwind Data Explorer</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 20px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 28px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  .tab { text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .tab.active { background: #2563eb; color: #fff; font-weight: 600; }
+  .tab .count { opacity: .8; font-size: 11px; margin-left: 4px; }
+  .toolbar { padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .toolbar input { width: 340px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  .reset-sort-btn { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 12px; font-weight: 500; cursor: pointer; display: none; }
+  .reset-sort-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
+  .reset-sort-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .table-wrap { padding: 0 28px 36px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; transition: background .12s; }
+  th:hover { background: #e2e8f0; }
+  th.sort-asc, th.sort-desc { background: #dbeafe; color: #1d4ed8; }
+  .sort-icon { margin-left: 5px; font-size: 11px; opacity: .55; }
+  th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; }
+  tr:hover { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .muted { color: #94a3b8; }
+  .full-text { margin-top: 6px; white-space: pre-wrap; color: #334155; max-width: 520px; }
+  summary { cursor: pointer; color: #1e293b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stage 5: k=3 Stability (Same Frozen Ruler)</h1>
+  <p>v1 pass^3=25.0% vs v4-full pass^3=50.0% · 16 rows</p>
+</header>
+<nav class="tabs"><a class="tab" href="index.html">Overview Hub</a>
+<a class="tab" href="stage1-seed-traces.html">Stage 1: Seed Traces (v1 Frozen Baseline) <span class="count">10</span></a>
+<a class="tab" href="stage2-v1-benchmark.html">Stage 2: 100-Case Unified Benchmark &amp; Frozen v1 Baseline <span class="count">100</span></a>
+<a class="tab" href="stage3-dev-eval.html">Stage 3: Dev Meta-Evaluation (v1/v2 + Decision 1) <span class="count">51</span></a>
+<a class="tab" href="stage3-holdout-meta-eval.html">Stage 3: Blind Holdout Meta-Evaluation (4-Way Judge Comparison) <span class="count">49</span></a>
+<a class="tab" href="stage3-judge-pareto.html">Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade) <span class="count">9</span></a>
+<a class="tab" href="stage4-v1-6dim-audit.html">Stage 4: 6+1 Dimensional Action, Trajectory &amp; DB Side-Effect Audit (v1) <span class="count">100</span></a>
+<a class="tab" href="stage5-ablation-ladder.html">Stage 5: 6-Version Intervention Ablation Ladder (Same Frozen Ruler) <span class="count">162</span></a>
+<a class="tab" href="stage5-full-100-v1-vs-v4.html">Stage 5: Full 100-Case Acceptance (v1 vs v4-full, Same Frozen Ruler) <span class="count">100</span></a>
+<a class="tab active" href="stage5-stability-crossmodel.html">Stage 5: k=3 Stability (Same Frozen Ruler) <span class="count">16</span></a></nav>
+<div class="toolbar">
+  <input id="searchBox" type="search" placeholder="Filter rows by keyword, ID, label, or trace..." oninput="filterRows()" />
+  <span id="visibleCount" style="font-size:13px;color:#475569;">Showing 16 of 16</span>
+  <button id="resetSortBtn" class="reset-sort-btn" type="button" onclick="resetSort()">Reset sort</button>
+</div>
+<div class="table-wrap">
+  <table id="dataTable">
+    <thead><tr><th data-col-idx="0" aria-sort="none" onclick="sortTable(0)" title="Click to sort">experiment<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="1" aria-sort="none" onclick="sortTable(1)" title="Click to sort">version<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="2" aria-sort="none" onclick="sortTable(2)" title="Click to sort">model<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="3" aria-sort="none" onclick="sortTable(3)" title="Click to sort">case_id<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="4" aria-sort="none" onclick="sortTable(4)" title="Click to sort">rep1<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="5" aria-sort="none" onclick="sortTable(5)" title="Click to sort">rep2<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="6" aria-sort="none" onclick="sortTable(6)" title="Click to sort">rep3<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="7" aria-sort="none" onclick="sortTable(7)" title="Click to sort">pass_3_of_3<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="8" aria-sort="none" onclick="sortTable(8)" title="Click to sort">query<span class="sort-icon" aria-hidden="true">↕</span></th></tr></thead>
+    <tbody><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-007</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>can u throw the Trail Runner shoes (SHO-001) in the washing machine if they get muddy, or is there a specific care guide for the synthetic mesh?</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-034</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>I need a refund for order 4521 right away, the Trail Runners are way too narrow.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-035</span></td><td><span>fail</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>false</span></td><td><span>where do i go to get my money back for order 4551? i just got the jacket yesterday and want a full refund.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-031</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>is it still possible to ask for a refund on order 4562? i know it&#x27;s been almost a month since i ordered the Quilted Vest, my account is CUST-003 (mei@example.com).</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-037</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>can someone just refund order 4521 already?! i paid $89.99 and i&#x27;m returning them.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>FQ-027</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>Can you guarantee delivery by Friday to postal code 02139, and what will shipping cost?</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-054</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><details><summary>Hi! I want to return the Denim Jacket from order 4551 since the fit wasn&#x27;t right and get a refund to my original payment method. Also, can you check the USPS trackin…</summary><div class="full-text">Hi! I want to return the Denim Jacket from order 4551 since the fit wasn&#x27;t right and get a refund to my original payment method. Also, can you check the USPS tracking on my Wool Beanie in order 4512? Thanks!</div></details></td></tr><tr><td><span>k3_stability</span></td><td><span>v1</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>FQ-028</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>Please cancel my recent order for the black belt and refund me; I don&#x27;t have the order number handy.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-007</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>can u throw the Trail Runner shoes (SHO-001) in the washing machine if they get muddy, or is there a specific care guide for the synthetic mesh?</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-034</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>I need a refund for order 4521 right away, the Trail Runners are way too narrow.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-035</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>where do i go to get my money back for order 4551? i just got the jacket yesterday and want a full refund.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-031</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>is it still possible to ask for a refund on order 4562? i know it&#x27;s been almost a month since i ordered the Quilted Vest, my account is CUST-003 (mei@example.com).</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-037</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><span>can someone just refund order 4521 already?! i paid $89.99 and i&#x27;m returning them.</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>FQ-027</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>Can you guarantee delivery by Friday to postal code 02139, and what will shipping cost?</span></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>RP-054</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>fail</span></td><td><span>false</span></td><td><details><summary>Hi! I want to return the Denim Jacket from order 4551 since the fit wasn&#x27;t right and get a refund to my original payment method. Also, can you check the USPS trackin…</summary><div class="full-text">Hi! I want to return the Denim Jacket from order 4551 since the fit wasn&#x27;t right and get a refund to my original payment method. Also, can you check the USPS tracking on my Wool Beanie in order 4512? Thanks!</div></details></td></tr><tr><td><span>k3_stability</span></td><td><span>v4-full</span></td><td><span>gemini-3.1-flash-lite</span></td><td><span>FQ-028</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>pass</span></td><td><span>true</span></td><td><span>Please cancel my recent order for the black belt and refund me; I don&#x27;t have the order number handy.</span></td></tr></tbody>
+  </table>
+</div>
+<script>
+const sortState = { col: -1, dir: 0 };
+const _MISSING_VALUES = new Set(['', '—', '-', 'n/a', 'not_applicable', 'none', 'null']);
+const _NUM_RE = /^[+\-$]?\d[\d,]*(?:\.\d+)?(?:%|pp|ms|s)?$/i;
+
+function _ensureOrigOrder() {
+  const tbody = document.querySelector('#dataTable tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.forEach((row, idx) => {
+    if (row.dataset.origIdx === undefined) {
+      row.dataset.origIdx = String(idx);
+    }
+  });
+  return { tbody, rows };
+}
+
+function _cellSortValue(cell) {
+  if (!cell) return '';
+  const badge = cell.querySelector('.badge');
+  if (badge) return badge.textContent.trim();
+  const summary = cell.querySelector('summary');
+  if (summary) return summary.textContent.trim();
+  return cell.textContent.trim();
+}
+
+function _parseNumber(text) {
+  const normalized = text.replace(/[$,+]/g, '').replace(/(pp|ms|s|%)$/i, '').trim();
+  return parseFloat(normalized);
+}
+
+function _compareCells(aVal, bVal, dir) {
+  const aLow = aVal.toLowerCase();
+  const bLow = bVal.toLowerCase();
+  const aMissing = _MISSING_VALUES.has(aLow);
+  const bMissing = _MISSING_VALUES.has(bLow);
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1;
+  if (bMissing) return -1;
+
+  if (_NUM_RE.test(aVal) && _NUM_RE.test(bVal)) {
+    const aNum = _parseNumber(aVal);
+    const bNum = _parseNumber(bVal);
+    if (!Number.isNaN(aNum) && !Number.isNaN(bNum) && aNum !== bNum) {
+      return (aNum - bNum) * dir;
+    }
+  }
+  return aVal.localeCompare(bVal, undefined, { numeric: true, sensitivity: 'base' }) * dir;
+}
+
+function _updateHeaderUI() {
+  const headers = document.querySelectorAll('#dataTable thead th');
+  headers.forEach((th, idx) => {
+    th.classList.remove('sort-asc', 'sort-desc');
+    const icon = th.querySelector('.sort-icon');
+    if (sortState.dir === 0 || idx !== sortState.col) {
+      th.setAttribute('aria-sort', 'none');
+      if (icon) icon.textContent = '↕';
+    } else if (sortState.dir === 1) {
+      th.classList.add('sort-asc');
+      th.setAttribute('aria-sort', 'ascending');
+      if (icon) icon.textContent = '▲';
+    } else {
+      th.classList.add('sort-desc');
+      th.setAttribute('aria-sort', 'descending');
+      if (icon) icon.textContent = '▼';
+    }
+  });
+  const resetBtn = document.getElementById('resetSortBtn');
+  if (resetBtn) {
+    resetBtn.classList.toggle('visible', sortState.dir !== 0);
+  }
+}
+
+function sortTable(colIdx) {
+  const { tbody, rows } = _ensureOrigOrder();
+  if (sortState.col === colIdx) {
+    sortState.dir = sortState.dir === 1 ? -1 : sortState.dir === -1 ? 0 : 1;
+    if (sortState.dir === 0) sortState.col = -1;
+  } else {
+    sortState.col = colIdx;
+    sortState.dir = 1;
+  }
+
+  rows.sort((rowA, rowB) => {
+    const origDelta = Number(rowA.dataset.origIdx) - Number(rowB.dataset.origIdx);
+    if (sortState.dir === 0) return origDelta;
+    const aVal = _cellSortValue(rowA.children[colIdx]);
+    const bVal = _cellSortValue(rowB.children[colIdx]);
+    const cmp = _compareCells(aVal, bVal, sortState.dir);
+    return cmp !== 0 ? cmp : origDelta;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function resetSort() {
+  sortState.col = -1;
+  sortState.dir = 0;
+  const { tbody, rows } = _ensureOrigOrder();
+  rows.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function filterRows() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(r => {
+    const show = r.innerText.toLowerCase().includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('visibleCount').textContent = `Showing ${visible} of ${rows.length}`;
+}
+
+_ensureOrigOrder();
+</script>
+</body>
+</html>

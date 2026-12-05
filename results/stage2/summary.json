@@ -1,0 +1,37 @@
+{
+  "stage": "stage2_unified_benchmark_v1",
+  "total_cases": 100,
+  "by_source_counts": {
+    "realistic_public_adapted": 60,
+    "synthetic_adversarial": 40
+  },
+  "by_domain_track_counts": {
+    "catalog_retrieval": 51,
+    "transactional_policy": 49
+  },
+  "overall_status_counts": {
+    "pass": 74,
+    "fail": 26
+  },
+  "status_by_source": {
+    "synthetic_adversarial": {
+      "pass": 27,
+      "fail": 13
+    },
+    "realistic_public_adapted": {
+      "pass": 47,
+      "fail": 13
+    }
+  },
+  "failure_type_counts": {
+    "pass": 74,
+    "retrieval_omission": 14,
+    "completion_error": 5,
+    "policy_violation": 4,
+    "faithfulness_drift": 2,
+    "hallucination": 1
+  },
+  "avg_latency_s": 15.018,
+  "avg_tool_calls": 2.9,
+  "total_tokens_v1": 655455
+}

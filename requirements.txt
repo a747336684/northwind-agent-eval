@@ -1,0 +1,13 @@
+arize-phoenix
+arize-phoenix-otel
+arize-phoenix-client
+arize-phoenix-evals
+gradio
+pandas
+scikit-learn
+matplotlib
+requests
+pydantic
+pydantic-settings
+python-dotenv
+pytest

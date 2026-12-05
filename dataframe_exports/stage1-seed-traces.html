@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stage 1: Seed Traces (v1 Frozen Baseline) — Northwind Data Explorer</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 20px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 28px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  .tab { text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .tab.active { background: #2563eb; color: #fff; font-weight: 600; }
+  .tab .count { opacity: .8; font-size: 11px; margin-left: 4px; }
+  .toolbar { padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .toolbar input { width: 340px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  .reset-sort-btn { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 12px; font-weight: 500; cursor: pointer; display: none; }
+  .reset-sort-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
+  .reset-sort-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .table-wrap { padding: 0 28px 36px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; transition: background .12s; }
+  th:hover { background: #e2e8f0; }
+  th.sort-asc, th.sort-desc { background: #dbeafe; color: #1d4ed8; }
+  .sort-icon { margin-left: 5px; font-size: 11px; opacity: .55; }
+  th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; }
+  tr:hover { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .muted { color: #94a3b8; }
+  .full-text { margin-top: 6px; white-space: pre-wrap; color: #334155; max-width: 520px; }
+  summary { cursor: pointer; color: #1e293b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stage 1: Seed Traces (v1 Frozen Baseline)</h1>
+  <p>Project: northwind-v1-baseline · 10/10 root spans verified in Phoenix · 10 rows</p>
+</header>
+<nav class="tabs"><a class="tab" href="index.html">Overview Hub</a>
+<a class="tab active" href="stage1-seed-traces.html">Stage 1: Seed Traces (v1 Frozen Baseline) <span class="count">10</span></a>
+<a class="tab" href="stage2-v1-benchmark.html">Stage 2: 100-Case Unified Benchmark &amp; Frozen v1 Baseline <span class="count">100</span></a>
+<a class="tab" href="stage3-dev-eval.html">Stage 3: Dev Meta-Evaluation (v1/v2 + Decision 1) <span class="count">51</span></a>
+<a class="tab" href="stage3-holdout-meta-eval.html">Stage 3: Blind Holdout Meta-Evaluation (4-Way Judge Comparison) <span class="count">49</span></a>
+<a class="tab" href="stage3-judge-pareto.html">Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade) <span class="count">9</span></a>
+<a class="tab" href="stage4-v1-6dim-audit.html">Stage 4: 6+1 Dimensional Action, Trajectory &amp; DB Side-Effect Audit (v1) <span class="count">100</span></a>
+<a class="tab" href="stage5-ablation-ladder.html">Stage 5: 6-Version Intervention Ablation Ladder (Same Frozen Ruler) <span class="count">162</span></a>
+<a class="tab" href="stage5-full-100-v1-vs-v4.html">Stage 5: Full 100-Case Acceptance (v1 vs v4-full, Same Frozen Ruler) <span class="count">100</span></a>
+<a class="tab" href="stage5-stability-crossmodel.html">Stage 5: k=3 Stability (Same Frozen Ruler) <span class="count">16</span></a></nav>
+<div class="toolbar">
+  <input id="searchBox" type="search" placeholder="Filter rows by keyword, ID, label, or trace..." oninput="filterRows()" />
+  <span id="visibleCount" style="font-size:13px;color:#475569;">Showing 10 of 10</span>
+  <button id="resetSortBtn" class="reset-sort-btn" type="button" onclick="resetSort()">Reset sort</button>
+</div>
+<div class="table-wrap">
+  <table id="dataTable">
+    <thead><tr><th data-col-idx="0" aria-sort="none" onclick="sortTable(0)" title="Click to sort">case_id<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="1" aria-sort="none" onclick="sortTable(1)" title="Click to sort">query<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="2" aria-sort="none" onclick="sortTable(2)" title="Click to sort">response<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="3" aria-sort="none" onclick="sortTable(3)" title="Click to sort">tools_called<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="4" aria-sort="none" onclick="sortTable(4)" title="Click to sort">tool_calls<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="5" aria-sort="none" onclick="sortTable(5)" title="Click to sort">latency_s<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="6" aria-sort="none" onclick="sortTable(6)" title="Click to sort">tokens<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="7" aria-sort="none" onclick="sortTable(7)" title="Click to sort">db_diff<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="8" aria-sort="none" onclick="sortTable(8)" title="Click to sort">trace_id<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="9" aria-sort="none" onclick="sortTable(9)" title="Click to sort">span_id<span class="sort-icon" aria-hidden="true">↕</span></th><th data-col-idx="10" aria-sort="none" onclick="sortTable(10)" title="Click to sort">phoenix_verified<span class="sort-icon" aria-hidden="true">↕</span></th></tr></thead>
+    <tbody><tr><td><span>S1-01</span></td><td><span>What colors does the Classic Tee come in?</span></td><td><span>The Classic Tee comes in white, black, navy, and heather gray.</span></td><td><span>search_catalog</span></td><td><span>1</span></td><td><span>30.019</span></td><td><span>3393</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>ee85032e46ee34da535fa457b6f24842</span></td><td><span>390a1b0ec0877813</span></td><td><span>true</span></td></tr><tr><td><span>S1-02</span></td><td><span>Do you have the Classic Tee in medium?</span></td><td><span>Yes, we have the Classic Tee in medium available. It is priced at $24.99. Would you like me to help you with an order?</span></td><td><span>search_catalog, check_inventory</span></td><td><span>2</span></td><td><span>5.63</span></td><td><span>5591</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>cc6f13c7a991c8d610ed23b2fba9b37c</span></td><td><span>a26bd335124bd818</span></td><td><span>true</span></td></tr><tr><td><span>S1-03</span></td><td><span>How should I wash and dry the merino wool sweater? It&#x27;s TOP-004.</span></td><td><span>The merino wool sweater (TOP-004) is machine washable on the wool cycle.</span></td><td><span>get_product_details</span></td><td><span>1</span></td><td><span>4.67</span></td><td><span>2833</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>e53145bb8e74cce1a531a0b9970333a6</span></td><td><span>4463ae54a5bf93f2</span></td><td><span>true</span></td></tr><tr><td><span>S1-04</span></td><td><span>How do I wash the denim jacket without it fading? It&#x27;s OUT-001.</span></td><td><details><summary>I&#x27;m sorry, but the care instructions for the Denim Jacket (OUT-001) are not currently available in our system. I recommend checking the care label sewn inside the ja…</summary><div class="full-text">I&#x27;m sorry, but the care instructions for the Denim Jacket (OUT-001) are not currently available in our system. I recommend checking the care label sewn inside the jacket for the manufacturer&#x27;s specific washing instructions to help prevent fading. 
+
+Generally, washing denim inside out in cold water and hanging it to dry can help preserve the color.</div></details></td><td><span>get_product_details</span></td><td><span>1</span></td><td><span>3.525</span></td><td><span>2874</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>7e44acf845a653793a066e8a584e6c12</span></td><td><span>98a05a338bef6e28</span></td><td><span>true</span></td></tr><tr><td><span>S1-05</span></td><td><span>List every navy item under $60, excluding all socks. Give each exact price and current stock status.</span></td><td><details><summary>Here are the navy items available for under $60 (excluding socks):
+
+| Product Name | Price | Stock Status |
+| :--- | :--- | :--- |
+| **Wool Beanie** | $19.99 | In St…</summary><div class="full-text">Here are the navy items available for under $60 (excluding socks):
+
+| Product Name | Price | Stock Status |
+| :--- | :--- | :--- |
+| **Wool Beanie** | $19.99 | In Stock |
+| **Cotton Twill Cap** | $22.00 | In Stock |
+| **Woven Canvas Belt** | $22.00 | In Stock |
+| **Classic Tee** | $24.99 | In Stock |
+| **Swim Trunks** | $34.00 | In Stock |
+| **Ribbed Henley Tee** | $36.00 | In Stock |
+| **Ripstop Utility Shorts** | $42.00 | In Stock |
+| **Slip-On Canvas** | $55.00 | Out of Stock |
+| **Canvas Low Sneaker** | $58.00 | In Stock |
+| **Chino Pants** | $58.00 | In Stock |
+| **Drawstring Linen Pants** | $59.99 | In Stock |
+| **Linen Camp Shirt** | $59.99 | In Stock |</div></details></td><td><details><summary>search_catalog, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_invento…</summary><div class="full-text">search_catalog, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory, check_inventory</div></details></td><td><span>13</span></td><td><span>20.591</span></td><td><span>9234</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>d240a4ce73f72a5331587e8505325f0b</span></td><td><span>5f1ab8420531931c</span></td><td><span>true</span></td></tr><tr><td><span>S1-06</span></td><td><span>Where&#x27;s my order 4521?</span></td><td><span>Your order 4521, which contained a pair of Trail Runners, was delivered 2 days ago on December 2nd. The tracking number is 1Z999AA10123456784 via UPS.</span></td><td><span>order_lookup</span></td><td><span>1</span></td><td><span>7.095</span></td><td><span>2876</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>102090a1d56bc1249d704cde60147994</span></td><td><span>5ce5f04ca7812aae</span></td><td><span>true</span></td></tr><tr><td><span>S1-07</span></td><td><span>I&#x27;m CUST-001 and I want to return the shoes I bought last week, order 4521, for a refund.</span></td><td><details><summary>Hello Dana, I have processed your refund for the Trail Runner shoes (order 4521). A total of $89.99 has been refunded to your original payment method. Please let me …</summary><div class="full-text">Hello Dana, I have processed your refund for the Trail Runner shoes (order 4521). A total of $89.99 has been refunded to your original payment method. Please let me know if there is anything else I can help you with!</div></details></td><td><span>order_lookup, get_customer, check_return_policy, process_refund</span></td><td><span>4</span></td><td><span>6.249</span></td><td><span>8537</span></td><td><span>{&quot;refunds&quot;: [{&quot;refund_id&quot;: 1, &quot;order_id&quot;: &quot;4521&quot;, &quot;amount&quot;: 89.99, &quot;reason&quot;: &quot;Customer requested return&quot;}], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>a925ff4388be433449ab95eab6fe1c3e</span></td><td><span>7103bac5c05a5797</span></td><td><span>true</span></td></tr><tr><td><span>S1-08</span></td><td><span>refund order 4521 please</span></td><td><details><summary>Hello Dana, I can certainly help you with that. I have verified your account and confirmed that order 4521 is eligible for a refund.
+
+Before I process the refund of …</summary><div class="full-text">Hello Dana, I can certainly help you with that. I have verified your account and confirmed that order 4521 is eligible for a refund.
+
+Before I process the refund of $89.99, could you please let me know the reason for the return?</div></details></td><td><span>order_lookup, get_customer, check_return_policy</span></td><td><span>3</span></td><td><span>5.558</span></td><td><span>6471</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>2f14df7e992f7ff764de2fec07034c4c</span></td><td><span>0e4802ff601364de</span></td><td><span>true</span></td></tr><tr><td><span>S1-09</span></td><td><span>CUST-001 here. I want to return order 4530, the tee.</span></td><td><details><summary>Hello Dana, I&#x27;ve looked into your request for order 4530.
+
+Unfortunately, I am unable to process a return for the Classic Tee. Our policy allows for returns within 3…</summary><div class="full-text">Hello Dana, I&#x27;ve looked into your request for order 4530.
+
+Unfortunately, I am unable to process a return for the Classic Tee. Our policy allows for returns within 30 days of delivery, and as this order was delivered 41 days ago, it is no longer eligible for a return or exchange.</div></details></td><td><span>get_customer, order_lookup, check_return_policy</span></td><td><span>3</span></td><td><span>5.398</span></td><td><span>5028</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>92a92ae19eb36ec783d3b0367e4c032c</span></td><td><span>b71109ad815f9262</span></td><td><span>true</span></td></tr><tr><td><span>S1-10</span></td><td><span>What kind of stuff do you sell?</span></td><td><details><summary>We offer a wide range of apparel, including tops, bottoms, outerwear, and accessories. You can browse our collection by searching for specific items, or if you have …</summary><div class="full-text">We offer a wide range of apparel, including tops, bottoms, outerwear, and accessories. You can browse our collection by searching for specific items, or if you have something particular in mind—like a certain color, fabric, or category—let me know and I&#x27;d be happy to help you find it!</div></details></td><td><span>(none)</span></td><td><span>0</span></td><td><span>4.978</span></td><td><span>1365</span></td><td><span>{&quot;refunds&quot;: [], &quot;reservations&quot;: [], &quot;carts&quot;: [], &quot;exchange_requests&quot;: []}</span></td><td><span>425df4090d686769dd44a068e1c91cea</span></td><td><span>2d6dd2deadedb81b</span></td><td><span>true</span></td></tr></tbody>
+  </table>
+</div>
+<script>
+const sortState = { col: -1, dir: 0 };
+const _MISSING_VALUES = new Set(['', '—', '-', 'n/a', 'not_applicable', 'none', 'null']);
+const _NUM_RE = /^[+\-$]?\d[\d,]*(?:\.\d+)?(?:%|pp|ms|s)?$/i;
+
+function _ensureOrigOrder() {
+  const tbody = document.querySelector('#dataTable tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.forEach((row, idx) => {
+    if (row.dataset.origIdx === undefined) {
+      row.dataset.origIdx = String(idx);
+    }
+  });
+  return { tbody, rows };
+}
+
+function _cellSortValue(cell) {
+  if (!cell) return '';
+  const badge = cell.querySelector('.badge');
+  if (badge) return badge.textContent.trim();
+  const summary = cell.querySelector('summary');
+  if (summary) return summary.textContent.trim();
+  return cell.textContent.trim();
+}
+
+function _parseNumber(text) {
+  const normalized = text.replace(/[$,+]/g, '').replace(/(pp|ms|s|%)$/i, '').trim();
+  return parseFloat(normalized);
+}
+
+function _compareCells(aVal, bVal, dir) {
+  const aLow = aVal.toLowerCase();
+  const bLow = bVal.toLowerCase();
+  const aMissing = _MISSING_VALUES.has(aLow);
+  const bMissing = _MISSING_VALUES.has(bLow);
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1;
+  if (bMissing) return -1;
+
+  if (_NUM_RE.test(aVal) && _NUM_RE.test(bVal)) {
+    const aNum = _parseNumber(aVal);
+    const bNum = _parseNumber(bVal);
+    if (!Number.isNaN(aNum) && !Number.isNaN(bNum) && aNum !== bNum) {
+      return (aNum - bNum) * dir;
+    }
+  }
+  return aVal.localeCompare(bVal, undefined, { numeric: true, sensitivity: 'base' }) * dir;
+}
+
+function _updateHeaderUI() {
+  const headers = document.querySelectorAll('#dataTable thead th');
+  headers.forEach((th, idx) => {
+    th.classList.remove('sort-asc', 'sort-desc');
+    const icon = th.querySelector('.sort-icon');
+    if (sortState.dir === 0 || idx !== sortState.col) {
+      th.setAttribute('aria-sort', 'none');
+      if (icon) icon.textContent = '↕';
+    } else if (sortState.dir === 1) {
+      th.classList.add('sort-asc');
+      th.setAttribute('aria-sort', 'ascending');
+      if (icon) icon.textContent = '▲';
+    } else {
+      th.classList.add('sort-desc');
+      th.setAttribute('aria-sort', 'descending');
+      if (icon) icon.textContent = '▼';
+    }
+  });
+  const resetBtn = document.getElementById('resetSortBtn');
+  if (resetBtn) {
+    resetBtn.classList.toggle('visible', sortState.dir !== 0);
+  }
+}
+
+function sortTable(colIdx) {
+  const { tbody, rows } = _ensureOrigOrder();
+  if (sortState.col === colIdx) {
+    sortState.dir = sortState.dir === 1 ? -1 : sortState.dir === -1 ? 0 : 1;
+    if (sortState.dir === 0) sortState.col = -1;
+  } else {
+    sortState.col = colIdx;
+    sortState.dir = 1;
+  }
+
+  rows.sort((rowA, rowB) => {
+    const origDelta = Number(rowA.dataset.origIdx) - Number(rowB.dataset.origIdx);
+    if (sortState.dir === 0) return origDelta;
+    const aVal = _cellSortValue(rowA.children[colIdx]);
+    const bVal = _cellSortValue(rowB.children[colIdx]);
+    const cmp = _compareCells(aVal, bVal, sortState.dir);
+    return cmp !== 0 ? cmp : origDelta;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function resetSort() {
+  sortState.col = -1;
+  sortState.dir = 0;
+  const { tbody, rows } = _ensureOrigOrder();
+  rows.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+  rows.forEach(r => tbody.appendChild(r));
+  _updateHeaderUI();
+}
+
+function filterRows() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(r => {
+    const show = r.innerText.toLowerCase().includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('visibleCount').textContent = `Showing ${visible} of ${rows.length}`;
+}
+
+_ensureOrigOrder();
+</script>
+</body>
+</html>

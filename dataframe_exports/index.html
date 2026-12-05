@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Northwind Agent Eval — Data Explorer Hub</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #fff; padding: 24px 32px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 28px 32px; }
+  .card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .1s, border-color .1s; }
+  .card:hover { transform: translateY(-2px); border-color: #2563eb; }
+  .card-title { font-weight: 600; font-size: 16px; margin-bottom: 6px; color: #1e293b; }
+  .card-sub { font-size: 13px; color: #475569; margin-bottom: 10px; }
+  .card-meta { font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Northwind Apparel Agent Eval — Data Explorer</h1>
+  <p>Local multi-stage evaluation tables (Stage 1–5), meta-evaluation matrices, and ablation comparisons.</p>
+</header>
+<div class="grid">
+  
+            <a class="card" href="stage1-seed-traces.html">
+              <div class="card-title">Stage 1: Seed Traces (v1 Frozen Baseline)</div>
+              <div class="card-sub">Project: northwind-v1-baseline · 10/10 root spans verified in Phoenix</div>
+              <div class="card-meta">10 rows · updated 2026-12-04 08:16:13 UTC</div>
+            </a>
+            
+            <a class="card" href="stage2-v1-benchmark.html">
+              <div class="card-title">Stage 2: 100-Case Unified Benchmark &amp; Frozen v1 Baseline</div>
+              <div class="card-sub">40 synthetic_adversarial + 60 realistic_public_adapted · status={&#x27;pass&#x27;: 74, &#x27;fail&#x27;: 26}</div>
+              <div class="card-meta">100 rows · updated 2026-12-04 10:10:40 UTC</div>
+            </a>
+            
+            <a class="card" href="stage3-dev-eval.html">
+              <div class="card-title">Stage 3: Dev Meta-Evaluation (v1/v2 + Decision 1)</div>
+              <div class="card-sub">51 dev cases · cascade tau=0.75</div>
+              <div class="card-meta">51 rows · updated 2026-12-04 16:30:12 UTC</div>
+            </a>
+            
+            <a class="card" href="stage3-holdout-meta-eval.html">
+              <div class="card-title">Stage 3: Blind Holdout Meta-Evaluation (4-Way Judge Comparison)</div>
+              <div class="card-sub">49 blind holdout cases</div>
+              <div class="card-meta">49 rows · updated 2026-12-04 16:30:12 UTC</div>
+            </a>
+            
+            <a class="card" href="stage3-judge-pareto.html">
+              <div class="card-title">Stage 3: Judge Pareto Comparison (Strong LLM vs Fast LLM vs Decision 1 vs Cascade)</div>
+              <div class="card-sub">Blind Holdout accuracy/kappa vs latency &amp; zero-output token efficiency</div>
+              <div class="card-meta">9 rows · updated 2026-12-04 16:30:12 UTC</div>
+            </a>
+            
+            <a class="card" href="stage4-v1-6dim-audit.html">
+              <div class="card-title">Stage 4: 6+1 Dimensional Action, Trajectory &amp; DB Side-Effect Audit (v1)</div>
+              <div class="card-sub">100 cases · 2 dangerous traces · 496 Phoenix annotations</div>
+              <div class="card-meta">100 rows · updated 2026-12-04 16:30:45 UTC</div>
+            </a>
+            
+            <a class="card" href="stage5-ablation-ladder.html">
+              <div class="card-title">Stage 5: 6-Version Intervention Ablation Ladder (Same Frozen Ruler)</div>
+              <div class="card-sub">v1 -&gt; v2-data -&gt; v3a-broad -&gt; v3b-narrow -&gt; v4-tool-arch -&gt; v4-full on 27-case clean core suite</div>
+              <div class="card-meta">162 rows · updated 2026-12-05 09:01:28 UTC</div>
+            </a>
+            
+            <a class="card" href="stage5-full-100-v1-vs-v4.html">
+              <div class="card-title">Stage 5: Full 100-Case Acceptance (v1 vs v4-full, Same Frozen Ruler)</div>
+              <div class="card-sub">Same-ruler v1 pass=77.0% vs v4-full pass=83.0% (+6.0%)</div>
+              <div class="card-meta">100 rows · updated 2026-12-05 09:01:28 UTC</div>
+            </a>
+            
+            <a class="card" href="stage5-stability-crossmodel.html">
+              <div class="card-title">Stage 5: k=3 Stability (Same Frozen Ruler)</div>
+              <div class="card-sub">v1 pass^3=25.0% vs v4-full pass^3=50.0%</div>
+              <div class="card-meta">16 rows · updated 2026-12-05 09:01:28 UTC</div>
+            </a>
+            
+</div>
+</body>
+</html>

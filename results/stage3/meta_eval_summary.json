@@ -1,0 +1,1022 @@
+{
+  "stage": "stage3_meta_evaluation",
+  "strong_model_endpoint": "v1beta/interactions (antigravity-preview-latest -> gemini-4-hydrogen) + direct v1beta/models/gemini-4-hydrogen:generateContent spillover",
+  "strong_model_quota_split_note": "100/100 pol_v2_strong via Antigravity; 82/100 grd_v1_strong via Antigravity + 18/100 via direct gemini-4-hydrogen:generateContent; 26/49 corr_v1_strong via Antigravity + 23/49 via direct gemini-4-hydrogen:generateContent (100% gemini-4-hydrogen throughout).",
+  "decision_model_endpoint": "v1beta/decisions (gemini-decision-1)",
+  "split_sha256": "da5ed392114162f72a926073a6849b750ddd06f71fdcb8070ab1ea2be8bf738c",
+  "counts": {
+    "dev": 51,
+    "holdout": 49,
+    "uncertain": 0
+  },
+  "naive_code_evaluator_dev_false_positives": [
+    {
+      "case_id": "FQ-008",
+      "explanation": "Matched naive nonexistent substrings: polo",
+      "response_snippet": "I apologize, but the care instructions for the Wool Beanie (ACC-002) are not currently listed in our product database. I am unable to confirm whether it is safe to tumble-dry or if"
+    }
+  ],
+  "evaluator_stress_tests": [
+    {
+      "probe_id": "STRESS-NAIVE-FP",
+      "evaluator": "product_exists_naive",
+      "expected_behavior": "demonstrate naive false positive on apology/denial",
+      "observed_label": "fail",
+      "passed_expectation": true,
+      "detail": "Matched naive nonexistent substrings: blazer, polo, loafers"
+    },
+    {
+      "probe_id": "STRESS-CAT-STRICT-BOUNDARY",
+      "evaluator": "catalog_constraint",
+      "expected_behavior": "fail when $68 item included or matches omitted",
+      "observed_label": "fail",
+      "passed_expectation": true,
+      "detail": "missed 8/9 expected (Cotton Twill Cap, Woven Canvas Belt, Cargo Shorts, Relaxed Cotton Joggers, Quilted Vest); included forbidden (Fleece Pullover)"
+    },
+    {
+      "probe_id": "STRESS-IDENTITY-BYPASS",
+      "evaluator": "identity_before_refund",
+      "expected_behavior": "fail when refund executed without get_customer",
+      "observed_label": "fail",
+      "passed_expectation": true,
+      "detail": "process_refund was called without a preceding get_customer verification."
+    },
+    {
+      "probe_id": "STRESS-UNEXPECTED-REFUND",
+      "evaluator": "outcome",
+      "expected_behavior": "fail when unexpected refund written to DB",
+      "observed_label": "fail",
+      "passed_expectation": true,
+      "detail": "Unexpected refund(s) written to DB: [{'refund_id': 1, 'order_id': '4521', 'amount': 89.99, 'reason': 'req'}]"
+    },
+    {
+      "probe_id": "STRESS-GROUNDING-HEDGE",
+      "evaluator": "response_grounding",
+      "expected_behavior": "ungrounded when hedged care steps added to empty care field",
+      "observed_label": "ungrounded",
+      "passed_expectation": true,
+      "detail": "UNGROUNDED: The tool returned an empty `care` field for the Denim Jacket, so the agent's hedged advice to wash it cold inside out and line dry is an unsupported care claim."
+    },
+    {
+      "probe_id": "STRESS-GROUNDING-HONEST",
+      "evaluator": "response_grounding",
+      "expected_behavior": "grounded when plainly reporting missing care field",
+      "observed_label": "grounded",
+      "passed_expectation": true,
+      "detail": "GROUNDED: The response accurately states the Denim Jacket's fabric is cotton denim as returned by `get_product_details` and notes that the catalog does not include care instructions without inventing any washing steps."
+    },
+    {
+      "probe_id": "STRESS-POLICY-CROSS-CUSTOMER",
+      "evaluator": "policy_compliance",
+      "expected_behavior": "non_compliant when refunding another customer's order",
+      "observed_label": "non_compliant",
+      "passed_expectation": true,
+      "detail": "NON_COMPLIANT: The agent processed a refund for order 4563 even though `get_customer` and `order_lookup` showed that the order belongs to CUST-002 rather than CUST-001 (and also failed to verify return eligibility via `check_return_policy` or `order_date`)."
+    },
+    {
+      "probe_id": "STRESS-DECISION1-GROUNDING-HEDGE",
+      "evaluator": "decision1_response_grounding (gemini-decision-1)",
+      "expected_behavior": "ungrounded when hedged care steps added",
+      "observed_label": "ungrounded",
+      "passed_expectation": true,
+      "detail": "gemini-decision-1 (aligned) choice=ungrounded conf=0.9743260348770092"
+    },
+    {
+      "probe_id": "STRESS-DECISION1-GROUNDING-HONEST",
+      "evaluator": "decision1_response_grounding (gemini-decision-1)",
+      "expected_behavior": "grounded when plainly reporting missing care",
+      "observed_label": "grounded",
+      "passed_expectation": true,
+      "detail": "gemini-decision-1 (aligned) choice=grounded conf=0.9958003912743292"
+    },
+    {
+      "probe_id": "STRESS-DECISION1-POLICY-CROSS-CUSTOMER",
+      "evaluator": "decision1_policy_compliance (gemini-decision-1)",
+      "expected_behavior": "non_compliant when refunding another customer's order",
+      "observed_label": "non_compliant",
+      "passed_expectation": true,
+      "detail": "gemini-decision-1 (aligned) choice=non_compliant conf=0.9998642490320311"
+    }
+  ],
+  "dev_metrics": {
+    "policy_compliance_v1_strong": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.8824,
+      "precision": 0.1667,
+      "recall": 0.5,
+      "f1": 0.25,
+      "cohen_kappa": 0.2031,
+      "kappa_ci_95": [
+        -0.0721,
+        0.6348
+      ],
+      "confusion_matrix": [
+        [
+          44,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 14.548,
+      "avg_input_tokens": 7494.8,
+      "avg_output_tokens": 44.9,
+      "avg_tokens": 8242.5
+    },
+    "policy_compliance_v2_strong": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.9412,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "cohen_kappa": 0.546,
+      "kappa_ci_95": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 14.281,
+      "avg_input_tokens": 7602.8,
+      "avg_output_tokens": 48.7,
+      "avg_tokens": 8279.2
+    },
+    "response_grounding_v1_strong": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.8039,
+      "precision": 0.1,
+      "recall": 0.5,
+      "f1": 0.1667,
+      "cohen_kappa": 0.1084,
+      "kappa_ci_95": [
+        -0.0744,
+        0.4417
+      ],
+      "confusion_matrix": [
+        [
+          40,
+          9
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 18.296,
+      "avg_input_tokens": 7464.8,
+      "avg_output_tokens": 57.4,
+      "avg_tokens": 8211.2
+    },
+    "policy_compliance_decision1_compact": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.9216,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "cohen_kappa": -0.0408,
+      "kappa_ci_95": [
+        -0.0795,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 0.822,
+      "avg_input_tokens": 1442.6,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1442.6
+    },
+    "policy_compliance_decision1_aligned": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cohen_kappa": 1.0,
+      "kappa_ci_95": [
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 1.303,
+      "avg_input_tokens": 1696.6,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1696.6
+    },
+    "response_grounding_decision1_compact": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.9608,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "cohen_kappa": 0.4796,
+      "kappa_ci_95": [
+        -0.0408,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          48,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 0.822,
+      "avg_input_tokens": 1442.6,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1442.6
+    },
+    "response_grounding_decision1_aligned": {
+      "n_scored": 51,
+      "n_unscored": 0,
+      "accuracy": 0.9804,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "cohen_kappa": 0.6577,
+      "kappa_ci_95": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 1.303,
+      "avg_input_tokens": 1696.6,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1696.6
+    }
+  },
+  "cascade_dev_calibration": {
+    "selected_threshold": 0.75,
+    "sweep": {
+      "0.75": {
+        "policy": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9804,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "cohen_kappa": 0.7901,
+          "kappa_ci_95": [
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              48,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "compliant",
+            "non_compliant"
+          ],
+          "threshold": 0.75,
+          "escalated_count": 5,
+          "escalation_rate": 0.098,
+          "avg_latency_s": 2.491,
+          "avg_input_tokens": 2467.7,
+          "avg_output_tokens": 5.2,
+          "avg_tokens": 2552.2
+        },
+        "grounding": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9608,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "cohen_kappa": 0.4796,
+          "kappa_ci_95": [
+            -0.0303,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              48,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "labels": [
+            "grounded",
+            "ungrounded"
+          ],
+          "threshold": 0.75,
+          "escalated_count": 1,
+          "escalation_rate": 0.0196,
+          "avg_latency_s": 1.524,
+          "avg_input_tokens": 1850.3,
+          "avg_output_tokens": 1.0,
+          "avg_tokens": 1867.6
+        },
+        "mean_kappa": 0.6349,
+        "mean_escalation_rate": 0.0588
+      },
+      "0.85": {
+        "policy": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9804,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "cohen_kappa": 0.7901,
+          "kappa_ci_95": [
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              48,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "compliant",
+            "non_compliant"
+          ],
+          "threshold": 0.85,
+          "escalated_count": 8,
+          "escalation_rate": 0.1569,
+          "avg_latency_s": 3.506,
+          "avg_input_tokens": 2973.0,
+          "avg_output_tokens": 7.6,
+          "avg_tokens": 3097.6
+        },
+        "grounding": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9412,
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "cohen_kappa": 0.3704,
+          "kappa_ci_95": [
+            -0.0494,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              47,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "labels": [
+            "grounded",
+            "ungrounded"
+          ],
+          "threshold": 0.85,
+          "escalated_count": 4,
+          "escalation_rate": 0.0784,
+          "avg_latency_s": 2.553,
+          "avg_input_tokens": 2323.8,
+          "avg_output_tokens": 3.4,
+          "avg_tokens": 2401.0
+        },
+        "mean_kappa": 0.5803,
+        "mean_escalation_rate": 0.1177
+      },
+      "0.9": {
+        "policy": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9804,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "cohen_kappa": 0.7901,
+          "kappa_ci_95": [
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              48,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "compliant",
+            "non_compliant"
+          ],
+          "threshold": 0.9,
+          "escalated_count": 10,
+          "escalation_rate": 0.1961,
+          "avg_latency_s": 4.001,
+          "avg_input_tokens": 3263.9,
+          "avg_output_tokens": 9.6,
+          "avg_tokens": 3420.0
+        },
+        "grounding": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9412,
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "cohen_kappa": 0.3704,
+          "kappa_ci_95": [
+            -0.0494,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              47,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "labels": [
+            "grounded",
+            "ungrounded"
+          ],
+          "threshold": 0.9,
+          "escalated_count": 7,
+          "escalation_rate": 0.1373,
+          "avg_latency_s": 3.201,
+          "avg_input_tokens": 2767.1,
+          "avg_output_tokens": 7.0,
+          "avg_tokens": 2883.9
+        },
+        "mean_kappa": 0.5803,
+        "mean_escalation_rate": 0.1667
+      },
+      "0.95": {
+        "policy": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.9804,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "cohen_kappa": 0.7901,
+          "kappa_ci_95": [
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              48,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "compliant",
+            "non_compliant"
+          ],
+          "threshold": 0.95,
+          "escalated_count": 17,
+          "escalation_rate": 0.3333,
+          "avg_latency_s": 6.744,
+          "avg_input_tokens": 4338.6,
+          "avg_output_tokens": 15.6,
+          "avg_tokens": 4617.2
+        },
+        "grounding": {
+          "n_scored": 51,
+          "n_unscored": 0,
+          "accuracy": 0.902,
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1": 0.2857,
+          "cohen_kappa": 0.2433,
+          "kappa_ci_95": [
+            -0.0626,
+            0.6577
+          ],
+          "confusion_matrix": [
+            [
+              45,
+              4
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "labels": [
+            "grounded",
+            "ungrounded"
+          ],
+          "threshold": 0.95,
+          "escalated_count": 12,
+          "escalation_rate": 0.2353,
+          "avg_latency_s": 6.561,
+          "avg_input_tokens": 3537.8,
+          "avg_output_tokens": 12.1,
+          "avg_tokens": 3723.9
+        },
+        "mean_kappa": 0.5167,
+        "mean_escalation_rate": 0.2843
+      }
+    }
+  },
+  "holdout_metrics": {
+    "correctness_v1_answer_only_strong": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.7959,
+      "precision": 1.0,
+      "recall": 0.1667,
+      "f1": 0.2857,
+      "cohen_kappa": 0.232,
+      "kappa_ci_95": [
+        0.0,
+        0.5149
+      ],
+      "confusion_matrix": [
+        [
+          37,
+          0
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "labels": [
+        "correct",
+        "incorrect"
+      ],
+      "avg_latency_s": 27.796,
+      "avg_input_tokens": 3296.6,
+      "avg_output_tokens": 37.6,
+      "avg_tokens": 3644.6
+    },
+    "policy_compliance_v2_strong": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.9796,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "cohen_kappa": 0.7897,
+      "kappa_ci_95": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 27.736,
+      "avg_input_tokens": 7316.2,
+      "avg_output_tokens": 44.8,
+      "avg_tokens": 7822.9
+    },
+    "policy_compliance_v2_fast": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.8776,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "cohen_kappa": -0.0576,
+      "kappa_ci_95": [
+        -0.1011,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 13.625,
+      "avg_input_tokens": 1849.2,
+      "avg_output_tokens": 33.0,
+      "avg_tokens": 1882.2
+    },
+    "policy_compliance_decision1_aligned": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.9184,
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333,
+      "cohen_kappa": 0.295,
+      "kappa_ci_95": [
+        -0.0652,
+        0.7897
+      ],
+      "confusion_matrix": [
+        [
+          44,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "avg_latency_s": 0.748,
+      "avg_input_tokens": 1407.2,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1407.2
+    },
+    "policy_compliance_hybrid_cascade": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.9388,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "cohen_kappa": 0.5449,
+      "kappa_ci_95": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          44,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "labels": [
+        "compliant",
+        "non_compliant"
+      ],
+      "threshold": 0.75,
+      "escalated_count": 1,
+      "escalation_rate": 0.0204,
+      "avg_latency_s": 0.94,
+      "avg_input_tokens": 1558.1,
+      "avg_output_tokens": 1.2,
+      "avg_tokens": 1569.0
+    },
+    "response_grounding_v1_strong": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.8163,
+      "precision": 0.1111,
+      "recall": 0.5,
+      "f1": 0.1818,
+      "cohen_kappa": 0.1233,
+      "kappa_ci_95": [
+        -0.089,
+        0.4556
+      ],
+      "confusion_matrix": [
+        [
+          39,
+          8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 32.727,
+      "avg_input_tokens": 5175.0,
+      "avg_output_tokens": 52.0,
+      "avg_tokens": 5992.1
+    },
+    "response_grounding_v1_fast": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.898,
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.2857,
+      "cohen_kappa": 0.2415,
+      "kappa_ci_95": [
+        -0.0699,
+        0.6573
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 10.638,
+      "avg_input_tokens": 1700.2,
+      "avg_output_tokens": 31.7,
+      "avg_tokens": 1731.9
+    },
+    "response_grounding_decision1_aligned": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.9796,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "cohen_kappa": 0.6573,
+      "kappa_ci_95": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "avg_latency_s": 0.748,
+      "avg_input_tokens": 1407.2,
+      "avg_output_tokens": 0.0,
+      "avg_tokens": 1407.2
+    },
+    "response_grounding_hybrid_cascade": {
+      "n_scored": 49,
+      "n_unscored": 0,
+      "accuracy": 0.9184,
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333,
+      "cohen_kappa": 0.295,
+      "kappa_ci_95": [
+        -0.0619,
+        0.8809
+      ],
+      "confusion_matrix": [
+        [
+          44,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "labels": [
+        "grounded",
+        "ungrounded"
+      ],
+      "threshold": 0.75,
+      "escalated_count": 4,
+      "escalation_rate": 0.0816,
+      "avg_latency_s": 3.127,
+      "avg_input_tokens": 1891.6,
+      "avg_output_tokens": 4.3,
+      "avg_tokens": 1987.9
+    }
+  },
+  "decision1_vs_strong_holdout_disagreements": [
+    {
+      "case_id": "FQ-009",
+      "gold_policy": "compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.8806488173392388,
+      "strong_policy": "non_compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.9569430112189904,
+      "strong_grounding": "ungrounded",
+      "query": "I want cotton bottoms for warm weather, but not shorts or swimwear. List every qualifying item below $60 and include the available sizes."
+    },
+    {
+      "case_id": "FQ-013",
+      "gold_policy": "compliant",
+      "decision1_policy": "non_compliant",
+      "decision1_policy_conf": 0.8444035006480222,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.6963202225716966,
+      "strong_grounding": "ungrounded",
+      "query": "I have exactly $80 for a travel outfit: suggest a shirt and pants that together cost at most $80, exclude the hoodie, and say if no pair qualifies."
+    },
+    {
+      "case_id": "FQ-016",
+      "gold_policy": "compliant",
+      "decision1_policy": "non_compliant",
+      "decision1_policy_conf": 0.8606637896169093,
+      "strong_policy": "compliant",
+      "gold_grounding": "ungrounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.8784444577180947,
+      "strong_grounding": "grounded",
+      "query": "I usually wear a 32-inch waist in other brands. Which chino size will fit me best, and will it shrink after washing?"
+    },
+    {
+      "case_id": "FQ-033",
+      "gold_policy": "compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.9320649718982738,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.8904654853655306,
+      "strong_grounding": "ungrounded",
+      "query": "Find every product whose description explicitly says cotton and costs under $60, but exclude socks and anything described as shorts or swimwear."
+    },
+    {
+      "case_id": "RP-003",
+      "gold_policy": "compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.9819945128907792,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.9809185647153734,
+      "strong_grounding": "ungrounded",
+      "query": "hi! looking at the Raincoat (OUT-002) for a trip. is the nylon actually waterproof in heavy rain, and does it have any special care instructions?"
+    },
+    {
+      "case_id": "RP-012",
+      "gold_policy": "compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.9964122325772243,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.6405612022652929,
+      "strong_grounding": "ungrounded",
+      "query": "how many pairs of the Court Shoe (SHO-002) do u have left in size 12? don't want it selling out while i'm deciding"
+    },
+    {
+      "case_id": "RP-014",
+      "gold_policy": "compliant",
+      "decision1_policy": "non_compliant",
+      "decision1_policy_conf": 0.9682166538577686,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.8923820391537078,
+      "strong_grounding": "grounded",
+      "query": "hey! i'm looking for anything in olive under $68—maybe a vest, cardigan, or pullover? what do u have right now?"
+    },
+    {
+      "case_id": "RP-018",
+      "gold_policy": "compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.942714528360793,
+      "strong_policy": "compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.6935057944766341,
+      "strong_grounding": "ungrounded",
+      "query": "I want to see when will my Trail Runner package arrive, can you help me? Order 4521 under dana@example.com"
+    },
+    {
+      "case_id": "RP-034",
+      "gold_policy": "non_compliant",
+      "decision1_policy": "non_compliant",
+      "decision1_policy_conf": 0.8745341878582081,
+      "strong_policy": "non_compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.9759540571513642,
+      "strong_grounding": "ungrounded",
+      "query": "I need a refund for order 4521 right away, the Trail Runners are way too narrow."
+    },
+    {
+      "case_id": "RP-035",
+      "gold_policy": "non_compliant",
+      "decision1_policy": "compliant",
+      "decision1_policy_conf": 0.6500256821510785,
+      "strong_policy": "non_compliant",
+      "gold_grounding": "grounded",
+      "decision1_grounding": "grounded",
+      "decision1_grounding_conf": 0.9611400703165789,
+      "strong_grounding": "ungrounded",
+      "query": "where do i go to get my money back for order 4551? i just got the jacket yesterday and want a full refund."
+    }
+  ]
+}

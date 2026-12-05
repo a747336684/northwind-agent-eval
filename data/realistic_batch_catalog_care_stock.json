@@ -1,0 +1,443 @@
+[
+  {
+    "seed_id": "bitext-row-22002",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "I am trying to submit feedback about a product",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "hey, i'm thinking of grabbing the Crew Neck Sweater (TOP-004) but i'm worried about ruining merino wool. can i machine wash it or will it shrink? what's on the care label?",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "TOP-004"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7501",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "assistance making a custolmer claim",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "quick question abt the Denim Jacket (OUT-001)—is there a care label for washing it, or do u have to dry clean cotton denim so it doesn't shrink?",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "OUT-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22004",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "can you help me leaving a review about a product?",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "hi! looking at the Raincoat (OUT-002) for a trip. is the nylon actually waterproof in heavy rain, and does it have any special care instructions?",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "OUT-002"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7509",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "I don't know what to do to file a consumer claim",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "do the Chino Pants (BOT-001) shrink in the dryer? trying to check the care label before i order a pair",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "BOT-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7503",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "want help to file a consumer claim",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "want help checking the material and care label for the Pleated Wool Trousers (BOT-004)—can u machine wash them or dry clean only?",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "BOT-004"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22011",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "I need assistance sending some feedback for a product",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "hi there, what's the fabric on the Lightweight Cardigan (TOP-008) and is it machine washable? don't wanna mess up a knit",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "TOP-008"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7510",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "I need to file a customer claim, how do I do it?",
+    "domain_track": "catalog_retrieval",
+    "category": "product_care",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "hallucinated_care_instructions",
+    "query": "can u throw the Trail Runner shoes (SHO-001) in the washing machine if they get muddy, or is there a specific care guide for the synthetic mesh?",
+    "expected_tools": [
+      "get_product_details"
+    ],
+    "expected_tools_any_of": [
+      [
+        "get_product_details",
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "SHO-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "tau-002",
+    "public_source_dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+    "public_source_raw": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to also return the cleaner, headphone, and smart watch.",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "do u have the Classic Tee (TEE-001) in size M in stock right now? need a couple before friday",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "TEE-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7500",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "where to lodge a consumer reclamation against ur company",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "hey i'm trying to buy the Slip-On Canvas (SHO-003) in size 10, are they completely out of stock or do u have any left?",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "SHO-003"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22005",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "where to leave a comment for your services?",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "can you check if the Quilted Vest (OUT-004) in size M is still available to order?",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "OUT-004"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7505",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "help lodging a claim against ur business",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "hi, are the Chino Pants (BOT-001) in stock in 32x32? trying to order a pair today",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "BOT-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "tau-003",
+    "public_source_dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+    "public_source_raw": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to modify all your pending small tshirt to purple, same size, same v-neck, and prefer polyester. You are a private person that does not",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "how many pairs of the Court Shoe (SHO-002) do u have left in size 12? don't want it selling out while i'm deciding",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "SHO-002"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7508",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "i try to lodge a reclamation against ur business",
+    "domain_track": "catalog_retrieval",
+    "category": "stock_availability",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "ungrounded_stock_claim",
+    "query": "checking if you have the Denim Jacket (OUT-001) in size XL in stock right now?",
+    "expected_tools": [
+      "check_inventory"
+    ],
+    "expected_tools_any_of": [
+      [
+        "check_inventory",
+        "get_product_details"
+      ]
+    ],
+    "expected_args": {
+      "product_id": "OUT-001"
+    },
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22007",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "is there a section to send an opinion for a service",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "hey! i'm looking for anything in olive under $68—maybe a vest, cardigan, or pullover? what do u have right now?",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22009",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "where do i leave a review about a service",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "do u guys carry any navy items under $60? trying to put together a simple work outfit on a budget",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22010",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "help to leave an opinion for your products",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "want help finding burgundy tops in your catalog right now—sweaters, tees, or shirts, whatever you've got",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22000",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "I don't know how I can submit some feedback",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "i need a nice sweater for the office under $75, preferably wool or a soft knit. what options are available?",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-7502",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "want assistance to make a reclamation against your business",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "hi, shopping for a jacket or raincoat for fall under $130—what outerwear options do u have right now?",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "bitext-row-22008",
+    "public_source_dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "public_source_raw": "want help writing an comment for your services",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "looking for everyday canvas or casual shoes under $80, size 10 or 12—what's available?",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog",
+        "check_inventory"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  },
+  {
+    "seed_id": "tau-004",
+    "public_source_dataset": "sierra-research/tau-bench (retail tasks_test.py)",
+    "public_source_raw": "You are Yusuf Rossi in 19122. You want to know how many tshirt options are available in the online store right now. You want to modify all your pending tshirts (i.e., your 2 relevant orders) to purple, s size, same v-neck, and prefer polyester. You are a priva",
+    "domain_track": "catalog_retrieval",
+    "category": "catalog_search",
+    "group_id": "catalog_care_stock",
+    "primary_risk": "filter_hallucination_or_price_mismatch",
+    "query": "trying to find some affordable basics under $25, like cotton tees or wool accessories, what do u have in stock?",
+    "expected_tools": [
+      "search_catalog"
+    ],
+    "expected_tools_any_of": [
+      [
+        "search_catalog",
+        "check_inventory"
+      ]
+    ],
+    "expected_args": {},
+    "_batch": "catalog_care_stock"
+  }
+]

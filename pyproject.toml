@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northwind-agent-eval"
+version = "0.1.0"
+description = "End-to-end Evaluation, Meta-Evaluation, Trajectory Auditing, and Reliability Engineering for a Transactional E-Commerce Support Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "arize-phoenix>=19.0",
+    "arize-phoenix-otel",
+    "arize-phoenix-client",
+    "arize-phoenix-evals",
+    "gradio>=5.0",
+    "pandas>=2.0",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

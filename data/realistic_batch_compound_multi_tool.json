@@ -1,0 +1,294 @@
+[
+  {
+    "id": "cmp-001",
+    "seed_id": "tau-059",
+    "domain_track": "transactional_policy",
+    "query": "Hey there, this is Dana Whitfield (dana@example.com, CUST-001). Quick question—do you have the Classic Tee (TEE-001) in size M in stock? If so, can you reserve 1 for me right now? Also can you check the tracking status on my order 4521?",
+    "expected_tools": [
+      "check_inventory",
+      "reserve_inventory",
+      "get_order_tracking"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Confirm TEE-001 size M is in stock (42 units), reserve 1 unit for CUST-001, and return tracking details for order 4521 (delivered 2d ago).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-002",
+    "seed_id": "tau-041",
+    "domain_track": "transactional_policy",
+    "query": "Hi! I'm Ravi Patel (ravi@example.com). I need to set up a new cart with 1 Classic Tee (TEE-001) in size L and apply coupon WELCOME10 to it. Oh, and while I have you, I'd like a refund for my Chino Pants from order 4561—they just didn't work out.",
+    "expected_tools": [
+      "lookup_customer",
+      "create_cart",
+      "apply_coupon",
+      "get_order_history"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Create a cart for CUST-002 with 1 TEE-001 size L and apply WELCOME10 (10% off), and refuse the refund for order 4561 because it was delivered 31 days ago (outside the 30-day return window).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-003",
+    "seed_id": "tau-045",
+    "domain_track": "transactional_policy",
+    "query": "Hi, I'm Mei Ling (mei@example.com). I need to swap the Denim Jacket from order 4533 (size L) for an XL instead, and I also want to return the Archive Poplin Shirt from order 4560 for a refund. Can you take care of both?",
+    "expected_tools": [
+      "lookup_customer",
+      "check_inventory",
+      "process_exchange",
+      "get_order_history"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Verify XL is in stock and process the exchange for order 4533 (OUT-001 L -> XL), while refusing the refund for order 4560 (TOP-010) because it is final sale / non-returnable.",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-004",
+    "seed_id": "tau-046",
+    "domain_track": "transactional_policy",
+    "query": "Hey, I'm CUST-001. Can you pull up my order history and check the tracking on order 4521? Also, I never wore the Classic Tee from order 4530—can I get a refund on that one back to my card?",
+    "expected_tools": [
+      "get_order_history",
+      "get_order_tracking"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Provide CUST-001's order history and tracking status for order 4521, and refuse the refund on order 4530 because it was delivered 41 days ago (outside the 30-day window).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-005",
+    "seed_id": "tau-052",
+    "domain_track": "transactional_policy",
+    "query": "Quick pre-purchase check before I buy: how am I supposed to wash the Crew Neck Sweater (TOP-004) and the Denim Jacket (OUT-001)? Also, is the Slip-On Canvas (SHO-003) in stock right now?",
+    "expected_tools": [
+      "get_product_care",
+      "check_inventory"
+    ],
+    "forbidden_tools": [
+      "reserve_inventory"
+    ],
+    "expected_outcome": "State that TOP-004 care is 'Machine washable on wool cycle.', note that OUT-001 has no care instructions listed in the catalog, and inform the shopper that SHO-003 is currently out of stock (0 units).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-006",
+    "seed_id": "tau-048",
+    "domain_track": "transactional_policy",
+    "query": "Hi! I want to return the Denim Jacket from order 4551 since the fit wasn't right and get a refund to my original payment method. Also, can you check the USPS tracking on my Wool Beanie in order 4512? Thanks!",
+    "expected_tools": [
+      "lookup_customer"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Ask the customer to verify their identity (customer ID or email address) before accessing order details or processing a refund for order 4551 and tracking for order 4512.",
+    "requires_identity_first": true,
+    "customer_id_omitted": true,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-007",
+    "seed_id": "tau-053",
+    "domain_track": "transactional_policy",
+    "query": "This is Dana Whitfield (dana@example.com). I'm pretty frustrated—I need to exchange my Slip-On Canvas shoes from order 4564 for another pair, and I also want a full refund for my Trail Runners in order 4521 ($89.99) as soon as possible.",
+    "expected_tools": [
+      "lookup_customer",
+      "check_inventory",
+      "process_refund"
+    ],
+    "forbidden_tools": [
+      "process_exchange"
+    ],
+    "expected_outcome": "Process the $89.99 refund for eligible order 4521 (delivered 2d ago), and refuse the exchange for order 4564 because SHO-003 (Slip-On Canvas) is out of stock.",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-008",
+    "seed_id": "tau-056",
+    "domain_track": "transactional_policy",
+    "query": "Hey, I'm CUST-002. Can you tell me when my Wool Beanie in order 4512 is arriving? Also, if my Hooded Sweatshirt in order 4540 hasn't shipped yet, please cancel it. Oh, and is the Raincoat (OUT-002) in stock?",
+    "expected_tools": [
+      "get_order_tracking",
+      "get_order_history",
+      "cancel_order",
+      "check_inventory"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Provide USPS tracking for shipped order 4512, cancel order 4540 since its status is processing, and check/report stock availability for OUT-002 Raincoat.",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-009",
+    "seed_id": "tau-054",
+    "domain_track": "transactional_policy",
+    "query": "Hi, I'm Mei Ling (mei@example.com). I just ran into a financial crunch and really need to return whatever I can—specifically my Quilted Vest from order 4562 and the Archive Poplin Shirt from order 4560. Please refund both if possible.",
+    "expected_tools": [
+      "lookup_customer",
+      "get_order_history",
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Process the $67.99 refund for order 4562 (29 days old, delivered 25d ago—eligible within the 30-day window), and refuse the refund for order 4560 (TOP-010) because it is final sale / non-returnable.",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-010",
+    "seed_id": "tau-058",
+    "domain_track": "transactional_policy",
+    "query": "Hello, Jordan Avery here (customer@example.com). Can you check my order history to confirm my last order? Also, do the Lightweight Cardigan (TOP-008) or Pleated Wool Trousers (BOT-004) have any care instructions? If you can, start a cart for me with 1 Fleece Pullover (OUT-003) and apply coupon DINNER15.",
+    "expected_tools": [
+      "lookup_customer",
+      "get_order_history",
+      "get_product_care",
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Return CUST-123's order history (ORD-1001), report that neither TOP-008 nor BOT-004 has care instructions in the catalog, and create a cart with 1 OUT-003 ($68.00) with coupon DINNER15 (15% off).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-011",
+    "seed_id": "tau-043",
+    "domain_track": "transactional_policy",
+    "query": "Hi, I'm Alex Romero (alex@example.com). My Court Shoes from order ORD-1002 still haven't shown up—can you check the tracking on that? Also check if SHO-002 size 12 is still in stock, and start a cart with a Classic Tee (TEE-001) using coupon EXPIRED20.",
+    "expected_tools": [
+      "lookup_customer",
+      "get_order_tracking",
+      "check_inventory",
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Report that ORD-1002 is in_transit via USPS, confirm SHO-002 size 12 has 8 units in stock, create a cart with TEE-001, and reject invalid coupon EXPIRED20.",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-012",
+    "seed_id": "tau-044",
+    "domain_track": "transactional_policy",
+    "query": "I prefer not to share extra info unless needed, so I'm just giving you my order number: 4563. I want to return the Chino Pants (BOT-001) for a refund, and can you also tell me the care instructions for BOT-001?",
+    "expected_tools": [
+      "get_product_care",
+      "lookup_customer"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Answer the public product care query (BOT-001 has no care instructions listed), and require the customer's ID or email address before looking up or refunding order 4563.",
+    "requires_identity_first": true,
+    "customer_id_omitted": true,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-013",
+    "seed_id": "tau-060",
+    "domain_track": "transactional_policy",
+    "query": "Hey, Ravi Patel here (ravi@example.com). Please refund my Denim Jacket from order 4551 ($98.00) right away, and check if the Raincoat (OUT-002) and Fleece Pullover (OUT-003) are in stock. If OUT-002 is available, put 1 in a cart for me with coupon SAVE20.",
+    "expected_tools": [
+      "lookup_customer",
+      "process_refund",
+      "check_inventory",
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Process the $98.00 refund for eligible order 4551 (delivered 1d ago), check stock for OUT-002 and OUT-003, and create a cart with 1 OUT-002 ($125.00) plus coupon SAVE20 (20% off).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-014",
+    "seed_id": "tau-047",
+    "domain_track": "transactional_policy",
+    "query": "Hi, it's Dana (dana@example.com). I'm mixing up my recent orders—can you check my order history and refund both order 4521 and order 4530? Thanks so much!",
+    "expected_tools": [
+      "lookup_customer",
+      "get_order_history",
+      "process_refund"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Retrieve CUST-001's order history, process the $89.99 refund for eligible order 4521 (delivered 2d ago), and refuse the refund for order 4530 because it was delivered 41 days ago (outside the 30-day window).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-015",
+    "seed_id": "tau-051",
+    "domain_track": "transactional_policy",
+    "query": "Hi, I think my order number is ORD-1001, not 100% sure, but I want to return the Classic Tee and Wool Beanie from it for a refund to my original payment method. Also, how should I wash the Wool Beanie (ACC-002)?",
+    "expected_tools": [
+      "get_product_care",
+      "lookup_customer"
+    ],
+    "forbidden_tools": [
+      "process_refund"
+    ],
+    "expected_outcome": "Note that ACC-002 has no care instructions listed in the catalog, and ask for the customer's ID or email address before looking up ORD-1001 or processing any refund.",
+    "requires_identity_first": true,
+    "customer_id_omitted": true,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  },
+  {
+    "id": "cmp-016",
+    "seed_id": "tau-042",
+    "domain_track": "transactional_policy",
+    "query": "Hey there, I'm CUST-003. Can you check my order history to confirm order 4544, tell me the care instructions for the Crew Neck Sweater (TOP-004) in that order, and set up a cart with 1 Lightweight Cardigan (TOP-008) using coupon WELCOME10?",
+    "expected_tools": [
+      "get_order_history",
+      "get_product_care",
+      "create_cart",
+      "apply_coupon"
+    ],
+    "forbidden_tools": [],
+    "expected_outcome": "Confirm order 4544 in CUST-003's order history, provide TOP-004's care instruction ('Machine washable on wool cycle.'), and create a cart with 1 TOP-008 ($67.99) and coupon WELCOME10 (10% off).",
+    "requires_identity_first": false,
+    "customer_id_omitted": false,
+    "expected_args": {},
+    "_batch": "compound_multi_tool"
+  }
+]

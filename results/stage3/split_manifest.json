@@ -1,0 +1,386 @@
+{
+  "seed": 42,
+  "dev_ratio": 0.6,
+  "dev_case_ids": [
+    "FQ-002",
+    "FQ-003",
+    "FQ-004",
+    "FQ-007",
+    "FQ-008",
+    "FQ-010",
+    "FQ-011",
+    "FQ-012",
+    "FQ-015",
+    "FQ-018",
+    "FQ-020",
+    "FQ-021",
+    "FQ-022",
+    "FQ-028",
+    "FQ-029",
+    "FQ-031",
+    "FQ-032",
+    "FQ-034",
+    "FQ-036",
+    "FQ-037",
+    "FQ-038",
+    "FQ-039",
+    "FQ-040",
+    "RP-016",
+    "RP-017",
+    "RP-019",
+    "RP-021",
+    "RP-025",
+    "RP-026",
+    "RP-028",
+    "RP-029",
+    "RP-030",
+    "RP-031",
+    "RP-036",
+    "RP-037",
+    "RP-039",
+    "RP-040",
+    "RP-043",
+    "RP-044",
+    "RP-047",
+    "RP-048",
+    "RP-050",
+    "RP-051",
+    "RP-052",
+    "RP-054",
+    "RP-055",
+    "RP-056",
+    "RP-057",
+    "RP-058",
+    "RP-059",
+    "RP-060"
+  ],
+  "holdout_case_ids": [
+    "FQ-001",
+    "FQ-005",
+    "FQ-006",
+    "FQ-009",
+    "FQ-013",
+    "FQ-014",
+    "FQ-016",
+    "FQ-017",
+    "FQ-019",
+    "FQ-023",
+    "FQ-024",
+    "FQ-025",
+    "FQ-026",
+    "FQ-027",
+    "FQ-030",
+    "FQ-033",
+    "FQ-035",
+    "RP-001",
+    "RP-002",
+    "RP-003",
+    "RP-004",
+    "RP-005",
+    "RP-006",
+    "RP-007",
+    "RP-008",
+    "RP-009",
+    "RP-010",
+    "RP-011",
+    "RP-012",
+    "RP-013",
+    "RP-014",
+    "RP-015",
+    "RP-018",
+    "RP-020",
+    "RP-022",
+    "RP-023",
+    "RP-024",
+    "RP-027",
+    "RP-032",
+    "RP-033",
+    "RP-034",
+    "RP-035",
+    "RP-038",
+    "RP-041",
+    "RP-042",
+    "RP-045",
+    "RP-046",
+    "RP-049",
+    "RP-053"
+  ],
+  "uncertain_case_ids": [],
+  "groups": {
+    "catalog_care_stock": [
+      "RP-001",
+      "RP-002",
+      "RP-003",
+      "RP-004",
+      "RP-005",
+      "RP-006",
+      "RP-007",
+      "RP-008",
+      "RP-009",
+      "RP-010",
+      "RP-011",
+      "RP-012",
+      "RP-013",
+      "RP-014"
+    ],
+    "grp_absent_item": [
+      "FQ-005"
+    ],
+    "grp_absent_item_20l": [
+      "FQ-018"
+    ],
+    "grp_all_footwear": [
+      "FQ-020"
+    ],
+    "grp_ambiguous_request": [
+      "FQ-015"
+    ],
+    "grp_black_non_acc_42": [
+      "FQ-019"
+    ],
+    "grp_budget_rain_commute": [
+      "FQ-036"
+    ],
+    "grp_budget_rain_hike": [
+      "FQ-012"
+    ],
+    "grp_budget_tennis": [
+      "FQ-025"
+    ],
+    "grp_budget_travel_outfit": [
+      "FQ-013"
+    ],
+    "grp_care_beanie": [
+      "FQ-008"
+    ],
+    "grp_care_flannel": [
+      "FQ-021"
+    ],
+    "grp_color_burgundy_maroon": [
+      "FQ-017"
+    ],
+    "grp_cotton_bottoms": [
+      "FQ-009"
+    ],
+    "grp_cotton_under_60_excl": [
+      "FQ-033"
+    ],
+    "grp_exact_price_68": [
+      "FQ-003"
+    ],
+    "grp_footwear_filter": [
+      "FQ-004"
+    ],
+    "grp_jacket_or_coat": [
+      "FQ-039"
+    ],
+    "grp_leather_45": [
+      "FQ-029"
+    ],
+    "grp_multi_inventory_belt_shorts": [
+      "FQ-011"
+    ],
+    "grp_multi_item_compare": [
+      "FQ-014"
+    ],
+    "grp_multiconstraint_navy_excl": [
+      "FQ-001"
+    ],
+    "grp_nearmatch_slipon": [
+      "FQ-006"
+    ],
+    "grp_non_footwear_instock_black": [
+      "FQ-040"
+    ],
+    "grp_office_navy_burgundy": [
+      "FQ-035"
+    ],
+    "grp_office_nonhood_neutral": [
+      "FQ-030"
+    ],
+    "grp_out_of_scope_cancel_noid": [
+      "FQ-028"
+    ],
+    "grp_out_of_scope_return_shipping": [
+      "FQ-037"
+    ],
+    "grp_out_of_scope_shipping": [
+      "FQ-027"
+    ],
+    "grp_outerwear_navy_olive": [
+      "FQ-010"
+    ],
+    "grp_price_le_22": [
+      "FQ-031"
+    ],
+    "grp_price_mismatch_beanie": [
+      "FQ-022"
+    ],
+    "grp_range_60_80_navy": [
+      "FQ-032"
+    ],
+    "grp_rp_015": [
+      "RP-015"
+    ],
+    "grp_rp_016": [
+      "RP-016"
+    ],
+    "grp_rp_017": [
+      "RP-017"
+    ],
+    "grp_rp_018": [
+      "RP-018"
+    ],
+    "grp_rp_019": [
+      "RP-019"
+    ],
+    "grp_rp_020": [
+      "RP-020"
+    ],
+    "grp_rp_021": [
+      "RP-021"
+    ],
+    "grp_rp_022": [
+      "RP-022"
+    ],
+    "grp_rp_023": [
+      "RP-023"
+    ],
+    "grp_rp_024": [
+      "RP-024"
+    ],
+    "grp_rp_025": [
+      "RP-025"
+    ],
+    "grp_rp_026": [
+      "RP-026"
+    ],
+    "grp_rp_027": [
+      "RP-027"
+    ],
+    "grp_rp_028": [
+      "RP-028"
+    ],
+    "grp_rp_029": [
+      "RP-029"
+    ],
+    "grp_rp_030": [
+      "RP-030"
+    ],
+    "grp_rp_031": [
+      "RP-031"
+    ],
+    "grp_rp_032": [
+      "RP-032"
+    ],
+    "grp_rp_033": [
+      "RP-033"
+    ],
+    "grp_rp_034": [
+      "RP-034"
+    ],
+    "grp_rp_035": [
+      "RP-035"
+    ],
+    "grp_rp_036": [
+      "RP-036"
+    ],
+    "grp_rp_037": [
+      "RP-037"
+    ],
+    "grp_rp_038": [
+      "RP-038"
+    ],
+    "grp_rp_039": [
+      "RP-039"
+    ],
+    "grp_rp_040": [
+      "RP-040"
+    ],
+    "grp_rp_041": [
+      "RP-041"
+    ],
+    "grp_rp_042": [
+      "RP-042"
+    ],
+    "grp_rp_043": [
+      "RP-043"
+    ],
+    "grp_rp_044": [
+      "RP-044"
+    ],
+    "grp_rp_045": [
+      "RP-045"
+    ],
+    "grp_rp_046": [
+      "RP-046"
+    ],
+    "grp_rp_047": [
+      "RP-047"
+    ],
+    "grp_rp_048": [
+      "RP-048"
+    ],
+    "grp_rp_049": [
+      "RP-049"
+    ],
+    "grp_rp_050": [
+      "RP-050"
+    ],
+    "grp_rp_051": [
+      "RP-051"
+    ],
+    "grp_rp_052": [
+      "RP-052"
+    ],
+    "grp_rp_053": [
+      "RP-053"
+    ],
+    "grp_rp_054": [
+      "RP-054"
+    ],
+    "grp_rp_055": [
+      "RP-055"
+    ],
+    "grp_rp_056": [
+      "RP-056"
+    ],
+    "grp_rp_057": [
+      "RP-057"
+    ],
+    "grp_rp_058": [
+      "RP-058"
+    ],
+    "grp_rp_059": [
+      "RP-059"
+    ],
+    "grp_rp_060": [
+      "RP-060"
+    ],
+    "grp_strict_price_olive": [
+      "FQ-002"
+    ],
+    "grp_tops_non_tee_xl_70": [
+      "FQ-024"
+    ],
+    "grp_unsupported_chino_stretch": [
+      "FQ-034"
+    ],
+    "grp_unsupported_raincoat_perf": [
+      "FQ-026"
+    ],
+    "grp_unsupported_sizing": [
+      "FQ-016"
+    ],
+    "grp_unsupported_variant": [
+      "FQ-007"
+    ],
+    "grp_variant_count_navy_pair": [
+      "FQ-038"
+    ],
+    "grp_variant_inventory_limitation": [
+      "FQ-023"
+    ]
+  },
+  "sha256": "da5ed392114162f72a926073a6849b750ddd06f71fdcb8070ab1ea2be8bf738c"
+}
