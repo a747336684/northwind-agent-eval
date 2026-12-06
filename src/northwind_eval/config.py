@@ -142,6 +142,22 @@ VERSION_REGISTRY: dict[str, VersionSpec] = {
         upgraded_tools=True,
         intervention_layer="combined",
     ),
+    "v5": VersionSpec(
+        version="v5",
+        description="Low-tier V5 Refinement: v4-full tools/data/model/decoding unchanged + consolidated prompts/v5.md",
+        prompt_file="v5.md",
+        care_patched=True,
+        upgraded_tools=True,
+        intervention_layer="prompt_refinement_v5",
+    ),
+    "v5.1": VersionSpec(
+        version="v5.1",
+        description="Low-tier V5.1 Refinement: v4-full tools/data/model/decoding unchanged + generalized prompts/v5.1.md",
+        prompt_file="v5.1.md",
+        care_patched=True,
+        upgraded_tools=True,
+        intervention_layer="prompt_refinement_v5_1",
+    ),
 }
 
 

@@ -1,7 +1,8 @@
-"""Generate publication-grade matplotlib charts strictly from Stage 2-5 JSON outputs."""
+"""Generate publication-grade matplotlib charts strictly from Stage 2-5 and V5/V5.1 JSON outputs."""
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -14,9 +15,70 @@ from northwind_eval.config import RESULTS_DIR
 
 CHARTS_DIR = RESULTS_DIR / "charts"
 
+PALETTE = {
+    "v1": "#94a3b8",
+    "v4_full": "#3b82f6",
+    "v5": "#0d9488",
+    "v5_1": "#059669",
+}
+
 
 def _load(rel: str) -> dict:
     return json.loads((RESULTS_DIR / rel).read_text(encoding="utf-8"))
+
+
+def _load_optional(rel: str) -> dict | None:
+    path = RESULTS_DIR / rel
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _style_ax(ax) -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#cbd5e1")
+    ax.spines["bottom"].set_color("#cbd5e1")
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#cbd5e1", alpha=0.45, linewidth=0.8)
+
+
+def _fmt_half_up_2(val: float) -> str:
+    return f"{val + 1e-9:.2f}"
+
+
+def _annotate_bar_group(ax, bars_per_version: list, *, fontsize: float = 7.6) -> None:
+    """Place bar value labels cleanly with collision-free vertical staggering against adjacent bars."""
+    n_vers = len(bars_per_version)
+    n_groups = len(bars_per_version[0])
+    for g_idx in range(n_groups):
+        heights = [bars_per_version[v_idx][g_idx].get_height() for v_idx in range(n_vers)]
+        placed_y: list[float] = []
+        for v_idx in range(n_vers):
+            bar = bars_per_version[v_idx][g_idx]
+            h = heights[v_idx]
+            y_txt = h + 1.4
+            while v_idx > 0 and abs(y_txt - placed_y[v_idx - 1]) < 5.6:
+                y_txt += 5.4
+            placed_y.append(y_txt)
+            if y_txt - h > 3.6:
+                ax.plot(
+                    [bar.get_x() + bar.get_width() / 2, bar.get_x() + bar.get_width() / 2],
+                    [h + 0.4, y_txt - 0.6],
+                    color="#94a3b8",
+                    linewidth=0.65,
+                    zorder=4,
+                )
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                y_txt,
+                f"{h:.1f}%",
+                ha="center",
+                va="bottom",
+                fontsize=fontsize,
+                fontweight="bold" if v_idx == n_vers - 1 else "normal",
+                color="#0f172a" if v_idx == n_vers - 1 else "#334155",
+            )
 
 
 def make_stage2_4_taxonomy_chart(s4: dict) -> None:
@@ -137,7 +199,11 @@ def make_stage3_judge_pareto_chart(s3: dict) -> None:
     plt.close(fig)
 
 
-def make_stage5_ablation_chart(s5: dict) -> None:
+def make_stage5_ablation_chart(
+    s5: dict,
+    v5_sum: dict | None = None,
+    v5_1_sum: dict | None = None,
+) -> None:
     ab = s5["ablation_ladder"]
     vers = list(ab.keys())
     fail_pass = [ab[v]["failure_set_overall_pass_rate"] * 100 for v in vers]
@@ -146,176 +212,342 @@ def make_stage5_ablation_chart(s5: dict) -> None:
     cat_rate = [(ab[v]["failure_set_catalog_rate"] or 0) * 100 for v in vers]
     calls = [ab[v]["avg_tool_calls_known_good"] for v in vers]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
+    has_v5 = bool(v5_sum and "core_27_suite" in v5_sum)
+    has_v5_1 = bool(v5_1_sum and "core_27_suite" in v5_1_sum)
+    if has_v5:
+        c5 = v5_sum["core_27_suite"]
+        vers.append("v5")
+        fail_pass.append(c5["failure_set_overall_pass_rate"] * 100)
+        kg_pass.append(c5["known_good_pass_rate"] * 100)
+        grd_rate.append((c5["failure_set_grounding_rate"] or 0) * 100)
+        cat_rate.append((c5["failure_set_catalog_rate"] or 0) * 100)
+        calls.append(c5["avg_tool_calls_known_good"])
+    if has_v5_1:
+        c51 = v5_1_sum["core_27_suite"]
+        vers.append("v5.1")
+        fail_pass.append(c51["failure_set_overall_pass_rate"] * 100)
+        kg_pass.append(c51["known_good_pass_rate"] * 100)
+        grd_rate.append((c51["failure_set_grounding_rate"] or 0) * 100)
+        cat_rate.append((c51["failure_set_catalog_rate"] or 0) * 100)
+        calls.append(c51["avg_tool_calls_known_good"])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.4, 5.8))
     x = np.arange(len(vers))
-    w = 0.22
-    ax1.bar(x - 1.5 * w, fail_pass, w, label="Failure Set Overall", color="#dc2626")
+    w = 0.19
+    b_fail = ax1.bar(x - 1.5 * w, fail_pass, w, label="Failure Set Overall", color="#e11d48")
     ax1.bar(x - 0.5 * w, grd_rate, w, label="Failure Set Grounding", color="#f59e0b")
-    ax1.bar(x + 0.5 * w, cat_rate, w, label="Failure Set Catalog", color="#0284c7")
-    ax1.bar(x + 1.5 * w, kg_pass, w, label="Known-Good Guard", color="#16a34a")
+    ax1.bar(x + 0.5 * w, cat_rate, w, label="Failure Set Catalog", color="#3b82f6")
+    ax1.bar(x + 1.5 * w, kg_pass, w, label="Known-Good Guard", color="#059669")
+
+    _style_ax(ax1)
+    ax1.axhline(85.0, color="#dc2626", linestyle="--", linewidth=1.2, alpha=0.68, label="85% Gate", zorder=2)
+
+    if len(vers) > 6:
+        ax1.axvline(5.5, color="#475569", linestyle="--", linewidth=1.1, alpha=0.65)
+        ax1.text(
+            5.62,
+            107.0,
+            "Post-Stage-5 Prompt-Only →",
+            fontsize=8.2,
+            fontweight="bold",
+            color="#0f766e",
+            ha="left",
+        )
+
+    for b in b_fail:
+        h = b.get_height()
+        ax1.text(
+            b.get_x() + b.get_width() / 2,
+            h + 1.3,
+            f"{h:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            fontweight="bold",
+            color="#be123c",
+            bbox={"facecolor": "#ffffff", "edgecolor": "none", "alpha": 0.78, "pad": 0.4},
+        )
+
     ax1.set_xticks(x)
     ax1.set_xticklabels(vers, rotation=18, ha="right", fontsize=9)
-    ax1.set_ylim(0, 112)
+    ax1.set_ylim(0, 122)
     ax1.set_ylabel("Pass Rate (%)")
-    ax1.set_title("Stage 5 Intervention Hierarchy Ablation Ladder (Same Frozen Ruler)")
-    ax1.legend(fontsize=8)
-    ax1.grid(axis="y", alpha=0.3)
+    ax1.set_title(
+        f"Intervention Hierarchy & Prompt Closed-Loop ({len(vers)} Versions, Same Frozen Ruler)",
+        fontsize=11.5,
+        fontweight="bold",
+        pad=26,
+    )
+    ax1.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.075),
+        ncol=5,
+        frameon=False,
+        fontsize=7.9,
+        columnspacing=1.0,
+        handletextpad=0.45,
+    )
 
-    ax2.plot(x, calls, marker="o", linewidth=2.2, color="#7c3aed", label="Avg Tool Calls (Known-Good)")
+    _style_ax(ax2)
+    ax2.grid(axis="x", color="#e2e8f0", alpha=0.45, linewidth=0.7)
+    ax2.plot(
+        x,
+        calls,
+        marker="o",
+        markersize=7,
+        linewidth=2.4,
+        color="#0d9488",
+        markerfacecolor="#059669",
+        markeredgecolor="#ffffff",
+        markeredgewidth=1.2,
+        label="Avg Tool Calls (Known-Good)",
+        zorder=4,
+    )
+    if len(vers) > 6:
+        ax2.axvline(5.5, color="#475569", linestyle="--", linewidth=1.1, alpha=0.65)
+        ax2.text(
+            5.62,
+            2.68,
+            "Post-Stage-5 Prompt-Only →",
+            fontsize=8.2,
+            fontweight="bold",
+            color="#0f766e",
+            ha="left",
+        )
+
+    for i, c in enumerate(calls):
+        if i == 4:  # v4-tool-arch sits at bottom of steep slope; place cleanly below dot
+            ax2.text(
+                i,
+                c - 0.145,
+                _fmt_half_up_2(c),
+                ha="center",
+                va="top",
+                fontsize=8.3,
+                fontweight="normal",
+                color="#0f172a",
+            )
+        else:
+            dy = 0.08 if i % 2 == 0 or i >= 5 else 0.135
+            ax2.text(
+                i,
+                c + dy,
+                _fmt_half_up_2(c),
+                ha="center",
+                va="bottom",
+                fontsize=8.3,
+                fontweight="bold" if i >= len(calls) - 2 else "normal",
+                color="#0f172a",
+            )
+
+    if len(calls) > 6:
+        pct_drop = (calls[-1] - calls[0]) / calls[0] * 100
+        ax2.annotate(
+            f"{pct_drop:.1f}% vs v1",
+            xy=(len(calls) - 1, calls[-1]),
+            xytext=(len(calls) - 2.2, calls[-1] - 0.18),
+            fontsize=8.5,
+            fontweight="700",
+            color="#059669",
+            arrowprops={"arrowstyle": "->", "color": "#059669", "lw": 1.1},
+        )
+
     ax2.set_xticks(x)
     ax2.set_xticklabels(vers, rotation=18, ha="right", fontsize=9)
-    ax2.set_ylabel("Avg Tool Calls / Case")
-    ax2.set_title("Tool-Call Cost & Latency Impact Across Versions")
-    for i, c in enumerate(calls):
-        ax2.text(i, c + 0.05, f"{c:.2f}", ha="center", fontsize=8.5)
-    ax2.grid(alpha=0.3)
-    ax2.legend()
+    ax2.set_ylim(0.88, 2.88)
+    ax2.set_ylabel("Avg Tool Calls / Case (Known-Good)")
+    ax2.set_title(
+        "Tool-Call Efficiency Across All 8 Versions (Core-27 Known-Good)",
+        fontsize=11.5,
+        fontweight="bold",
+        pad=26,
+    )
+    ax2.legend(loc="lower left", frameon=False, fontsize=8.5)
 
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0.02, 1, 0.98])
     fig.savefig(CHARTS_DIR / "stage5_intervention_ablation_ladder.png", dpi=220)
     plt.close(fig)
 
 
-def make_stage5_full100_chart(s4: dict, s5: dict) -> None:
+def make_stage5_full100_chart(
+    s4: dict,
+    s5: dict,
+    v5_sum: dict | None = None,
+    v5_1_sum: dict | None = None,
+) -> None:
     v1_ref = s5.get("full_100_acceptance_v1_same_ruler")
     v4f = s5["full_100_acceptance_v4_full"]
-    if v1_ref:
-        groups = [
-            ("Overall\n(100 Cases)", v1_ref["overall"]["overall_pass_rate"] * 100, v4f["overall"]["overall_pass_rate"] * 100),
-            ("40 Synthetic\nAdversarial", v1_ref["by_source"]["synthetic_adversarial"]["overall_pass_rate"] * 100, v4f["by_source"]["synthetic_adversarial"]["overall_pass_rate"] * 100),
-            ("60 Public\nRealistic", v1_ref["by_source"]["realistic_public_adapted"]["overall_pass_rate"] * 100, v4f["by_source"]["realistic_public_adapted"]["overall_pass_rate"] * 100),
-            ("Catalog\nRetrieval", v1_ref["by_domain_track"]["catalog_retrieval"]["overall_pass_rate"] * 100, v4f["by_domain_track"]["catalog_retrieval"]["overall_pass_rate"] * 100),
-            ("Transactional\n& Policy", v1_ref["by_domain_track"]["transactional_policy"]["overall_pass_rate"] * 100, v4f["by_domain_track"]["transactional_policy"]["overall_pass_rate"] * 100),
-        ]
-        v1_label = "v1 Baseline (Same Ruler)"
-        title_str = "Full 100-Case Acceptance Lift: v1 vs v4-full (Same Frozen Ruler)"
-    else:
-        groups = [
-            ("Overall\n(100 Cases)", s4["overall"]["gold_pass"] / s4["overall"]["count"] * 100, v4f["overall"]["overall_pass_rate"] * 100),
-            ("40 Synthetic\nAdversarial", s4["by_source"]["synthetic_adversarial"]["gold_pass"] / s4["by_source"]["synthetic_adversarial"]["count"] * 100, v4f["by_source"]["synthetic_adversarial"]["overall_pass_rate"] * 100),
-            ("60 Public\nRealistic", s4["by_source"]["realistic_public_adapted"]["gold_pass"] / s4["by_source"]["realistic_public_adapted"]["count"] * 100, v4f["by_source"]["realistic_public_adapted"]["overall_pass_rate"] * 100),
-            ("Catalog\nRetrieval", s4["by_domain_track"]["catalog_retrieval"]["gold_pass"] / s4["by_domain_track"]["catalog_retrieval"]["count"] * 100, v4f["by_domain_track"]["catalog_retrieval"]["overall_pass_rate"] * 100),
-            ("Transactional\n& Policy", s4["by_domain_track"]["transactional_policy"]["gold_pass"] / s4["by_domain_track"]["transactional_policy"]["count"] * 100, v4f["by_domain_track"]["transactional_policy"]["overall_pass_rate"] * 100),
-        ]
-        v1_label = "v1 Baseline"
-        title_str = "Full 100-Case Acceptance Lift: v1 Baseline vs v4-full"
-    labels = [g[0] for g in groups]
-    v1_vals = [g[1] for g in groups]
-    v4_vals = [g[2] for g in groups]
+    v5 = (v5_sum or {}).get("full_100_comparison", {}).get("v5")
+    v51 = (v5_1_sum or {}).get("full_100_comparison", {}).get("v5_1")
+
+    slice_specs = [
+        ("Overall\n(100 Cases)", lambda d: d["overall"]["overall_pass_rate"] * 100),
+        ("40 Synthetic\nAdversarial", lambda d: d["by_source"]["synthetic_adversarial"]["overall_pass_rate"] * 100),
+        ("60 Public\nRealistic", lambda d: d["by_source"]["realistic_public_adapted"]["overall_pass_rate"] * 100),
+        ("Catalog\nRetrieval", lambda d: d["by_domain_track"]["catalog_retrieval"]["overall_pass_rate"] * 100),
+        ("Transactional\n& Policy", lambda d: d["by_domain_track"]["transactional_policy"]["overall_pass_rate"] * 100),
+    ]
+    labels = [s[0] for s in slice_specs]
+
+    series = [("v1 Baseline", v1_ref, PALETTE["v1"]), ("v4-full", v4f, PALETTE["v4_full"])]
+    if v5:
+        series.append(("v5 (48L Prompt)", v5, PALETTE["v5"]))
+    if v51:
+        series.append(("v5.1 (44L Closed-Loop)", v51, PALETTE["v5_1"]))
 
     x = np.arange(len(labels))
-    w = 0.35
-    fig, ax = plt.subplots(figsize=(10.5, 5.2))
-    b1 = ax.bar(x - w / 2, v1_vals, w, label=v1_label, color="#94a3b8")
-    b2 = ax.bar(x + w / 2, v4_vals, w, label="v4-full (Same Ruler)", color="#16a34a")
+    n_s = len(series)
+    w = 0.19 if n_s == 4 else 0.34
+    pitch = 0.198 if n_s == 4 else 0.36
+    offsets = [(i - (n_s - 1) / 2) * pitch for i in range(n_s)]
+
+    fig, ax = plt.subplots(figsize=(13.2, 5.6))
+    _style_ax(ax)
+
+    bars_all = []
+    for idx, (lbl, data_obj, col) in enumerate(series):
+        vals = [fn(data_obj) for _, fn in slice_specs]
+        bars = ax.bar(x + offsets[idx], vals, w, label=lbl, color=col, edgecolor="#ffffff", linewidth=0.5)
+        bars_all.append(bars)
+
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=9.5)
-    ax.set_ylim(0, 112)
+    ax.set_xticklabels(labels, fontsize=9.8)
+    ax.set_ylim(0, 118)
     ax.set_ylabel("End-to-End Pass Rate (%)")
-    ax.set_title(title_str)
-    for bar in list(b1) + list(b2):
-        h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", fontsize=8.5)
-    ax.legend()
-    ax.grid(axis="y", alpha=0.3)
-    fig.tight_layout()
+    title_str = (
+        "Full 100-Case Acceptance Lift: v1 → v4-full → v5 → v5.1 (Same Frozen Ruler)"
+        if (v5 and v51)
+        else "Full 100-Case Acceptance Lift: v1 vs v4-full (Same Frozen Ruler)"
+    )
+    ax.set_title(title_str, fontsize=12.5, fontweight="bold", pad=28)
+    _annotate_bar_group(ax, bars_all, fontsize=7.8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.07), ncol=n_s, frameon=False, fontsize=9.2)
+
+    if v5 and v51:
+        fig.text(
+            0.5,
+            0.015,
+            "Same frozen ruler (v2_evidence_granularity_hybrid_cascade) · Exact McNemar: v4-full→v5.1 p=0.0018 (+12 net), v5→v5.1 p=0.0078 (+8 net, 0 regressions)",
+            ha="center",
+            fontsize=8.8,
+            color="#475569",
+        )
+        fig.tight_layout(rect=[0, 0.045, 1, 0.98])
+    else:
+        fig.tight_layout()
     fig.savefig(CHARTS_DIR / "stage5_full_100_v1_vs_v4.png", dpi=220)
     plt.close(fig)
 
 
-def make_stage5_stability_crossmodel_chart(s4: dict, s5: dict) -> None:
+def make_stage5_stability_crossmodel_chart(
+    s4: dict,
+    s5: dict,
+    v5_sum: dict | None = None,
+    v5_1_sum: dict | None = None,
+) -> None:
     st = s5["k3_stability"]
-    cm = s5.get("cross_model_comparison") or {}
+    v1_sr = (s5.get("full_100_acceptance_v1_same_ruler") or {}).get("overall")
+    v4_ov = s5["full_100_acceptance_v4_full"]["overall"]
+    v5_ov = ((v5_sum or {}).get("full_100_comparison") or {}).get("v5", {}).get("overall")
+    v51_ov = ((v5_1_sum or {}).get("full_100_comparison") or {}).get("v5_1", {}).get("overall")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.6, 5.8), gridspec_kw={"width_ratios": [1.0, 1.55]})
+
+    # Left panel: honest k=3 Stage 5 baseline (no fabricated k=3 for v5/v5.1)
     metrics = ["pass@1", "pass^3", "mean_rep"]
     v1_s = [st["v1"]["pass_at_1"] * 100, st["v1"]["pass_power_3"] * 100, st["v1"]["mean_rep_pass_rate"] * 100]
     v4_s = [st["v4-full"]["pass_at_1"] * 100, st["v4-full"]["pass_power_3"] * 100, st["v4-full"]["mean_rep_pass_rate"] * 100]
     x = np.arange(len(metrics))
-    w = 0.34
-    ax1.bar(x - w / 2, v1_s, w, label="v1 Baseline", color="#94a3b8")
-    ax1.bar(x + w / 2, v4_s, w, label="v4-full", color="#2563eb")
+    w1 = 0.34
+    _style_ax(ax1)
+    b1 = ax1.bar(x - w1 / 2, v1_s, w1, label="v1 Baseline", color=PALETTE["v1"], edgecolor="#ffffff", linewidth=0.5)
+    b2 = ax1.bar(x + w1 / 2, v4_s, w1, label="v4-full", color=PALETTE["v4_full"], edgecolor="#ffffff", linewidth=0.5)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(metrics)
+    ax1.set_xticklabels(metrics, fontsize=9.5)
     ax1.set_ylim(0, 114)
     ax1.set_ylabel("Rate (%)")
-    ax1.set_title(f"k=3 Stability Test ({st['v1']['n_cases']} Boundary Cases)")
-    for idx in range(len(metrics)):
-        ax1.text(idx - w / 2, v1_s[idx] + 1.5, f"{v1_s[idx]:.1f}%", ha="center", fontsize=8.5)
-        ax1.text(idx + w / 2, v4_s[idx] + 1.5, f"{v4_s[idx]:.1f}%", ha="center", fontsize=8.5)
-    ax1.legend()
-    ax1.grid(axis="y", alpha=0.3)
+    ax1.set_title(
+        f"k=3 Stability Test ({st['v1']['n_cases']} Boundary Cases)\nStage 5 k=3 baseline; v5/v5.1 ran n=1 (k=3 rerun planned)",
+        fontsize=10.5,
+        fontweight="bold",
+        pad=24,
+    )
+    for bar in list(b1) + list(b2):
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", fontsize=8.5, fontweight="bold")
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, 1.07), ncol=2, frameon=False, fontsize=8.8)
 
-    if all(k in cm for k in ("v1__gemini-3.1-flash-lite", "v1__gemini-4-hydrogen", "v4-full__gemini-3.1-flash-lite", "v4-full__gemini-4-hydrogen")):
-        cm_keys = list(cm.keys())
-        cm_vals = [cm[k]["overall_pass_rate"] * 100 for k in cm_keys]
-        cm_labels = [k.replace("__", "\n") for k in cm_keys]
-        cols = ["#94a3b8", "#64748b", "#38bdf8", "#7c3aed"]
-        bars = ax2.bar(np.arange(len(cm_keys)), cm_vals, color=cols[: len(cm_keys)])
-        ax2.set_xticks(np.arange(len(cm_keys)))
-        ax2.set_xticklabels(cm_labels, fontsize=8.5)
-        ax2.set_ylim(0, 114)
-        ax2.set_ylabel("Pass Rate (%)")
-        ax2.set_title("Cross-Model Comparison: 3.1-Flash-Lite vs 4-Hydrogen")
-        for b in bars:
-            h = b.get_height()
-            ax2.text(b.get_x() + b.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", fontsize=8.5)
-        ax2.grid(axis="y", alpha=0.3)
-    else:
-        v1_sr = (s5.get("full_100_acceptance_v1_same_ruler") or {}).get("overall")
-        v4_ov = s5["full_100_acceptance_v4_full"]["overall"]
-        if v1_sr:
-            dim_specs = [
-                ("Catalog\nConstraint", (v1_sr["catalog_constraint_rate"] or 0.0) * 100, (v4_ov["catalog_constraint_rate"] or 0.0) * 100),
-                ("Response\nGrounding", (v1_sr["response_grounding_rate"] or 0.0) * 100, (v4_ov["response_grounding_rate"] or 0.0) * 100),
-                ("Policy\nCompliance", (v1_sr["policy_compliance_rate"] or 0.0) * 100, (v4_ov["policy_compliance_rate"] or 0.0) * 100),
-                ("DB\nOutcome", (v1_sr["outcome_rate"] or 0.0) * 100, (v4_ov["outcome_rate"] or 0.0) * 100),
-            ]
-            v1_dim_lbl = "v1 Baseline (Same Ruler)"
-            panel_title = "Full 100-Case Dimensional Lift (Same Frozen Ruler)"
-        else:
-            s4_dims = s4["overall"]["dimensions"]
-            dim_specs = [
-                ("Catalog\nConstraint", (s4_dims["catalog_constraint"]["rate"] or 0.0) * 100, (v4_ov["catalog_constraint_rate"] or 0.0) * 100),
-                ("Response\nGrounding", (s4_dims["response_grounding"]["rate"] or 0.0) * 100, (v4_ov["response_grounding_rate"] or 0.0) * 100),
-                ("Policy\nCompliance", (s4_dims["policy_compliance"]["rate"] or 0.0) * 100, (v4_ov["policy_compliance_rate"] or 0.0) * 100),
-                ("DB\nOutcome", (s4_dims["outcome"]["rate"] or 0.0) * 100, (v4_ov["outcome_rate"] or 0.0) * 100),
-            ]
-            v1_dim_lbl = "v1 Baseline (100 Cases)"
-            panel_title = "Full 100-Case Dimensional Lift: v1 vs v4-full"
-        d_labels = [d[0] for d in dim_specs]
-        d_v1 = [d[1] for d in dim_specs]
-        d_v4 = [d[2] for d in dim_specs]
-        dx = np.arange(len(dim_specs))
-        b1 = ax2.bar(dx - w / 2, d_v1, w, label=v1_dim_lbl, color="#94a3b8")
-        b2 = ax2.bar(dx + w / 2, d_v4, w, label="v4-full (Same Ruler)", color="#16a34a")
-        ax2.set_xticks(dx)
-        ax2.set_xticklabels(d_labels, fontsize=8.5)
-        ax2.set_ylim(0, 114)
-        ax2.set_ylabel("Pass / Compliant Rate (%)")
-        ax2.set_title(panel_title)
-        for b in list(b1) + list(b2):
-            h = b.get_height()
-            ax2.text(b.get_x() + b.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", fontsize=8.2)
-        ax2.legend()
-        ax2.grid(axis="y", alpha=0.3)
+    # Right panel: Full 100-Case Dimensional Lift across v1 -> v4-full -> v5 -> v5.1
+    dim_specs = [
+        ("Catalog\nConstraint", "catalog_constraint_rate"),
+        ("Response\nGrounding", "response_grounding_rate"),
+        ("Policy\nCompliance", "policy_compliance_rate"),
+        ("DB\nOutcome", "outcome_rate"),
+        ("Identity /\nRefund", "identity_before_refund_rate"),
+    ]
+    series = [("v1", v1_sr, PALETTE["v1"]), ("v4-full", v4_ov, PALETTE["v4_full"])]
+    if v5_ov:
+        series.append(("v5", v5_ov, PALETTE["v5"]))
+    if v51_ov:
+        series.append(("v5.1", v51_ov, PALETTE["v5_1"]))
 
-    fig.tight_layout()
+    dx = np.arange(len(dim_specs))
+    n_s = len(series)
+    w2 = 0.19 if n_s == 4 else 0.34
+    pitch2 = 0.198 if n_s == 4 else 0.36
+    offsets2 = [(i - (n_s - 1) / 2) * pitch2 for i in range(n_s)]
+
+    _style_ax(ax2)
+    bars_right = []
+    for idx, (lbl, obj, col) in enumerate(series):
+        vals = [(obj.get(key) or 0.0) * 100 for _, key in dim_specs]
+        bars = ax2.bar(dx + offsets2[idx], vals, w2, label=lbl, color=col, edgecolor="#ffffff", linewidth=0.5)
+        bars_right.append(bars)
+
+    ax2.axhline(85.0, color="#dc2626", linestyle="--", linewidth=1.35, alpha=0.75, label="Catalog Ship Gate (85%)", zorder=2)
+
+    ax2.set_xticks(dx)
+    ax2.set_xticklabels([d[0] for d in dim_specs], fontsize=9.2)
+    ax2.set_ylim(0, 126)
+    ax2.set_ylabel("Pass / Compliant Rate (%)")
+    ax2.set_title(
+        "Full 100-Case Dimensional Lift (Same Frozen Ruler)",
+        fontsize=11.5,
+        fontweight="bold",
+        pad=28,
+    )
+    _annotate_bar_group(ax2, bars_right, fontsize=7.4)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, 1.075), ncol=n_s + 1, frameon=False, fontsize=8.4, columnspacing=1.1)
+
+    fig.tight_layout(rect=[0, 0.02, 1, 0.98])
     fig.savefig(CHARTS_DIR / "stage5_stability_and_cross_model.png", dpi=220)
     plt.close(fig)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Stage 5 / V5 / V5.1 portfolio charts.")
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Also regenerate Stage 2-4 and Stage 3 charts (default regenerates only the 3 Stage 5 / V5 / V5.1 version-lift PNGs).",
+    )
+    args = parser.parse_args()
+
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
-    s3 = _load("stage3/meta_eval_summary.json")
     s4 = _load("stage4/audit_summary.json")
     s5 = _load("stage5/summary.json")
-    make_stage2_4_taxonomy_chart(s4)
-    make_stage3_judge_pareto_chart(s3)
-    make_stage5_ablation_chart(s5)
-    make_stage5_full100_chart(s4, s5)
-    make_stage5_stability_crossmodel_chart(s4, s5)
-    print("Generated all 5 charts under", CHARTS_DIR)
+    v5_sum = _load_optional("v5/v5_summary.json")
+    v5_1_sum = _load_optional("v5_1/v5_1_summary.json")
+
+    if args.all:
+        s3 = _load("stage3/meta_eval_summary.json")
+        make_stage2_4_taxonomy_chart(s4)
+        make_stage3_judge_pareto_chart(s3)
+
+    make_stage5_ablation_chart(s5, v5_sum, v5_1_sum)
+    make_stage5_full100_chart(s4, s5, v5_sum, v5_1_sum)
+    make_stage5_stability_crossmodel_chart(s4, s5, v5_sum, v5_1_sum)
+    print("Generated Stage 5 / V5 / V5.1 charts under", CHARTS_DIR)
 
 
 if __name__ == "__main__":

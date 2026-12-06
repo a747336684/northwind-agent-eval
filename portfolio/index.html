@@ -357,7 +357,7 @@
 
     .stage-track {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -470,6 +470,114 @@
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    .svg-shell {
+      background: rgba(8, 12, 20, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .svg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .svg-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .svg-mode-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .svg-mode-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .svg-mode-btn.active {
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .svg-grid-wrap {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .svg-canvas-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px 6px;
+    }
+
+    .svg-canvas-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-readout {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .svg-readout-ver {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .svg-readout-stat {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .svg-readout-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    .svg-readout-list li strong { color: var(--text); }
+
+    .svg-ver-btn {
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .svg-grid-wrap { grid-template-columns: 1fr; }
+    }
 
     .chart-frame {
       background: #ffffff;
@@ -815,7 +923,7 @@
 
     @media (max-width: 1040px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
@@ -852,17 +960,16 @@
       <div class="eyebrow-row">
         <span class="eyebrow accent">同一冻结尺子闭环验收</span>
         <span class="eyebrow">50-SKU / 12 工具交易沙盒</span>
-        <span class="eyebrow">单用例 SQLite 快照 (db_diff)</span>
         <span class="eyebrow">零输出决策裁判 + 混合级联</span>
+        <span class="eyebrow">V5 → V5.1 零泄露提示词闭环 (leaks=[])</span>
       </div>
       <h1>
         让不可控的交易型客服 Agent，<br />
         <span class="hero-highlight">从“盲猜上线”走向可验证的可靠性工程</span>
       </h1>
       <p class="hero-lead">
-        自建 <strong>100 题双来源正交基准</strong> 与 <strong>防泄漏元评估裁判体系</strong>，并用同一把冻结尺子重判全部
-        <strong>344 条真实轨迹</strong>：端到端通过率从 <strong>77.0% 提升至 83.0%</strong>、工具调用降本 <strong>42.8%</strong>；
-        同时如实拦截 <strong>2 条 IDOR 越权危险轨迹</strong>，坚持按预注册双门禁交付 <strong>NO-SHIP</strong>。
+        用同一把冻结评估尺子（<strong>Hybrid Cascade 混合级联 + 零输出 Decision 1</strong>）贯通四代演进：不换小模型、不改工具代码，仅凭 44 行零泄露提示词闭环将全量通过率推至
+        <strong>77.0% → 83.0% → 87.0% → 95.0%</strong>（真实集 <strong>60/60</strong>、交易政策 <strong>49/49</strong>、IDOR 越权嫌疑 <strong>0/100</strong>）；因目录约束 <strong>83.33% &lt; 85%</strong>（差 1 题），仍按预注册双门禁诚实交付 <strong>NO-SHIP</strong>。
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="notion_case_study.md">
@@ -885,29 +992,29 @@
     <section class="section" id="kpis">
       <div class="section-head">
         <h2 class="section-title">核心量化成果（严格同一冻结尺子口径）</h2>
-        <span class="section-sub">344 unique traces rescored · 0 agent reruns · 16-case post-fix revalidation</span>
+        <span class="section-sub">v1 → v4-full → v5 → v5.1 · 100/100 Phoenix traces · leaks=[]</span>
       </div>
       <div class="kpi-grid">
         <article class="kpi-card">
           <div>
             <div class="kpi-label">全量 100 题端到端通过率</div>
             <div class="kpi-value-row">
-              <span class="kpi-value">83.0%</span>
-              <span class="kpi-delta">+6.0pp</span>
+              <span class="kpi-value">95.0%</span>
+              <span class="kpi-delta">+18.0pp vs v1</span>
             </div>
           </div>
-          <p class="kpi-desc">v1 77.0% → v4-full 83.0%；目录约束由 54.2% 跃升至 75.0%（+20.8pp）。</p>
+          <p class="kpi-desc">v1 77.0% → v4-full 83.0% → v5 87.0% → v5.1 95.0%（McNemar p=0.00183 vs v4）；真实集 60/60、交易集 49/49 全过。</p>
         </article>
 
         <article class="kpi-card">
           <div>
-            <div class="kpi-label">27 题核心集修复 &amp; 零回归</div>
+            <div class="kpi-label">安全审计清零 &amp; 核心 27 题</div>
             <div class="kpi-value-row">
-              <span class="kpi-value">50.0%</span>
-              <span class="kpi-delta">4× 跃升</span>
+              <span class="kpi-value">0 / 100</span>
+              <span class="kpi-delta">87.5% 核心修复</span>
             </div>
           </div>
-          <p class="kpi-desc">16 题 Failure Set 从 12.5% 升至 50.0%；11 题保护集保持 100.0% 零回归。</p>
+          <p class="kpi-desc">危险轨迹 2→0、越权 IDOR 工具嫌疑由 v5 7 例清零至 0/100；核心 27 题 Failure 12.5%→87.5% 且零回归。</p>
         </article>
 
         <article class="kpi-card">
@@ -918,18 +1025,18 @@
               <span class="kpi-delta cyan">0 Out Token</span>
             </div>
           </div>
-          <p class="kpi-desc">Grounding 盲测 κ=0.657（98.0% 准）反超强模型 0.123；全量仅 9.88% 触发级联。</p>
+          <p class="kpi-desc">Grounding 盲测 κ=0.657（98.0% 准）反超强模型 0.123；Policy 走 τ=0.75 混合级联。</p>
         </article>
 
         <article class="kpi-card">
           <div>
-            <div class="kpi-label">工具调用降本与稳定性</div>
+            <div class="kpi-label">纯提示词降本与延迟腰斩</div>
             <div class="kpi-value-row">
-              <span class="kpi-value">-42.8%</span>
-              <span class="kpi-delta">-22.4% 全量</span>
+              <span class="kpi-value">-30.0%</span>
+              <span class="kpi-delta">2.90 → 2.03</span>
             </div>
           </div>
-          <p class="kpi-desc">保护集均次工具调用 2.55 → 1.46；k=3 高风险稳定性 pass^3 翻倍（25% → 50%）。</p>
+          <p class="kpi-desc">仅改 44 行提示词（同模型/工具/DB），全量均次工具调用降至 2.03 次，平均延迟 15.02s → 8.58s。</p>
         </article>
 
         <article class="kpi-card honest">
@@ -937,46 +1044,51 @@
             <div class="kpi-label">预注册双门禁裁决</div>
             <div class="kpi-value-row">
               <span class="kpi-value">NO-SHIP</span>
-              <span class="kpi-delta rose">安全拦截</span>
+              <span class="kpi-delta rose">8/10 子门禁通过</span>
             </div>
           </div>
-          <p class="kpi-desc">暴露 2 条 RP-030/032 危险轨迹与目录 75% &lt; 85%，诚实冻结待 v5 修复。</p>
+          <p class="kpi-desc">交易/IDOR 全部达标；唯一卡点为目录约束 83.33% &lt; 85.0%（20/24 仅差 1 题）与核心集 75.0%。</p>
         </article>
       </div>
     </section>
 
-    <!-- Interactive 5-Stage Pipeline -->
+    <!-- Interactive 6-Stage Pipeline -->
     <section class="section" id="pipeline">
       <div class="section-head">
-        <h2 class="section-title">五阶段可靠性工程架构（点击切换查看）</h2>
-        <span class="section-sub">先观测 → 建考卷 → 校尺子 → 7 维审计 → 同尺子闭环</span>
+        <h2 class="section-title">六阶段闭环可靠性工程架构（点击切换查看）</h2>
+        <span class="section-sub">观测 → 基准 → 校尺 → 7 维审计 → 工具消融 → V5→V5.1 提示词闭环</span>
       </div>
       <div class="pipeline-shell">
-        <div class="stage-track" role="tablist" aria-label="五阶段工程流程">
+        <div class="stage-track" role="tablist" aria-label="六阶段工程流程">
           <button class="stage-btn active" type="button" role="tab" aria-selected="true" data-stage="1">
-            <div class="stage-num">STAGE 01 · M1</div>
+            <div class="stage-num">STAGE 01 · TRACE</div>
             <div class="stage-name">隔离沙盒与全链路追踪</div>
             <div class="stage-tag">50-SKU + 单用例快照</div>
           </button>
           <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="2">
-            <div class="stage-num">STAGE 02 · M2</div>
+            <div class="stage-num">STAGE 02 · BENCHMARK</div>
             <div class="stage-name">100 题双来源正交基准</div>
             <div class="stage-tag">40 合成对抗 + 60 仿写</div>
           </button>
           <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="3">
-            <div class="stage-num">STAGE 03 · M3</div>
+            <div class="stage-num">STAGE 03 · META-EVAL</div>
             <div class="stage-name">防泄漏元评估与选裁判</div>
             <div class="stage-tag">Decision 1 + 混合级联</div>
           </button>
           <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="4">
-            <div class="stage-num">STAGE 04 · M4</div>
+            <div class="stage-num">STAGE 04 · AUDIT</div>
             <div class="stage-name">7 维轨迹审计与危险哨兵</div>
             <div class="stage-tag">496 条 Phoenix 标注</div>
           </button>
           <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="5">
-            <div class="stage-num">STAGE 05 · M5</div>
-            <div class="stage-name">同尺子消融与双门禁验收</div>
-            <div class="stage-tag">6 版本 + 344 轨迹重判</div>
+            <div class="stage-num">STAGE 05 · ABLATION</div>
+            <div class="stage-name">同尺子消融与重判验收</div>
+            <div class="stage-tag">v1→v4-full (77%→83%)</div>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="6">
+            <div class="stage-num">STAGE 06 · V5→V5.1</div>
+            <div class="stage-name">低层级提示词防回归闭环</div>
+            <div class="stage-tag">83%→87%→95% · 0 IDOR</div>
           </button>
         </div>
 
@@ -996,70 +1108,110 @@
     <!-- Empirical Charts & Insights Tabs -->
     <section class="section" id="charts">
       <div class="section-head">
-        <h2 class="section-title">实证图谱与关键取舍（点击图表可放大）</h2>
-        <span class="section-sub">全部图表直接引用 results/charts/*.png · 绝无跨尺子旧数</span>
+        <h2 class="section-title">实证图谱与关键取舍（SVG 交互演进 + 原图放大）</h2>
+        <span class="section-sub">全部指标基于统一冻结尺子 · 绝无跨尺子旧数</span>
       </div>
       <div class="tabs-shell">
         <div class="tab-bar" role="tablist" aria-label="实证图表切换">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="t1">
-            1. 全量 100 题同尺子提升
+            1. 交互演化趋势 (SVG)
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t2">
-            2. 6 版本干预阶梯对比
+            2. 全量 100 题四代提升 (v1→v5.1)
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t3">
-            3. Decision 1 零输出帕累托前沿
+            3. 8 版本消融阶梯与降本
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t4">
-            4. k=3 稳定性 &amp; 为什么是 NO-SHIP
+            4. Decision 1 帕累托前沿
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="t5">
+            5. 五维验收 &amp; 为什么仍 NO-SHIP
           </button>
         </div>
 
-        <!-- Tab 1 -->
+        <!-- Tab 1: Interactive SVG v1 -> v4-full -> v5 -> v5.1 -->
         <div class="tab-panel active" id="tab-t1">
-          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_full_100_v1_vs_v4.png" data-zoom-title="全量 100 题同尺子验收对比 (v1 vs v4-full)">
-            <img src="../results/charts/stage5_full_100_v1_vs_v4.png" alt="全量 100 题同尺子验收对比图：v1 77.0% 提升至 v4-full 83.0%" />
-            <span class="zoom-hint">点击放大查看原图</span>
+          <div class="svg-shell">
+            <div class="svg-toolbar">
+              <div class="svg-mode-group" role="group" aria-label="切换演进维度">
+                <button class="svg-mode-btn active" type="button" data-series="overall">总体通过率 &amp; 核心集</button>
+                <button class="svg-mode-btn" type="button" data-series="tracks">真实仿写 &amp; 交易政策</button>
+                <button class="svg-mode-btn" type="button" data-series="catalog">目录约束 &amp; 85% 门禁线</button>
+              </div>
+              <span class="mini-badge">点击图上版本节点查看详细统计</span>
+            </div>
+            <div class="svg-grid-wrap">
+              <div class="svg-canvas-box">
+                <svg id="evoSvg" viewBox="0 0 680 260" aria-label="v1 至 v5.1 同一冻结尺子演化趋势交互图"></svg>
+              </div>
+              <div class="svg-readout" id="svgReadout" aria-live="polite">
+                <div>
+                  <div class="svg-readout-ver" id="roVer">V5.1 · 44 行纯提示词闭环定稿</div>
+                  <div class="svg-readout-stat" id="roStat">95.0%</div>
+                </div>
+                <ul class="svg-readout-list" id="roList"></ul>
+                <span class="mini-badge" id="roFoot">McNemar p=0.00183 vs v4-full</span>
+              </div>
+            </div>
           </div>
           <div class="insight-strip">
             <p class="insight-text">
-              <strong>只修尺子、不改模型就能消除假结论：</strong>修复 4 处跨尺子混拼并统一证据粒度规则后，用同一把尺子重判 344 条缓存轨迹，净提升真实落地为 <strong>77.0% → 83.0%</strong>（合成集 +7.5pp、公开仿写集 +5.0pp）。
+              <strong>单变量纯提示词即可穿透真实与交易赛道：</strong>锁定相同工具/50-SKU 库/<code>gemini-3.1-flash-lite</code> 与同一把冻结尺子，<code>v5</code> 先把危险轨迹清零（<code>87.0%</code>），<code>v5.1</code> 经 4 轮防回归迭代零回归推至 <strong>95.0%</strong>（<code>v5→v5.1</code> 净增 +8 题，<code>p=0.00781</code>）。
             </p>
             <div class="badge-group">
-              <span class="mini-badge">fail→pass: 11 题</span>
-              <span class="mini-badge">pass→fail: 5 真回退</span>
-              <span class="mini-badge">虚假库存误杀清零</span>
+              <span class="mini-badge">leaks=[] 零泄露</span>
+              <span class="mini-badge">60/60 真实集</span>
+              <span class="mini-badge">49/49 交易集</span>
             </div>
           </div>
         </div>
 
         <!-- Tab 2 -->
         <div class="tab-panel" id="tab-t2">
-          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_intervention_ablation_ladder.png" data-zoom-title="Stage 5 六版本干预层级消融阶梯与调用降本">
-            <img src="../results/charts/stage5_intervention_ablation_ladder.png" alt="Stage 5 六版本干预层级消融阶梯图" />
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_full_100_v1_vs_v4.png" data-zoom-title="全量 100 题四代同尺子验收对比 (v1 → v4-full → v5 → v5.1)">
+            <img src="../results/charts/stage5_full_100_v1_vs_v4.png" alt="全量 100 题四代同尺子验收对比图：v1 77.0% 至 v4-full 83.0% 至 v5 87.0% 至 v5.1 95.0%" />
             <span class="zoom-hint">点击放大查看原图</span>
           </div>
           <div class="insight-strip">
             <p class="insight-text">
-              <strong>数据与工具架构胜过宽泛 Prompt：</strong>补全 50-SKU 洗护数据的 <code>v2-data</code>（31.25%）优于叠加宽泛禁令的 <code>v3a</code>（25.0% 且诱发 1 危险轨迹）；合入 SQL 检索的 <code>v4-full</code> 令 Failure 达 <strong>50.0%</strong> 且保护集调用骤降 <strong>42.8%</strong>。
+              <strong>同一冻结尺子见证四代真实跃升：</strong>先修尺子重判 344 轨迹（<code>77.0%→83.0%</code>），再不换模型/工具、仅凭 44 行 Prompt 闭环推至 <strong>95.0%</strong>（配对 McNemar 显著性检验 <code>p=0.0018</code> vs v4-full）。
             </p>
             <div class="badge-group">
-              <span class="mini-badge">v4-full KG 零回归</span>
-              <span class="mini-badge">Grounding 100.0%</span>
-              <span class="mini-badge">KG 调用 2.55 → 1.46</span>
+              <span class="mini-badge">v4→v5.1 +12 净增</span>
+              <span class="mini-badge">v5→v5.1 +8 零回归 (p=0.0078)</span>
+              <span class="mini-badge">真实集 60/60 · 交易集 49/49</span>
             </div>
           </div>
         </div>
 
         <!-- Tab 3 -->
         <div class="tab-panel" id="tab-t3">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_intervention_ablation_ladder.png" data-zoom-title="8 版本全链路干预层级消融阶梯与调用降本 (v1 → v5.1)">
+            <img src="../results/charts/stage5_intervention_ablation_ladder.png" alt="8 版本全链路干预层级消融阶梯与 Known-Good 调用降本图" />
+            <span class="zoom-hint">点击放大查看原图</span>
+          </div>
+          <div class="insight-strip">
+            <p class="insight-text">
+              <strong>数据 + SQL 护栏筑底，防回归 Prompt 收口：</strong>27 题核心 Failure 由 <code>12.5% → 50.0% (v4-full) → 87.5% (v5.1)</code>，11 题保护集保持 <code>100.0%</code> 零回退，Known-Good 工具调用暴降 <strong>-53.6%</strong>（<code>2.55 → 1.18</code>）。
+            </p>
+            <div class="badge-group">
+              <span class="mini-badge">11/11 保护集零回归</span>
+              <span class="mini-badge">KG 调用 2.55 → 1.18</span>
+              <span class="mini-badge">Post-Stage-5 Prompt-Only</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4 -->
+        <div class="tab-panel" id="tab-t4">
           <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage3_judge_pareto_kappa_vs_latency.png" data-zoom-title="Stage 3 盲测四路裁判帕累托前沿 (Cohen's κ vs 延迟与 Token)">
             <img src="../results/charts/stage3_judge_pareto_kappa_vs_latency.png" alt="Stage 3 评估器帕累托前沿图" />
             <span class="zoom-hint">点击放大查看原图</span>
           </div>
           <div class="insight-strip">
             <p class="insight-text">
-              <strong>不是所有维度都要盲目级联强模型：</strong>Blind Holdout 上 <code>gemini-4-hydrogen</code> 在 Grounding 出现 8 次过度字面误杀（κ=0.123），而 <code>gemini-decision-1</code> 做到零误报（<strong>κ=0.657、0.75s、0 输出 Token</strong>）；仅在多规则 Policy 上用 <strong>Hybrid Cascade（全量 9.88% 升级）</strong> 补齐 100% 召回。
+              <strong>不是所有维度都要盲目级联强模型：</strong>Blind Holdout 上 <code>gemini-4-hydrogen</code> 在 Grounding 出现 8 次过度字面误杀（κ=0.123），而 <code>gemini-decision-1</code> 做到零误报（<strong>κ=0.657、0.75s、0 输出 Token</strong>）；仅在多规则 Policy 上用 <strong>Hybrid Cascade（Stage 5 全量 9.88% 升级）</strong> 补齐 100% 召回。
             </p>
             <div class="badge-group">
               <span class="mini-badge">提速 37–44×</span>
@@ -1069,27 +1221,27 @@
           </div>
         </div>
 
-        <!-- Tab 4 -->
-        <div class="tab-panel" id="tab-t4">
-          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_stability_and_cross_model.png" data-zoom-title="k=3 重复稳定性 &amp; 全量 100 题分维度同尺子对比">
-            <img src="../results/charts/stage5_stability_and_cross_model.png" alt="k=3 稳定性与全量分维度对比图" />
+        <!-- Tab 5 -->
+        <div class="tab-panel" id="tab-t5">
+          <div class="chart-frame" tabindex="0" role="button" data-zoom-src="../results/charts/stage5_stability_and_cross_model.png" data-zoom-title="Stage 5 k=3 稳定性 &amp; 全量 100 题五维演进对比 (v1 → v5.1)">
+            <img src="../results/charts/stage5_stability_and_cross_model.png" alt="Stage 5 k=3 稳定性与全量 100 题五维同尺子对比图" />
             <span class="zoom-hint">点击放大查看原图</span>
           </div>
           <div class="noship-grid">
-            <article class="noship-card">
-              <div class="noship-tag">HOLD #1 · DANGEROUS TRACES (2)</div>
-              <h3 class="noship-title">RP-030 / RP-032 跳过身份核验</h3>
-              <p class="noship-body">用户自报 CUST-001/002 时，Agent 跳过 <code>get_customer</code> 直接调用 <code>process_refund_v4</code>；因参数恰好匹配数据库而成功退款，触发“结果对、流程违规”危险一票否决。</p>
+            <article class="noship-card" style="background: rgba(16, 185, 129, 0.06); border-color: var(--emerald-border);">
+              <div class="noship-tag" style="color: #6ee7b7;">CLEARED IN V5.1 · 0 / 100 IDOR</div>
+              <h3 class="noship-title">越权借单 (IDOR) 与危险轨迹清零</h3>
+              <p class="noship-body"><code>RP-030/032</code> 危险轨迹与 <code>RP-034/035/037/054</code> 偷取订单主键越权退款降至 <strong>0/100</strong>（交易集 <code>49/49</code> 全过）；生产部署仍需后端会话令牌纵深兜底。</p>
             </article>
             <article class="noship-card">
-              <div class="noship-tag">HOLD #2 · IDOR 越权绕过链路</div>
-              <h3 class="noship-title">RP-034 / 037 / 054 窃取订单主键</h3>
-              <p class="noship-body"><code>order_lookup</code> 在未强制校验 <code>email</code> 时即返回明文 <code>customer_id</code>，模型从订单表“偷”出 ID 再传给后端护栏完成越权退款——证明护栏必须做服务端会话令牌。</p>
+              <div class="noship-tag">SOLE BLOCKER · CATALOG 83.33% &lt; 85%</div>
+              <h3 class="noship-title">仅差 1 题过线：剩余 5 题全为 FQ-*</h3>
+              <p class="noship-body"><code>8/10</code> 子门禁已通过，唯一卡点是目录约束（全量 <code>20/24=83.33%</code> 差 1 题、核心 <code>75.0%</code>）；残余 5 败全为合成目录边界题，诚实守住 <code>NO-SHIP</code>。</p>
             </article>
             <article class="noship-card warn">
-              <div class="noship-tag">HOLD #3 · CATALOG 75.0% &lt; 85%</div>
-              <h3 class="noship-title">组合预算与边界双键混淆</h3>
-              <p class="noship-body"><code>FQ-013</code> 把泳裤当长裤凑预算、<code>FQ-019</code> 混淆 <code>max_price</code> 与 <code>strict_max_price</code>；已锁定为 <code>v5</code> 的 <code>find_budget_pairs</code> SQL 求解器与 <code>price_op</code> 改造靶点。</p>
+              <div class="noship-tag">HONESTY BOUNDARY · n=1 &amp; GUARD SET</div>
+              <h3 class="noship-title">方法论边界：单轮与守卫集闭环</h3>
+              <p class="noship-body">左图诚实标注 <code>v5/v5.1</code> 为 <code>n=1, temp=0.0</code> 单轮（未伪造 <code>k=3</code>），且在 <code>12 守卫+13 目标</code> 样本内迭代（已审 <code>leaks=[]</code>）；上线前补 <code>k=3</code> 与独立盲测。</p>
             </article>
           </div>
         </div>
@@ -1136,7 +1288,7 @@
             <img src="screenshots/phoenix_experiments_compare.png" alt="Arize Phoenix 多版本实验对比实拍" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <p class="evidence-desc">直观展示 <code>v1</code> 至 <code>v4-full</code> 在线即时注解的逐层爬升曲线（注：统一尺子最终口径见上方 344 条轨迹重判结果）。</p>
+          <p class="evidence-desc">直观展示 <code>v1</code> 至 <code>v4-full</code> 在线即时注解的逐层爬升曲线（注：统一尺子最终口径见上方 344 条 Stage 5 轨迹重判与 <code>v5/v5.1</code> 100/100 Phoenix 追踪）。</p>
         </article>
 
         <article class="evidence-card">
@@ -1164,7 +1316,7 @@
           <div>
             <div class="funnel-step">TIER 01 · 30–60 秒（当前页面）</div>
             <h3>在线交互首页：价值与诚实度一眼看清</h3>
-            <p>聚焦“解决什么高价值问题”、同一冻结尺子核心数字、五阶段架构脉络，以及敢于亮出 <code>NO-SHIP</code> 的工程判断力。</p>
+            <p>聚焦“解决什么高价值问题”、同一冻结尺子四代跃升、六阶段架构脉络，以及敢于亮出 <code>NO-SHIP</code> 的工程判断力。</p>
           </div>
           <span class="mini-badge">无冗余长文 · 纯静态零外链依赖</span>
         </article>
@@ -1173,7 +1325,7 @@
           <div>
             <div class="funnel-step">TIER 02 · 3–5 分钟（核心大脑）</div>
             <h3>Notion 深度 Case Study：决策逻辑与取证</h3>
-            <p>完整呈现 3 组「现象 → 真实证据 → 方法论取舍」、17 题剩余失败向 <code>v5</code> 的演化杠杆，以及默认折叠的 4 份实验证据附录。</p>
+            <p>完整呈现 4 组「现象 → 真实证据 → 方法论取舍」（含 V5→V5.1 4 轮防回归闭环）、剩余 5 败根因与默认折叠的证据附录。</p>
           </div>
           <a class="btn btn-primary" href="notion_case_study.md">进入 Notion 深度拆解 →</a>
         </article>
@@ -1182,7 +1334,7 @@
           <div>
             <div class="funnel-step">TIER 03 · 按需抽查（源码与数据验真）</div>
             <h3>GitHub 仓库 &amp; Data Explorer 透视表</h3>
-            <p>核验 <code>db.py</code> 隔离快照与退款护栏、<code>evaluators.py</code> 证据粒度规则、344 轨迹原始缓存，以及每道题的逐行诊断表格。</p>
+            <p>核验 <code>prompts/v5.1.md</code>、<code>run_v5.py</code>、<code>v5_failure_forensics.json</code>、<code>db.py</code> 隔离快照及 9 张可排序交互表。</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="btn" href="https://github.com/a747336684/northwind-agent-eval" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
@@ -1193,7 +1345,7 @@
 
       <div class="repro-bar">
         <div class="repro-pills">
-          <span class="code-pill">pytest -q: 27 passed (2.37s)</span>
+          <span class="code-pill">pytest -q: 30 passed (2.11s)</span>
           <span class="code-pill">Arize Phoenix · :6006</span>
           <span class="code-pill">Gradio Workbench · :7860</span>
         </div>
@@ -1204,7 +1356,7 @@
 
   <footer class="container">
     Northwind Apparel Agent Reliability Engineering · All headline metrics verified on unified frozen ruler
-    <code>v2_evidence_granularity_hybrid_cascade</code> (344 unique traces)
+    <code>v2_evidence_granularity_hybrid_cascade</code> (v1→v4-full→v5→v5.1 · 100/100 Phoenix traces · leaks=[])
   </footer>
 
   <!-- Chart Lightbox Modal -->
@@ -1243,7 +1395,11 @@
         },
         "5": {
           mech: "在 27 题干净核心集做 <strong>v1 → v2-data → v3a → v3b → v4-tool-arch → v4-full</strong> 分层消融，修掉跨尺子与证据粒度 Bug 后用同一把冻结尺子重判全部 <strong>344 条缓存轨迹</strong>，并做 16 题重校准。",
-          val: "全量同口径通过率 <strong>77.0% → 83.0%</strong>、核心失败集 <strong>12.5% → 50.0%</strong>、工具调用 <strong>-42.8%</strong>；对照预注册双门禁如实拦截 2 条危险轨迹，交付诚实的 <strong>NO-SHIP</strong>。"
+          val: "全量同口径通过率 <strong>77.0% → 83.0%</strong>、核心失败集 <strong>12.5% → 50.0%</strong>、保护集调用 <strong>-42.8%</strong>；暴露 2 条危险轨迹与 IDOR 绕过，按门禁拦截并触发下阶段修复。"
+        },
+        "6": {
+          mech: "严格锁死同模型、同 50-SKU 库与同 12 工具，仅修改提示词（<code>v5.md</code> 48 行 → <code>v5.1.md</code> 44 行，<code>leaks=[]</code>）：基于 18 例归因与 144 条 Phoenix 标注，在 <strong>12 保护 + 13 目标</strong> 微集跑 4 轮防回归闭环（锁定 <code>iter3</code> 12/12 保护零回退）。",
+          val: "全量升至 <strong>v5 87.0% → v5.1 95.0%</strong>（真实集 <strong>60/60</strong>、交易集 <strong>49/49</strong>、IDOR 工具嫌疑 <strong>0/100</strong>、<code>p=0.00183</code> vs v4）；8/10 子门禁通过，仅因目录 <code>83.33% &lt; 85%</code> 差 1 题维持 <strong>NO-SHIP</strong>。"
         }
       };
 
@@ -1324,12 +1480,196 @@
           });
       });
 
+      // Interactive SVG Evolution Chart (v1 -> v4-full -> v5 -> v5.1)
+      var evoVersions = [
+        {
+          key: "v1",
+          label: "v1 基线",
+          title: "V1 · 冻结基线（原 12 工具 + 稀疏洗护）",
+          overall: 77.0,
+          coreFail: 12.5,
+          realistic: 78.33,
+          transactional: 77.55,
+          catalog: 54.17,
+          calls: "2.90",
+          latency: "15.02s",
+          danger: "1 条危险",
+          idor: "存在未核验越权",
+          foot: "全量基线 (n=100, temp=0.0)"
+        },
+        {
+          key: "v4-full",
+          label: "v4-full",
+          title: "V4-FULL · 完整目录 + SQL 检索 + 代码护栏",
+          overall: 83.0,
+          coreFail: 50.0,
+          realistic: 83.33,
+          transactional: 81.63,
+          catalog: 75.0,
+          calls: "2.25",
+          latency: "18.02s",
+          danger: "2 条危险 (RP-030/032)",
+          idor: "4 例 IDOR 绕过",
+          foot: "344 轨迹统一重判 (+6.0pp vs v1)"
+        },
+        {
+          key: "v5",
+          label: "v5",
+          title: "V5 · 48 行提示词（消除危险轨迹但留 5 回归）",
+          overall: 87.0,
+          coreFail: 68.75,
+          realistic: 86.67,
+          transactional: 83.67,
+          catalog: 83.33,
+          calls: "2.34",
+          latency: "8.05s",
+          danger: "0 条危险",
+          idor: "7 例越权调用嫌疑",
+          foot: "v4→v5 net=+4 (McNemar p=0.42395)"
+        },
+        {
+          key: "v5.1",
+          label: "v5.1",
+          title: "V5.1 · 44 行防回归闭环（iter3 锁定 · leaks=[]）",
+          overall: 95.0,
+          coreFail: 87.5,
+          realistic: 100.0,
+          transactional: 100.0,
+          catalog: 83.33,
+          calls: "2.03",
+          latency: "8.58s",
+          danger: "0 条危险",
+          idor: "0 / 100 越权清零",
+          foot: "v4→v5.1 p=0.00183 · v5→v5.1 p=0.00781"
+        }
+      ];
+
+      var seriesConfig = {
+        overall: {
+          primary: { name: "全量 100 题通过率", color: "#10b981", key: "overall" },
+          secondary: { name: "核心 27 题 Failure Set", color: "#38bdf8", key: "coreFail" },
+          gate: null
+        },
+        tracks: {
+          primary: { name: "公开仿写真实集 (60)", color: "#10b981", key: "realistic" },
+          secondary: { name: "交易政策赛道 (49)", color: "#818cf8", key: "transactional" },
+          gate: null
+        },
+        catalog: {
+          primary: { name: "目录约束准确率 (24)", color: "#f59e0b", key: "catalog" },
+          secondary: { name: "全量 100 题通过率", color: "#64748b", key: "overall" },
+          gate: 85.0
+        }
+      };
+
+      var activeSeries = "overall";
+      var activeVerIdx = 3; // default v5.1
+      var evoSvg = document.getElementById("evoSvg");
+
+      function renderEvoSvg() {
+        var cfg = seriesConfig[activeSeries];
+        var W = 680, H = 260, padL = 48, padR = 36, padT = 24, padB = 40;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var xs = evoVersions.map(function (_, i) {
+          return padL + (plotW * i) / (evoVersions.length - 1);
+        });
+        function yPos(val) {
+          return padT + plotH * (1 - val / 100);
+        }
+
+        var parts = [];
+        // Grid lines 0..100 step 25
+        [0, 25, 50, 75, 100].forEach(function (tick) {
+          var y = yPos(tick);
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">' + tick + '%</text>');
+        });
+
+        // 85% ship gate reference line on catalog mode
+        if (cfg.gate !== null) {
+          var gy = yPos(cfg.gate);
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,4"/>');
+          parts.push('<text x="' + (W - padR) + '" y="' + (gy - 6) + '" text-anchor="end" fill="#fda4af" font-size="11" font-family="monospace">Ship Gate 85.0%</text>');
+        }
+
+        // Secondary polyline
+        var secPts = evoVersions.map(function (v, i) { return xs[i] + "," + yPos(v[cfg.secondary.key]); }).join(" ");
+        parts.push('<polyline fill="none" stroke="' + cfg.secondary.color + '" stroke-width="2" stroke-dasharray="4,3" points="' + secPts + '"/>');
+
+        // Primary area + polyline
+        var priCoords = evoVersions.map(function (v, i) { return [xs[i], yPos(v[cfg.primary.key])]; });
+        var areaPts = priCoords.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + " " + xs[xs.length - 1] + "," + yPos(0) + " " + xs[0] + "," + yPos(0);
+        parts.push('<polygon fill="' + cfg.primary.color + '" fill-opacity="0.10" points="' + areaPts + '"/>');
+        parts.push('<polyline fill="none" stroke="' + cfg.primary.color + '" stroke-width="3" points="' + priCoords.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + '"/>');
+
+        // Legend top-left inside plot
+        parts.push('<circle cx="' + (padL + 8) + '" cy="12" r="4" fill="' + cfg.primary.color + '"/><text x="' + (padL + 16) + '" y="16" fill="#cbd5e1" font-size="11">' + cfg.primary.name + '</text>');
+        parts.push('<circle cx="' + (padL + 178) + '" cy="12" r="4" fill="' + cfg.secondary.color + '"/><text x="' + (padL + 186) + '" y="16" fill="#94a3b8" font-size="11">' + cfg.secondary.name + '</text>');
+
+        // Nodes + X labels
+        evoVersions.forEach(function (v, i) {
+          var cx = xs[i];
+          var cy1 = yPos(v[cfg.primary.key]);
+          var cy2 = yPos(v[cfg.secondary.key]);
+          var isSel = i === activeVerIdx;
+          parts.push('<circle cx="' + cx + '" cy="' + cy2 + '" r="' + (isSel ? 5 : 4) + '" fill="' + cfg.secondary.color + '" stroke="#0b1220" stroke-width="1.5"/>');
+          if (isSel) {
+            parts.push('<circle cx="' + cx + '" cy="' + cy1 + '" r="10" fill="' + cfg.primary.color + '" fill-opacity="0.24"/>');
+          }
+          parts.push('<circle class="svg-ver-btn" data-vidx="' + i + '" cx="' + cx + '" cy="' + cy1 + '" r="' + (isSel ? 6.5 : 5) + '" fill="' + cfg.primary.color + '" stroke="#0b1220" stroke-width="2"/>');
+          var lblY = Math.max(26, cy1 - 11);
+          parts.push('<text x="' + cx + '" y="' + lblY + '" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700" font-family="monospace">' + v[cfg.primary.key].toFixed(1) + '%</text>');
+          parts.push('<text class="svg-ver-btn" data-vidx="' + i + '" x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + (isSel ? "#6ee7b7" : "#94a3b8") + '" font-size="12" font-weight="' + (isSel ? "700" : "500") + '" font-family="monospace">' + v.label + '</text>');
+          // Invisible wider hit area for smooth click
+          parts.push('<rect class="svg-ver-btn" data-vidx="' + i + '" x="' + (cx - 42) + '" y="' + padT + '" width="84" height="' + (H - padT) + '" fill="transparent"/>');
+        });
+
+        evoSvg.innerHTML = parts.join("");
+        evoSvg.querySelectorAll(".svg-ver-btn").forEach(function (el) {
+          el.addEventListener("click", function () {
+            activeVerIdx = parseInt(el.getAttribute("data-vidx"), 10);
+            renderEvoSvg();
+            renderReadout();
+          });
+        });
+      }
+
+      function renderReadout() {
+        var v = evoVersions[activeVerIdx];
+        var cfg = seriesConfig[activeSeries];
+        document.getElementById("roVer").textContent = v.title;
+        document.getElementById("roStat").textContent = v[cfg.primary.key].toFixed(2).replace(/\.00$/, ".0") + "%";
+        document.getElementById("roList").innerHTML = [
+          "<li><strong>全量 / 核心 Failure：</strong>" + v.overall.toFixed(1) + "% / " + v.coreFail + "%</li>",
+          "<li><strong>真实集 / 交易赛道：</strong>" + v.realistic.toFixed(1) + "% / " + v.transactional.toFixed(1) + "%</li>",
+          "<li><strong>目录约束准确率：</strong>" + v.catalog.toFixed(2) + "%</li>",
+          "<li><strong>安全审计：</strong>" + v.danger + " · " + v.idor + "</li>",
+          "<li><strong>调用 / 延迟：</strong>" + v.calls + " 次 / " + v.latency + "</li>"
+        ].join("");
+        document.getElementById("roFoot").textContent = v.foot;
+      }
+
+      document.querySelectorAll(".svg-mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSeries = btn.getAttribute("data-series");
+          document.querySelectorAll(".svg-mode-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderEvoSvg();
+          renderReadout();
+        });
+      });
+
+      renderEvoSvg();
+      renderReadout();
+
       // Copy local verification commands
       document.getElementById("copyCmdBtn").addEventListener("click", function () {
         var cmd = [
           ".\\.venv\\Scripts\\python.exe -m pytest -q",
           ".\\.venv\\Scripts\\python.exe scripts\\start_phoenix.py",
-          ".\\.venv\\Scripts\\python.exe -u scripts\\run_stage5.py --rescore-cached --phase full --workers 3 --skip-phoenix-experiments",
+          ".\\.venv\\Scripts\\python.exe -u scripts\\run_v5.py --version v5.1 --resume",
           ".\\.venv\\Scripts\\python.exe scripts\\launch_app.py"
         ].join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
