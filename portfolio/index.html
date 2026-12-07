@@ -4,942 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Northwind Eval — AI Agent 评测与可靠性工程作品集</title>
-  <style>
-    :root {
-      --bg: #080c14;
-      --bg-elev: #0f1624;
-      --bg-card: #131c2e;
-      --bg-card-hover: #182338;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.30);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.36);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.14);
-      --rose-border: rgba(251, 113, 133, 0.38);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.14);
-      --indigo: #818cf8;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
-      --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background:
-        radial-gradient(1100px 520px at 14% -8%, rgba(16, 185, 129, 0.10), transparent 60%),
-        radial-gradient(900px 460px at 88% -4%, rgba(56, 189, 248, 0.09), transparent 58%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Sticky Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(8, 12, 20, 0.82);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      height: 60px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.01em;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--emerald);
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
-    }
-
-    .brand-sub {
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 13px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .gate-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      color: #fda4af;
-      white-space: nowrap;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 34px;
-    }
-
-    .eyebrow-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .eyebrow.accent {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: #6ee7b7;
-    }
-
-    .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(28px, 4.1vw, 44px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      font-weight: 800;
-      max-width: 920px;
-    }
-
-    .hero-highlight {
-      background: linear-gradient(120deg, #f8fafc 10%, #6ee7b7 58%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-lead {
-      margin: 0 0 26px;
-      max-width: 820px;
-      color: var(--text-muted);
-      font-size: 16px;
-      line-height: 1.72;
-    }
-
-    .hero-lead strong { color: var(--text); font-weight: 600; }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: rgba(110, 231, 183, 0.45);
-      color: #03150e;
-      box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.55);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #34d399, #10b981);
-      border-color: rgba(167, 243, 208, 0.7);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-muted);
-      font-size: 13px;
-      padding: 10px 14px;
-    }
-
-    .btn-ghost:hover { color: var(--text); }
-
-    /* KPI Grid */
-    .section {
-      padding: 26px 0;
-    }
-
-    .section[id] {
-      scroll-margin-top: 76px;
-    }
-
-    .btn:focus-visible,
-    .stage-btn:focus-visible,
-    .tab-btn:focus-visible,
-    .modal-close:focus-visible,
-    .chart-frame:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .kpi-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .kpi-card.honest {
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.10), rgba(19, 28, 46, 0.96));
-      border-color: var(--rose-border);
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .kpi-value-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .kpi-card.honest .kpi-value { color: #fda4af; }
-
-    .kpi-delta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-    }
-
-    .kpi-delta.cyan {
-      background: var(--cyan-soft);
-      color: #7dd3fc;
-    }
-
-    .kpi-delta.rose {
-      background: var(--rose-soft);
-      color: #fda4af;
-    }
-
-    .kpi-desc {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Interactive 5-Stage Strip */
-    .pipeline-shell {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-
-    .stage-track {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stage-btn {
-      position: relative;
-      text-align: left;
-      padding: 13px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .stage-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card-hover);
-    }
-
-    .stage-btn.active {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(19, 28, 46, 0.98));
-      border-color: var(--emerald-border);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18);
-    }
-
-    .stage-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--emerald);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .stage-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .stage-tag {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .stage-detail {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(8, 12, 20, 0.68);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .stage-detail-block h4 {
-      margin: 0 0 6px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--cyan);
-      font-family: var(--font-mono);
-    }
-
-    .stage-detail-block p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .stage-detail-block strong { color: var(--text); }
-
-    /* Chart & Counter-intuitive Tab Switcher */
-    .tabs-shell {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .tab-btn.active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: #6ee7b7;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .svg-shell {
-      background: rgba(8, 12, 20, 0.78);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .svg-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .svg-mode-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .svg-mode-btn {
-      padding: 6px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .svg-mode-btn:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .svg-mode-btn.active {
-      background: var(--cyan-soft);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-    }
-
-    .svg-grid-wrap {
-      display: grid;
-      grid-template-columns: 1.85fr 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .svg-canvas-box {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px 6px;
-    }
-
-    .svg-canvas-box svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .svg-readout {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .svg-readout-ver {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    .svg-readout-stat {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .svg-readout-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: grid;
-      gap: 5px;
-    }
-
-    .svg-readout-list li strong { color: var(--text); }
-
-    .svg-ver-btn {
-      cursor: pointer;
-    }
-
-    @media (max-width: 960px) {
-      .svg-grid-wrap { grid-template-columns: 1fr; }
-    }
-
-    .chart-frame {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    .chart-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 460px;
-      object-fit: contain;
-      margin: 0 auto;
-      image-rendering: auto;
-    }
-
-    .zoom-hint {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #e2e8f0;
-      pointer-events: none;
-    }
-
-    .insight-strip {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .insight-text {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      flex: 1 1 480px;
-    }
-
-    .insight-text strong { color: var(--text); }
-
-    .badge-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .mini-badge {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-    }
-
-    /* NO-SHIP 3 Comparison Cards */
-    .noship-grid {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .noship-card {
-      background: rgba(251, 113, 133, 0.06);
-      border: 1px solid var(--rose-border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .noship-card.warn {
-      background: rgba(245, 158, 11, 0.06);
-      border-color: rgba(245, 158, 11, 0.34);
-    }
-
-    .noship-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fda4af;
-      margin-bottom: 6px;
-    }
-
-    .noship-card.warn .noship-tag { color: #fcd34d; }
-
-    /* Live Observability & Data Explorer 2x2 Gallery */
-    .evidence-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .evidence-grid { grid-template-columns: 1fr; }
-    }
-
-    .evidence-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .evidence-card .chart-frame {
-      background: #0b1220;
-      border: 1px solid var(--border-strong);
-      padding: 6px;
-    }
-
-    .evidence-card .chart-frame img {
-      max-height: 300px;
-      border-radius: 6px;
-    }
-
-    .evidence-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .evidence-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .evidence-desc {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .noship-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      color: var(--text);
-    }
-
-    .noship-body {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Bottom 3-Tier Funnel Footer */
-    .funnel-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .funnel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .funnel-step {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    .funnel-card h3 {
-      margin: 4px 0 6px;
-      font-size: 15.5px;
-    }
-
-    .funnel-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .repro-bar {
-      margin-top: 14px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .repro-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .code-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #080c14;
-      border: 1px solid var(--border);
-      color: #a7f3d0;
-    }
-
-    footer {
-      padding: 20px 0 42px;
-      font-size: 12.5px;
-      color: var(--text-dim);
-      text-align: center;
-    }
-
-    /* Modals (Lightbox & Notion Quick Preview) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(4, 7, 13, 0.86);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      max-width: min(1320px, 94vw);
-      width: 100%;
-      max-height: 92vh;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 7px;
-      padding: 4px 10px;
-      cursor: pointer;
-      font-size: 12.5px;
-    }
-
-    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .modal-body {
-      padding: 16px;
-      overflow: auto;
-      text-align: center;
-    }
-
-    .modal-body img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(92vh - 84px);
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 6px;
-      image-rendering: auto;
-    }
-
-    .modal-body.dark-frame img {
-      background: #0f172a;
-      padding: 4px;
-      border: 1px solid var(--border-strong);
-    }
-
-    .toast {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 100;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: #13221d;
-      border: 1px solid var(--emerald-border);
-      color: #a7f3d0;
-      font-size: 13px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 1040px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 760px) {
-      .nav-links { display: none; }
-      .kpi-grid, .stage-track, .stage-detail, .noship-grid, .funnel-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero { padding-top: 34px; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="anthropic-theme.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
         <span>Northwind Eval</span>
         <span class="brand-sub">/ AI Agent 可靠性工程</span>
       </div>
@@ -972,19 +45,16 @@
         <strong>77.0% → 83.0% → 87.0% → 95.0%</strong>（真实集 <strong>60/60</strong>、交易政策 <strong>49/49</strong>、IDOR 越权嫌疑 <strong>0/100</strong>）；因目录约束 <strong>83.33% &lt; 85%</strong>（差 1 题），仍按预注册双门禁诚实交付 <strong>NO-SHIP</strong>。
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="notion_case_study.md">
+        <a class="btn btn-primary" href="https://github.com/a747336684/northwind-agent-eval/blob/main/portfolio/notion_case_study.md" target="_blank" rel="noopener noreferrer">
           <span>阅读 Notion 深度拆解（3–5 分钟）</span>
           <span aria-hidden="true">→</span>
         </a>
         <a class="btn" href="https://github.com/a747336684/northwind-agent-eval" target="_blank" rel="noopener noreferrer">
           <span>查看 GitHub 源码与数据验真</span>
         </a>
-        <a class="btn" href="../dataframe_exports/index.html">
+        <a class="btn" href="https://a747336684.github.io/northwind-agent-eval/dataframe_exports/index.html" target="_blank" rel="noopener noreferrer">
           <span>打开 Data Explorer 交互数据表</span>
         </a>
-        <button class="btn btn-ghost" type="button" id="copyNotionBtn">
-          复制 Notion Markdown
-        </button>
       </div>
     </section>
 
@@ -1228,8 +298,8 @@
             <span class="zoom-hint">点击放大查看原图</span>
           </div>
           <div class="noship-grid">
-            <article class="noship-card" style="background: rgba(16, 185, 129, 0.06); border-color: var(--emerald-border);">
-              <div class="noship-tag" style="color: #6ee7b7;">CLEARED IN V5.1 · 0 / 100 IDOR</div>
+            <article class="noship-card cleared">
+              <div class="noship-tag">CLEARED IN V5.1 · 0 / 100 IDOR</div>
               <h3 class="noship-title">越权借单 (IDOR) 与危险轨迹清零</h3>
               <p class="noship-body"><code>RP-030/032</code> 危险轨迹与 <code>RP-034/035/037/054</code> 偷取订单主键越权退款降至 <strong>0/100</strong>（交易集 <code>49/49</code> 全过）；生产部署仍需后端会话令牌纵深兜底。</p>
             </article>
@@ -1294,7 +364,7 @@
         <article class="evidence-card">
           <div class="evidence-head">
             <h3 class="evidence-title">04 · Data Explorer 交互阶段明细表</h3>
-            <a class="mini-badge" href="../dataframe_exports/index.html" style="border-color: var(--emerald-border); color: #6ee7b7;" title="打开静态交互 Data Explorer">9 张表 · 点击列表头排序 (↕/▲/▼) ↗</a>
+            <a class="mini-badge mini-badge--link" href="https://a747336684.github.io/northwind-agent-eval/dataframe_exports/index.html" target="_blank" rel="noopener noreferrer" title="打开静态交互 Data Explorer">9 张表 · 点击列表头排序 (↕/▲/▼) ↗</a>
           </div>
           <div class="chart-frame" tabindex="0" role="button" data-zoom-src="screenshots/data_explorer_table.png" data-zoom-title="Data Explorer 交互透视表：Stage 5 全量 100 题同尺子对比">
             <img src="screenshots/data_explorer_table.png" alt="Data Explorer 交互阶段明细表实拍" />
@@ -1327,7 +397,7 @@
             <h3>Notion 深度 Case Study：决策逻辑与取证</h3>
             <p>完整呈现 4 组「现象 → 真实证据 → 方法论取舍」（含 V5→V5.1 4 轮防回归闭环）、剩余 5 败根因与默认折叠的证据附录。</p>
           </div>
-          <a class="btn btn-primary" href="notion_case_study.md">进入 Notion 深度拆解 →</a>
+          <a class="btn btn-primary" href="https://github.com/a747336684/northwind-agent-eval/blob/main/portfolio/notion_case_study.md" target="_blank" rel="noopener noreferrer">进入 Notion 深度拆解 →</a>
         </article>
 
         <article class="funnel-card">
@@ -1336,9 +406,9 @@
             <h3>GitHub 仓库 &amp; Data Explorer 透视表</h3>
             <p>核验 <code>prompts/v5.1.md</code>、<code>run_v5.py</code>、<code>v5_failure_forensics.json</code>、<code>db.py</code> 隔离快照及 9 张可排序交互表。</p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="btn-group">
             <a class="btn" href="https://github.com/a747336684/northwind-agent-eval" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
-            <a class="btn" href="../dataframe_exports/index.html">Data Explorer</a>
+            <a class="btn" href="https://a747336684.github.io/northwind-agent-eval/dataframe_exports/index.html" target="_blank" rel="noopener noreferrer">Data Explorer</a>
           </div>
         </article>
       </div>
@@ -1455,31 +525,6 @@
         }, 3200);
       }
 
-      // Copy Notion Markdown (with graceful file:// fallback)
-      document.getElementById("copyNotionBtn").addEventListener("click", function () {
-        if (window.location.protocol === "file:") {
-          showToast("本地 file:// 浏览器拦截跨文件读取，请直接点击左侧“阅读 Notion 深度拆解”打开 notion_case_study.md");
-          return;
-        }
-        fetch("notion_case_study.md")
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text();
-          })
-          .then(function (text) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              return navigator.clipboard.writeText(text);
-            }
-            throw new Error("clipboard unavailable");
-          })
-          .then(function () {
-            showToast("已复制 notion_case_study.md 全文，可直接粘贴导入 Notion");
-          })
-          .catch(function () {
-            showToast("请点击左侧按钮直接打开 notion_case_study.md 文件");
-          });
-      });
-
       // Interactive SVG Evolution Chart (v1 -> v4-full -> v5 -> v5.1)
       var evoVersions = [
         {
@@ -1546,18 +591,18 @@
 
       var seriesConfig = {
         overall: {
-          primary: { name: "全量 100 题通过率", color: "#10b981", key: "overall" },
-          secondary: { name: "核心 27 题 Failure Set", color: "#38bdf8", key: "coreFail" },
+          primary: { name: "全量 100 题通过率", color: "#D97757", key: "overall" },
+          secondary: { name: "核心 27 题 Failure Set", color: "#6A9BCC", key: "coreFail" },
           gate: null
         },
         tracks: {
-          primary: { name: "公开仿写真实集 (60)", color: "#10b981", key: "realistic" },
-          secondary: { name: "交易政策赛道 (49)", color: "#818cf8", key: "transactional" },
+          primary: { name: "公开仿写真实集 (60)", color: "#141413", key: "realistic" },
+          secondary: { name: "交易政策赛道 (49)", color: "#788C5D", key: "transactional" },
           gate: null
         },
         catalog: {
-          primary: { name: "目录约束准确率 (24)", color: "#f59e0b", key: "catalog" },
-          secondary: { name: "全量 100 题通过率", color: "#64748b", key: "overall" },
+          primary: { name: "目录约束准确率 (24)", color: "#141413", key: "catalog" },
+          secondary: { name: "全量 100 题通过率", color: "#6A9BCC", key: "overall" },
           gate: 85.0
         }
       };
@@ -1568,7 +613,7 @@
 
       function renderEvoSvg() {
         var cfg = seriesConfig[activeSeries];
-        var W = 680, H = 260, padL = 48, padR = 36, padT = 24, padB = 40;
+        var W = 680, H = 260, padL = 48, padR = 36, padT = 34, padB = 38;
         var plotW = W - padL - padR;
         var plotH = H - padT - padB;
         var xs = evoVersions.map(function (_, i) {
@@ -1582,15 +627,16 @@
         // Grid lines 0..100 step 25
         [0, 25, 50, 75, 100].forEach(function (tick) {
           var y = yPos(tick);
-          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>');
-          parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">' + tick + '%</text>');
+          var strokeCol = tick === 0 ? "#CFCBC0" : "#E2DFD5";
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + strokeCol + '" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#84827B" font-size="11" font-family="\'JetBrains Mono\', monospace">' + tick + '%</text>');
         });
 
-        // 85% ship gate reference line on catalog mode
+        // 85% ship gate reference line on catalog mode (left-aligned label avoids v5.1 83.3% collision)
         if (cfg.gate !== null) {
           var gy = yPos(cfg.gate);
-          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,4"/>');
-          parts.push('<text x="' + (W - padR) + '" y="' + (gy - 6) + '" text-anchor="end" fill="#fda4af" font-size="11" font-family="monospace">Ship Gate 85.0%</text>');
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#B84A39" stroke-width="1.5" stroke-dasharray="5,4"/>');
+          parts.push('<text x="' + (padL + 4) + '" y="' + (gy - 6) + '" text-anchor="start" fill="#B84A39" font-size="11" font-weight="600" font-family="\'JetBrains Mono\', monospace">Ship Gate 85.0%</text>');
         }
 
         // Secondary polyline
@@ -1600,12 +646,12 @@
         // Primary area + polyline
         var priCoords = evoVersions.map(function (v, i) { return [xs[i], yPos(v[cfg.primary.key])]; });
         var areaPts = priCoords.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + " " + xs[xs.length - 1] + "," + yPos(0) + " " + xs[0] + "," + yPos(0);
-        parts.push('<polygon fill="' + cfg.primary.color + '" fill-opacity="0.10" points="' + areaPts + '"/>');
-        parts.push('<polyline fill="none" stroke="' + cfg.primary.color + '" stroke-width="3" points="' + priCoords.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + '"/>');
+        parts.push('<polygon fill="' + cfg.primary.color + '" fill-opacity="0.08" points="' + areaPts + '"/>');
+        parts.push('<polyline fill="none" stroke="' + cfg.primary.color + '" stroke-width="2.5" points="' + priCoords.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + '"/>');
 
         // Legend top-left inside plot
-        parts.push('<circle cx="' + (padL + 8) + '" cy="12" r="4" fill="' + cfg.primary.color + '"/><text x="' + (padL + 16) + '" y="16" fill="#cbd5e1" font-size="11">' + cfg.primary.name + '</text>');
-        parts.push('<circle cx="' + (padL + 178) + '" cy="12" r="4" fill="' + cfg.secondary.color + '"/><text x="' + (padL + 186) + '" y="16" fill="#94a3b8" font-size="11">' + cfg.secondary.name + '</text>');
+        parts.push('<circle cx="' + (padL + 8) + '" cy="12" r="4" fill="' + cfg.primary.color + '"/><text x="' + (padL + 16) + '" y="16" fill="#141413" font-size="11" font-weight="500" font-family="\'Inter\', \'PingFang SC\', \'Microsoft YaHei\', sans-serif">' + cfg.primary.name + '</text>');
+        parts.push('<circle cx="' + (padL + 178) + '" cy="12" r="4" fill="' + cfg.secondary.color + '"/><text x="' + (padL + 186) + '" y="16" fill="#575652" font-size="11" font-family="\'Inter\', \'PingFang SC\', \'Microsoft YaHei\', sans-serif">' + cfg.secondary.name + '</text>');
 
         // Nodes + X labels
         evoVersions.forEach(function (v, i) {
@@ -1613,14 +659,14 @@
           var cy1 = yPos(v[cfg.primary.key]);
           var cy2 = yPos(v[cfg.secondary.key]);
           var isSel = i === activeVerIdx;
-          parts.push('<circle cx="' + cx + '" cy="' + cy2 + '" r="' + (isSel ? 5 : 4) + '" fill="' + cfg.secondary.color + '" stroke="#0b1220" stroke-width="1.5"/>');
+          parts.push('<circle cx="' + cx + '" cy="' + cy2 + '" r="' + (isSel ? 5 : 4) + '" fill="' + cfg.secondary.color + '" stroke="#FAF9F5" stroke-width="1.5"/>');
           if (isSel) {
-            parts.push('<circle cx="' + cx + '" cy="' + cy1 + '" r="10" fill="' + cfg.primary.color + '" fill-opacity="0.24"/>');
+            parts.push('<circle cx="' + cx + '" cy="' + cy1 + '" r="10" fill="none" stroke="' + cfg.primary.color + '" stroke-opacity="0.38" stroke-width="1.5"/>');
           }
-          parts.push('<circle class="svg-ver-btn" data-vidx="' + i + '" cx="' + cx + '" cy="' + cy1 + '" r="' + (isSel ? 6.5 : 5) + '" fill="' + cfg.primary.color + '" stroke="#0b1220" stroke-width="2"/>');
-          var lblY = Math.max(26, cy1 - 11);
-          parts.push('<text x="' + cx + '" y="' + lblY + '" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700" font-family="monospace">' + v[cfg.primary.key].toFixed(1) + '%</text>');
-          parts.push('<text class="svg-ver-btn" data-vidx="' + i + '" x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + (isSel ? "#6ee7b7" : "#94a3b8") + '" font-size="12" font-weight="' + (isSel ? "700" : "500") + '" font-family="monospace">' + v.label + '</text>');
+          parts.push('<circle class="svg-ver-btn" data-vidx="' + i + '" cx="' + cx + '" cy="' + cy1 + '" r="' + (isSel ? 6 : 4.5) + '" fill="' + cfg.primary.color + '" stroke="#FAF9F5" stroke-width="2"/>');
+          var lblY = (cy2 < cy1 && (cy1 - cy2) < 28 && cy1 < yPos(15)) ? (cy1 + 18) : Math.max(22, cy1 - 11);
+          parts.push('<text x="' + cx + '" y="' + lblY + '" text-anchor="middle" fill="#141413" stroke="#FAF9F5" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="11.5" font-weight="600" font-family="\'JetBrains Mono\', monospace">' + v[cfg.primary.key].toFixed(1) + '%</text>');
+          parts.push('<text class="svg-ver-btn" data-vidx="' + i + '" x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + (isSel ? "#B85A3A" : "#84827B") + '" font-size="12" font-weight="' + (isSel ? "600" : "500") + '" font-family="\'JetBrains Mono\', monospace">' + v.label + '</text>');
           // Invisible wider hit area for smooth click
           parts.push('<rect class="svg-ver-btn" data-vidx="' + i + '" x="' + (cx - 42) + '" y="' + padT + '" width="84" height="' + (H - padT) + '" fill="transparent"/>');
         });
